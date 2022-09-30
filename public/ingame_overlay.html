@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ingame_overlay</title>
+    <link rel="preconnect" href="https://media.discordapp.net">
+    <link rel="preconnect" href="https://cdn.kiznick.in.th">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" integrity="sha512-HK5fgLBL+xu6dm/Ii3z4xhlSUyZgTT9tuc/hSrtw6uzJOvgRr2a9jyxxT1ely+B+xFAmJKVSTbpM/CuL7qxO8w==" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            margin: 0px;
+            padding: 0px;
+            font-family: 'Bebas Neue', cursive;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: #00ff00;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <!-- <script src="https://cdn.socket.io/4.4.1/socket.io.min.js"></script> -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io('/ingame_overlay');
+        
+        socket.on('overlay_setting', (data) => {
+            overlay_setting(data)
+        })
+
+        socket.on('round_win', (data) => {
+            round_win(data)
+        })
+
+        socket.on('pause', (data) => {
+            pause(data)
+        })
+        
+        socket.on('show', (data) => {
+            show(data)
+        })
+
+        socket.on('reload', (data) => {
+            return location.reload()
+        })
+    </script>
+    <style>
+        .event-item {
+            font-size: 32px;
+            color: white;
+            padding-left: 10px;
+            /* background-color: black; */
+            position: relative;
+            animation-name: example;
+            animation-duration: 0.2s;
+            overflow: hidden;
+            margin-bottom: 2px;
+        }
+        .event-item.out {
+            animation-name: example-out;
+            animation-duration: 0.2s;
+        }
+        .event-item-inner {
+            /*background-color: #fff;*/
+            padding: 2px 5px;
+        }
+        @keyframes example {
+            0%      {right:-400px; opacity: 0; height: 0px;}
+            100%    {right:0px; opacity: 1;}
+        }
+        @keyframes example-out {
+            0%      {right:0px;opacity: 1;}
+            100%    {right:-400px; opacity: 0; height: 0px;}
+        }
+    </style>
+
+    <style>
+        :root {
+            --round_win-width: 960px;
+            --round_win-height: 300px;
+            
+            --pause-height: 300px;
+        }
+        
+        .overlay {
+            width: 100%;
+            height: 100%;
+            /* background: url('https://media.discordapp.net/attachments/1013141867518505000/1025356215074689024/Artboard_1.png'); */
+            background: url('https://media.discordapp.net/attachments/1013141867518505000/1025369018598694984/Artboard_1.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .round_win > .background {
+            background-color: #8383AA;
+            position: absolute;
+            right: 0;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            width: var(--round_win-width);
+            height: var(--round_win-height);
+        }
+
+        .round_win > .content {
+            background: url('https://media.discordapp.net/attachments/1013141867518505000/1025345231538884618/plate.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            position: absolute;
+            right: 0;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            width: var(--round_win-width);
+            height: var(--round_win-height);
+            z-index: 1
+        }
+
+        .round_win > .content .round {
+            position: absolute;
+            top: -35px;
+            left: -35px;
+        }
+
+        .pause > .background {
+            background-color: #8383AA;
+            position: absolute;
+            right: 0;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            width: 100vw;
+            height: var(--pause-height);
+        }
+
+        .pause > .content {
+            background: url('https://media.discordapp.net/attachments/1013141867518505000/1025328921778077726/960_300_TESTv02.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            position: absolute;
+            right: 0;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            width: 100vw;
+            height: var(--pause-height);
+            z-index: 1
+        }
+
+        .img-fluid {
+            max-width: 70%;
+            height: auto;
+        }
+
+        .pause > .content .img-fluid {
+            max-width: 35% !important;
+        }
+
+        p {
+            margin: 0;
+        }
+        
+        .overlay_info .team-logo {
+            max-width: 3%;
+            height: auto;
+        }
+
+        .overlay_info .teamA .team-logo {
+            position: absolute;
+            top: 10px;
+            left: 350px;
+        }
+
+        .overlay_info .teamA .team-name {
+            position: absolute;
+            top: 6px;
+            left: 431px;
+            width: 389px;
+            padding: 3px;
+            height: 25px;
+        }
+
+        .overlay_info .teamA .team-score {
+            position: absolute;
+            top: 28px;
+            left: 860px;
+            width: 50px;
+        }
+
+        .overlay_info .teamB .team-logo {
+            position: absolute;
+            top: 10px;
+            right: 350px;
+        }
+
+        .overlay_info .teamB .team-name {
+            position: absolute;
+            top: 6px;
+            right: 431px;
+            width: 389px;
+            padding: 3px;
+            height: 25px;
+        }
+
+        .overlay_info .teamB .team-score {
+            position: absolute;
+            top: 28px;
+            right: 860px;
+            width: 50px;
+        }
+
+        .overlay_info .tournament-name {
+            position: absolute;
+            top: 7px;
+            right: 0;
+            left: 0;
+            margin: auto;
+            width: 210px;
+            height: 21px;
+            font-size: 18px;
+        }
+
+        .overlay_info .tournament-type {
+            position: absolute;
+            top: 69px;
+            right: 0;
+            left: 0;
+            margin: auto;
+            width: 151px;
+            height: 21px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overlay">
+        <div class="overlay_info">
+            <div class="teamA">
+                <img src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" alt="" class="team-logo">
+                <p class="text-white text-center team-name">Team</p>
+                <p class="text-white text-center team-score h1">0</p>
+            </div>
+            <div class="teamB">
+                <img src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" alt="" class="team-logo">
+                <p class="text-white text-center team-name">Team</p>
+                <p class="text-white text-center team-score h1">0</p>
+            </div>
+            <p class="tournament-name text-white text-center text-uppercase"></p>
+            <p class="tournament-type text-white text-center text-uppercase">/p>
+        </div>
+
+        <div class="round_win" style="display: none;">
+            <div class="background"></div>
+            <div class="content">
+                <div class="m-5 row text-white text-center content-inner">
+                    <div class="col my-auto">
+                        <p class="h3 text-uppercase round" data-text="round">ROUND 6</p>
+                        <img class="img-fluid" data-image="team" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
+                        <p class="h4" data-text="type"></p>
+                    </div>
+                    <div class="col my-auto">
+                        <p class="h1"></p>
+                    </div>
+                    <div class="col my-auto">
+                        <img class="img-fluid" data-image="event" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pause" style="display: none;">
+            <div class="background"></div>
+            <div class="content">
+                <div class="m-5 row text-white text-center content-inner">
+                    <div class="col my-auto">
+                        <img class="img-fluid" data-pause="team" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
+                    </div>
+                    <div class="col my-auto">
+                        <p style="font-size: 100px;" data-pause="reason">Pause</p>
+                    </div>
+                    <div class="col my-auto">
+                        <img class="img-fluid" data-image="event" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="event-items"></div>
+    </div>
+    <script>
+        var event_logo = 'https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=671&height=671'
+
+        const default_image = "https://cdn.kiznick.in.th/logo/logo-gold-modern.png";
+        
+        const $round_win = $('.round_win')
+        const $round_win_background = $('.round_win > .background')
+        const $round_win_content = $('.round_win > .content') 
+        const $round_win_content_inner = $('.round_win > .content > .content-inner')
+
+        const $pause = $('.pause')
+        const $pause_background = $('.pause > .background')
+        const $pause_content = $('.pause > .content') 
+        const $pause_content_inner = $('.pause > .content > .content-inner')
+
+        let is_round_win_playing , is_pauseing = false
+
+        $(() => {
+            $('[data-image="event"]').attr('src', event_logo)
+        })
+
+        function overlay_setting(data) {
+
+            console.log(data)
+
+            $('.teamA .team-name').html(data.overlay.teamA.name)
+            $('.teamA .team-logo').attr('src', data.overlay.teamA.logo || default_image)
+            $('.teamA .team-score').html(data.overlay.teamA.score)
+
+            $('.teamB .team-name').html(data.overlay.teamB.name)
+            $('.teamB .team-logo').attr('src', data.overlay.teamB.logo || default_image)
+            $('.teamB .team-score').html(data.overlay.teamB.score)
+
+            $('.teamB .team-score').html(data.overlay.teamB.score)
+
+            event_logo = data.overlay.event_logo
+            $('[data-image="event"]').attr('src', event_logo)
+
+            $('.tournament-name').html(data.overlay.tournament.name)
+            $('.tournament-type').html(data.overlay.tournament.type)
+
+            if(data.pause.isPaused) {
+                pause(data.pause)
+            }
+        }
+
+        function round_win(data) {
+            if (is_round_win_playing || is_pauseing) return
+            is_round_win_playing = true
+
+            let round = data.round || null
+            let team_logo = data.team_logo || event_logo
+            let type = data.type || null
+
+            if(round || String(round).length > 8) {
+                $('[data-text="round"]').text('ROUND ' + round)
+            }
+
+            if(type) {
+                $('[data-text="type"]').text(type)
+            }
+
+            $('[data-image="team"]').attr('src', team_logo)
+
+            $round_win_background.css('height', 0)
+            $round_win_content.css('height', 0)
+            $round_win.show()
+            $round_win_content_inner.show()
+
+            $round_win_background.animate({ 'height': '300px' }, 300)
+            $round_win_content.animate({ 'height': '300px' }, 400)
+
+            setTimeout(function() {
+                $round_win_background.animate({ 'height': '0px' }, 400, function() {
+                    $round_win.hide()
+                })
+
+                $round_win_content.animate({ 'height': '0px' }, 300 , function() {
+                    $round_win_content_inner.hide()
+                })
+
+                setTimeout(function() {
+                    $('[data-text="round"]').text('')
+                    $('[data-text="type"]').text('')
+                    $('[data-image="team"]').attr('src', event_logo)
+                    is_round_win_playing = false
+                }, 500)
+            }, 3000)
+        }
+
+        function pause(data) {
+            const reason = data.reason || null
+
+            if(!reason) return
+
+            if(reason == 'Unpause') {
+                $pause_background.animate({ 'height': '0px' }, 400, function() {
+                    $pause.hide()
+                })
+
+                $pause_content.animate({ 'height': '0px' }, 300 , function() {
+                    $pause_content_inner.hide()
+                })
+
+                return setTimeout(function() {
+                    $('[data-pause="reason"]').text('Pause')
+                    $('[data-pause="team"]').attr('src', event_logo)
+                    is_pauseing = false
+                }, 500)
+            }
+
+            if (is_pauseing) return
+            is_pauseing = true
+
+            const team_logo = data.team_logo || null
+            if(team_logo) {
+                $('[data-pause="team"]').attr('src', team_logo)
+            }
+
+            $pause.hide()
+
+            $('[data-pause="reason"]').html(reason)
+
+            $pause_background.css('height', 0)
+            $pause_content.css('height', 0)
+            $pause.show()
+            $pause_content_inner.show()
+
+            $pause_background.animate({ 'height': '300px' }, 300)
+            $pause_content.animate({ 'height': '300px' }, 400)
+        }
+
+        function show(data) {
+            let message = data.message
+            let duration = data.duration || 2
+            let position = 'justify-content-end' // right
+            let el = $('<div class="event-item d-flex '+ position +'"><div class="event-item-inner animate__animated animate__fast animate__backInRight">' + message + '</div></div>')
+            $("#event-items").append(el)
+            let $el = $(el.get(0))
+            setTimeout(function() {
+                $el.children().addClass("animate__backOutRight");
+                setTimeout(function() {
+                    $el.remove()
+                }, 500)
+            }, duration * 1000)
+        }
+    </script>
+</body>
+
+</html>

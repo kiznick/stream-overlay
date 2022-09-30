@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://media.discordapp.net">
+    <link rel="preconnect" href="https://cdn.kiznick.in.th">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+    <style>
+        html, body {
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .img-fluid {
+            max-width: 50% !important;
+            height: auto;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
+    <!-- <script src="https://cdn.socket.io/4.4.1/socket.io.min.js"></script> -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
+</head>
+
+<body>
+    <div class="container status my-5">Please enter password.</div>
+    <div class="container auth my-5" style="display: none;">
+        <div>
+            <p class="h3">Manage</p>
+
+            <label for="round">Round No.:</label>
+            <input type="number" min="1" id="round" name="round" value="1">
+
+            <label for="teamA">Team A:</label>
+            <select id="teamA" data-teamA>
+                <option value="" selected>กรุณาเลือกทีม</option>
+            </select>
+
+            <label for="teamB">Team B:</label>
+            <select id="teamB" data-teamB>
+                <option value="" selected>กรุณาเลือกทีม</option>
+            </select>
+
+            <div class="team-list row">
+                <div class="col-6 card" style="width: 18rem;" data-team="A">
+                    <img src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" class="card-img-top" alt="kiznick">
+                    <div class="card-body" style="display: none;">
+                        <h5 class="card-title"></h5>
+                        <button class="btn btn-success" data-win>Win</button>
+                        <button class="btn btn-danger" data-pause="Timeout" data-team>Timeout</button>
+                        <label for="game_win">Game Win:</label>
+                        <input type="number" min="0" id="game_win" name="game_win" value="0">
+                    </div>
+                </div>
+
+                <div class="col-6 card" style="width: 18rem;" data-team="B">
+                    <img src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" class="card-img-top" alt="kiznick">
+                    <div class="card-body" style="display: none;">
+                        <h5 class="card-title"></h5>
+                        <button class="btn btn-success" data-win>Win</button>
+                        <button class="btn btn-danger" data-pause="Timeout" data-team>Timeout</button>
+                        <label for="game_win">Game Win:</label>
+                        <input type="number" min="0" id="game_win" name="game_win" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+            <p class="h3">Game Pause</p>
+
+            <div id="pause">
+                <button class="btn btn-danger" data-pause="Technical Pause">Technical pause</button>
+            </div>
+
+            <button class="btn btn-danger" style="display: none;" id="unpause" data-pause="Unpause">Unpause</button>
+
+            <hr>
+            <p class="h3">Overlay Setting</p>
+
+            <form data-form="overlay_setting">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Semi final, final, etc.">
+    
+                <label for="type">Type:</label>
+                <input type="text" id="type" name="type" placeholder="Best of 3, Best of 1, etc.">
+
+                <label for="event_logo">Event Logo:</label>
+                <input type="text" id="event_logo" name="event_logo" placeholder="https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=671&height=671">
+            </form>
+        </div>
+    </div>
+</body>
+<script>
+    $(() => {
+        const default_image = "https://cdn.kiznick.in.th/logo/logo-gold-modern.png";
+
+        var teamA, teamB = null
+        var updateing = 0
+
+        const password = prompt('Please enter password.')
+
+        if(!password) {
+            $('body').html('Password incorrect.')
+        }
+        
+        const socket = io('/control', {
+            auth: {
+                password: password
+            },
+            reconnection: false
+        })
+
+        socket.on("connect_error", (err) => {
+            $('body').html(err.message)
+        })
+        
+        socket.on("connect", () => {
+            $('div.status').hide()
+            $('div.auth').show()
+        })
+
+        socket.on("disconnect", () => {
+            $('div.status').show()
+            $('div.auth').hide()
+
+            $('div.status').html('Server Disconnect, Reconnecting...')
+
+            return socket_reconnect()
+        })
+
+        function socket_reconnect() {
+            setTimeout(() => {
+                return socket.connect();
+            }, 500);
+        }
+
+        socket.on('overlay_setting', (data) => {
+            overlay_setting(data)
+        })
+
+        socket.on('reload', (data) => {
+            return location.reload()
+        })
+
+        function overlay_setting(data) {
+            updateing = 1
+            $('div.status').show()
+            $('div.auth').hide()
+
+            $('div.status').html('Updating...')
+
+            $('form[data-form="overlay_setting"] input[name="name"]').val(data.overlay.tournament.name)
+            $('form[data-form="overlay_setting"] input[name="type"]').val(data.overlay.tournament.type)
+            $('form[data-form="overlay_setting"] input[name="event_logo"]').val(data.overlay.event_logo)
+
+            $('#round').val(parseInt(data.round) + 1)
+
+            $('select[data-teamA]').find('option[value="' + data.overlay.teamA.name + '"]').attr('selected', 'selected').change()
+            $('select[data-teamB]').find('option[value="' + data.overlay.teamB.name + '"]').attr('selected', 'selected').change()
+
+            setTimeout(() => {
+                $('.team-list [data-team="A"] .card-body input[name="game_win"]').val(data.overlay.teamA.score)
+                $('.team-list [data-team="B"] .card-body input[name="game_win"]').val(data.overlay.teamB.score)
+            }, 200)
+
+            if(data.pause.isPaused) {
+                $('#pause').hide()
+                $('#unpause').show()
+            } else {
+                $('#pause').show()
+                $('#unpause').hide()
+            }
+
+            setTimeout(() => {
+                $('div.status').hide()
+                $('div.auth').show()
+                updateing = 0
+            }, 500)
+        }
+
+        const teams = {
+            blue: 'https://media.discordapp.net/attachments/1014724284658225193/1014724776486518914/BLUETEAM_TRANSPARENT.png?width=467&height=467',
+            green: 'https://media.discordapp.net/attachments/1014724284658225193/1014724776851411014/GREENTEAM_TRANSPARENT.png?width=467&height=467',
+            red: 'https://media.discordapp.net/attachments/1014724284658225193/1014724777182765127/REDTEAM_TRANSPARENT.png?width=467&height=467',
+            yellow: 'https://media.discordapp.net/attachments/1014724284658225193/1014724777514110996/YELLOWTEAM_TRANSPARENT.png?width=467&height=467'
+        }
+
+        for (const [team, logo] of Object.entries(teams)) {
+            $('[data-teamA]').append(`<option value="${team}">${FirstUP(team)}</option>`)
+            $('[data-teamB]').append(`<option value="${team}">${FirstUP(team)}</option>`)
+        }
+        
+        $('[data-teamA]').on('change', function(e) {
+            let team = this.value
+            if(team == teamB) return $(this).val('')
+
+            teamA = team
+
+            $('[data-teamB] option').prop('disabled', false)
+            $('[data-teamB] option[value="' + team + '"]').prop('disabled', true)
+
+            select_team('A', team)
+
+            if(team == '') {
+                teamA = null
+                $('[data-teamB] option[value=""]').prop('disabled', false)
+                $('.team-list [data-team="A"] img').attr('src', default_image)
+                $('.team-list [data-team="A"] .card-body').hide()
+                $('.team-list [data-team="A"] .card-body .card-title').html('')
+                $('.team-list [data-team="A"] .card-body [data-win]').html('Win').attr('data-win', '')
+                $('.team-list [data-team="A"] .card-body [data-pause="Timeout"]').html('Timeout').attr('data-team', '')
+                $('.team-list [data-team="A"] .card-body input[name="game_win"]').val()
+                return
+            }
+
+            $('.team-list [data-team="A"] img').attr('src', teams[team])
+            $('.team-list [data-team="A"] .card-body').show()
+            $('.team-list [data-team="A"] .card-body .card-title').html(FirstUP(team))
+            $('.team-list [data-team="A"] .card-body [data-win]').html(FirstUP(team) + ' Win').attr('data-win', team)
+            $('.team-list [data-team="A"] .card-body [data-pause="Timeout"]').html(FirstUP(team) + ' Timeout').attr('data-team', team)
+            $('.team-list [data-team="A"] .card-body input[name="game_win"]').val()
+        })
+        
+        $('[data-teamB]').on('change', function(e) {
+            let team = this.value
+            if(team == teamA) return $(this).val('')
+
+            teamB = team
+
+            $('[data-teamA] option').prop('disabled', false)
+            $('[data-teamA] option[value="' + team + '"]').prop('disabled', true)
+
+            select_team('B', team)
+
+            if(team == '') {
+                teamB = null
+                $('[data-teamA] option[value=""]').prop('disabled', false)
+                $('.team-list [data-team="B"] img').attr('src', default_image)
+                $('.team-list [data-team="B"] .card-body').hide()
+                $('.team-list [data-team="B"] .card-body .card-title').html('')
+                $('.team-list [data-team="B"] .card-body [data-win]').html('Win').attr('data-win', '')
+                $('.team-list [data-team="B"] .card-body [data-pause="Timeout"]').html('Timeout').attr('data-team', '')
+                $('.team-list [data-team="B"] .card-body input[name="game_win"]').val()
+                return
+            }
+            
+            $('.team-list [data-team="B"] img').attr('src', teams[team])
+            $('.team-list [data-team="B"] .card-body').show()
+            $('.team-list [data-team="B"] .card-body .card-title').html(FirstUP(team))
+            $('.team-list [data-team="B"] .card-body [data-win]').html(FirstUP(team) + ' Win').attr('data-win', team)
+            $('.team-list [data-team="B"] .card-body [data-pause="Timeout"]').html(FirstUP(team) + ' Timeout').attr('data-team', team)
+            $('.team-list [data-team="B"] .card-body input[name="game_win"]').val()
+        })
+
+        function select_team(AorB, team) {
+            if(updateing) return
+            return socket.emit('overlay_setting', {
+                action: 'select_team',
+                team: AorB,
+                name: team,
+                logo: teams[team],
+                score: 0,
+            })
+        }
+
+        $(document).on('focusout', '.team-list [data-team="A"] .card-body input[name="game_win"]', function () {
+            if(updateing) return
+            return socket.emit('overlay_setting', {
+                action: 'select_team',
+                team: 'A',
+                name: FirstUP(teamA),
+                logo: teams[teamA],
+                score: $('.team-list [data-team="A"] .card-body input[name="game_win"]').val(),
+            })
+        })
+
+        $(document).on('focusout', '.team-list [data-team="B"] .card-body input[name="game_win"]', function () {
+            if(updateing) return
+            return socket.emit('overlay_setting', {
+                action: 'select_team',
+                team: 'B',
+                name: FirstUP(teamB),
+                logo: teams[teamB],
+                score: $('.team-list [data-team="B"] .card-body input[name="game_win"]').val(),
+            })
+        })
+
+        $(document).on('click', '[data-win]', function () {
+            const team = $(this).data('win')
+            const round = $('#round').val();
+
+            socket.emit('round_win', {
+                round: round,
+                team_logo: teams[team]
+            })
+
+            $('#round').val(parseInt(round) + 1)
+        })
+
+        $(document).on('click', '[data-pause]', function () {
+            const reason = $(this).data('pause')
+
+            if(reason == 'Timeout') {
+                const team = $(this).data('team')
+                socket.emit('pause', {
+                    reason: reason,
+                    team_logo: teams[team]
+                })
+            } else {
+                socket.emit('pause', {
+                    reason: reason
+                })
+            }
+
+            if(reason == 'Unpause') {
+                $('#pause').show()
+                $('#unpause').hide()
+            } else {
+                $('#pause').hide()
+                $('#unpause').show()
+            }
+        })
+
+        $('form[data-form="overlay_setting"] input').on('focusout', function () {
+            if(updateing) return
+            
+            socket.emit('overlay_setting', {
+                field: $(this).attr('name'),
+                value: $(this).val()
+            })
+        })
+
+        function FirstUP(string) {
+            return string.charAt(0).toUpperCase() + string.slice(1);
+        }
+    })
+</script>
+</html>
