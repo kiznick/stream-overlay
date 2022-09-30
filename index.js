@@ -35,6 +35,7 @@ db.defaults(
     }
 ).write()
 
+/*
 const killfeed = io.of('/killfeed')
 app.get('/killfeed', (req, res) => {
     res.sendFile(__dirname + '/public/killfeed.html')
@@ -93,6 +94,7 @@ transcript.on('connection', (socket) => {
         transcript.emit('exit')
     })
 })
+*/
 
 const ingame_overlay = io.of('/ingame_overlay')
 app.get('/ingame_overlay', (req, res) => {
@@ -142,6 +144,10 @@ control.on('connection', (socket) => {
     console.log('connected')
 
     socket.emit('overlay_setting', db)
+
+    socket.on('banner', (data) => {
+        ingame_overlay.emit('banner', data)
+    })
 
     socket.on('round_win', (data) => {
         db.assign({ 

@@ -39,6 +39,10 @@
             overlay_setting(data)
         })
 
+        socket.on('banner', (data) => {
+            banner(data)
+        })
+
         socket.on('round_win', (data) => {
             round_win(data)
         })
@@ -248,6 +252,12 @@
             height: 21px;
             font-size: 18px;
         }
+
+        .banner img {
+            position: absolute;
+            top: 590px;
+            left: 10px;
+        }
     </style>
 </head>
 
@@ -256,16 +266,16 @@
         <div class="overlay_info">
             <div class="teamA">
                 <img src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" alt="" class="team-logo">
-                <p class="text-white text-center team-name">Team</p>
+                <p class="text-white text-center team-name">kiznick</p>
                 <p class="text-white text-center team-score h1">0</p>
             </div>
             <div class="teamB">
                 <img src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" alt="" class="team-logo">
-                <p class="text-white text-center team-name">Team</p>
+                <p class="text-white text-center team-name">kiznick</p>
                 <p class="text-white text-center team-score h1">0</p>
             </div>
             <p class="tournament-name text-white text-center text-uppercase"></p>
-            <p class="tournament-type text-white text-center text-uppercase">/p>
+            <p class="tournament-type text-white text-center text-uppercase"></p>
         </div>
 
         <div class="round_win" style="display: none;">
@@ -273,7 +283,7 @@
             <div class="content">
                 <div class="m-5 row text-white text-center content-inner">
                     <div class="col my-auto">
-                        <p class="h3 text-uppercase round" data-text="round">ROUND 6</p>
+                        <p class="h3 text-uppercase round" data-text="round"></p>
                         <img class="img-fluid" data-image="team" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
                         <p class="h4" data-text="type"></p>
                     </div>
@@ -305,6 +315,10 @@
         </div>
 
         <div id="event-items"></div>
+
+        <div class="banner" style="display: none;">
+            <img src="https://media.discordapp.net/attachments/1013141867518505000/1025396832890785873/liquidman_doing_poster.png?width=480&height=480" alt="" class="img-fluid">
+        </div>
     </div>
     <script>
         var event_logo = 'https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=671&height=671'
@@ -321,7 +335,7 @@
         const $pause_content = $('.pause > .content') 
         const $pause_content_inner = $('.pause > .content > .content-inner')
 
-        let is_round_win_playing , is_pauseing = false
+        let is_round_win_playing, is_pauseing, is_show_banner = false
 
         $(() => {
             $('[data-image="event"]').attr('src', event_logo)
@@ -350,6 +364,24 @@
             if(data.pause.isPaused) {
                 pause(data.pause)
             }
+        }
+
+        function banner(data) {
+            if(is_show_banner) return
+            const banner = data.banner || default_image
+
+            is_show_banner = true
+
+            $('.banner').show()
+            
+            return animateCSS('.banner', 'fadeInLeftBig', () => {
+                setTimeout(() => {
+                    animateCSS('.banner', 'fadeOutLeftBig', () => {
+                        $('.banner').hide()
+                        is_show_banner = false
+                    })
+                }, 3000)
+            })
         }
 
         function round_win(data) {
@@ -451,6 +483,25 @@
                     $el.remove()
                 }, 500)
             }, duration * 1000)
+        }
+
+        const animateCSS = async (element, animation, callback) =>  {
+            const prefix = 'animate__'
+            await (new Promise ((resolve, reject) => {
+                const animationName = `${prefix}${animation}`;
+                const node = document.querySelector(element);
+
+                node.classList.add(`${prefix}animated`, animationName);
+
+                function handleAnimationEnd(event) {
+                    event.stopPropagation();
+                    node.classList.remove(`${prefix}animated`, animationName);
+                    resolve('Animation ended');
+                }
+
+                node.addEventListener('animationend', handleAnimationEnd, {once: true});
+            }))
+            return callback()
         }
     </script>
 </body>

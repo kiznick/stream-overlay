@@ -92,6 +92,10 @@
                 <label for="event_logo">Event Logo:</label>
                 <input type="text" id="event_logo" name="event_logo" placeholder="https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=671&height=671">
             </form>
+
+            <hr>
+            <p class="h3">Banner</p>
+            <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1025396832890785873/liquidman_doing_poster.png?width=480&height=480">ขายเสื้อ</button>
         </div>
     </div>
 </body>
@@ -330,6 +334,16 @@
                 field: $(this).attr('name'),
                 value: $(this).val()
             })
+        })
+
+        $('[data-banner]').on('click', function () {
+            const banner = $(this).data('banner')
+
+            socket.emit('banner', {
+                banner: banner
+            })
+
+            $('#round').val(parseInt(round) + 1)
         })
 
         function FirstUP(string) {
