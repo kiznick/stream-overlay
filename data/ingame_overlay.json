@@ -7,14 +7,14 @@
   },
   "overlay": {
     "teamA": {
-      "name": "Red",
-      "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724777182765127/REDTEAM_TRANSPARENT.png?width=467&height=467",
-      "score": "1"
+      "name": "yellow",
+      "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724777514110996/YELLOWTEAM_TRANSPARENT.png?width=467&height=467",
+      "score": 0
     },
     "teamB": {
-      "name": "Yellow",
-      "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724777514110996/YELLOWTEAM_TRANSPARENT.png?width=467&height=467",
-      "score": "2"
+      "name": "green",
+      "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724776851411014/GREENTEAM_TRANSPARENT.png?width=467&height=467",
+      "score": 0
     },
     "event_logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=671&height=671",
     "tournament": {

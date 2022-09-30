@@ -149,10 +149,8 @@
 
         function overlay_setting(data) {
             updateing = 1
-            $('div.status').show()
-            $('div.auth').hide()
 
-            $('div.status').html('Updating...')
+            $('div.auth').css('pointer-events', 'none')
 
             $('form[data-form="overlay_setting"] input[name="name"]').val(data.overlay.tournament.name)
             $('form[data-form="overlay_setting"] input[name="type"]').val(data.overlay.tournament.type)
@@ -177,8 +175,7 @@
             }
 
             setTimeout(() => {
-                $('div.status').hide()
-                $('div.auth').show()
+                $('div.auth').css('pointer-events', 'unset')
                 updateing = 0
             }, 500)
         }
