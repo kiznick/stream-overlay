@@ -1,25 +1,25 @@
 {
-  "round": "5",
+  "round": null,
   "pause": {
     "isPaused": false,
-    "reason": "Unpause",
+    "reason": null,
     "team_logo": null
   },
   "overlay": {
     "teamA": {
-      "name": "yellow",
-      "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724777514110996/YELLOWTEAM_TRANSPARENT.png?width=467&height=467",
+      "name": "kiznick",
+      "logo": "https://cdn.kiznick.in.th/logo/logo-gold-modern.png",
       "score": 0
     },
     "teamB": {
-      "name": "green",
-      "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724776851411014/GREENTEAM_TRANSPARENT.png?width=467&height=467",
+      "name": "kiznick",
+      "logo": "https://cdn.kiznick.in.th/logo/logo-gold-modern.png",
       "score": 0
     },
-    "event_logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=671&height=671",
+    "event_logo": "https://cdn.kiznick.in.th/logo/logo-gold-modern.png",
     "tournament": {
-      "name": "semi final",
-      "type": "best of 5"
+      "name": "kiznick's Tournament",
+      "type": "kiznick"
     }
   }
 }
