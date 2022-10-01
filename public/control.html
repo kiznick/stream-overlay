@@ -34,6 +34,10 @@
         .card {
             background-color: #1D1D1D;
         }
+
+        hr {
+            border: 1px solid #332E30;
+        }
     </style>
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
     <!-- <script src="https://cdn.socket.io/4.4.1/socket.io.min.js"></script> -->
@@ -229,7 +233,7 @@
                 $('.team-list [data-team="A"] .card-body .card-title').html('')
                 $('.team-list [data-team="A"] .card-body [data-win]').html('Win').attr('data-win', '')
                 $('.team-list [data-team="A"] .card-body [data-pause="Timeout"]').html('Timeout').attr('data-team', '')
-                $('.team-list [data-team="A"] .card-body input[name="game_win"]').val()
+                $('.team-list [data-team="A"] .card-body input[name="game_win"]').val('0')
                 return
             }
 
@@ -238,7 +242,7 @@
             $('.team-list [data-team="A"] .card-body .card-title').html(FirstUP(team))
             $('.team-list [data-team="A"] .card-body [data-win]').html(FirstUP(team) + ' Win').attr('data-win', team)
             $('.team-list [data-team="A"] .card-body [data-pause="Timeout"]').html(FirstUP(team) + ' Timeout').attr('data-team', team)
-            $('.team-list [data-team="A"] .card-body input[name="game_win"]').val()
+            $('.team-list [data-team="A"] .card-body input[name="game_win"]').val('0')
         })
         
         $('[data-teamB]').on('change', function(e) {
@@ -260,7 +264,7 @@
                 $('.team-list [data-team="B"] .card-body .card-title').html('')
                 $('.team-list [data-team="B"] .card-body [data-win]').html('Win').attr('data-win', '')
                 $('.team-list [data-team="B"] .card-body [data-pause="Timeout"]').html('Timeout').attr('data-team', '')
-                $('.team-list [data-team="B"] .card-body input[name="game_win"]').val()
+                $('.team-list [data-team="B"] .card-body input[name="game_win"]').val('0')
                 return
             }
             
@@ -269,7 +273,7 @@
             $('.team-list [data-team="B"] .card-body .card-title').html(FirstUP(team))
             $('.team-list [data-team="B"] .card-body [data-win]').html(FirstUP(team) + ' Win').attr('data-win', team)
             $('.team-list [data-team="B"] .card-body [data-pause="Timeout"]').html(FirstUP(team) + ' Timeout').attr('data-team', team)
-            $('.team-list [data-team="B"] .card-body input[name="game_win"]').val()
+            $('.team-list [data-team="B"] .card-body input[name="game_win"]').val('0')
         })
 
         function select_team(AorB, team) {
