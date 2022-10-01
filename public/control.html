@@ -310,7 +310,7 @@
         })
 
         $(document).on('click', '[data-win]', function () {
-            const team = $(this).data('win')
+            const team = $(this).attr('data-win')
             const round = $('#round').val();
 
             socket.emit('round_win', {
@@ -322,10 +322,10 @@
         })
 
         $(document).on('click', '[data-pause]', function () {
-            const reason = $(this).data('pause')
+            const reason = $(this).attr('data-pause')
 
             if(reason == 'Timeout') {
-                const team = $(this).data('team')
+                const team = $(this).attr('data-team')
                 socket.emit('pause', {
                     reason: reason,
                     team_logo: teams[team]
@@ -355,7 +355,7 @@
         })
 
         $('[data-banner]').on('click', function () {
-            const banner = $(this).data('banner')
+            const banner = $(this).attr('data-banner')
 
             socket.emit('banner', {
                 banner: banner
