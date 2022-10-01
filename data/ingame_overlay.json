@@ -6,6 +6,7 @@
     "team_logo": null
   },
   "overlay": {
+    "display": true,
     "teamA": {
       "name": "kiznick",
       "logo": "https://cdn.kiznick.in.th/logo/logo-gold-modern.png",
