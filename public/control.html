@@ -125,10 +125,15 @@
         const default_image = "https://cdn.kiznick.in.th/logo/logo-gold-modern.png";
 
         const teams = {
-            blue: 'https://media.discordapp.net/attachments/1014724284658225193/1014724776486518914/BLUETEAM_TRANSPARENT.png?width=467&height=467',
-            green: 'https://media.discordapp.net/attachments/1014724284658225193/1014724776851411014/GREENTEAM_TRANSPARENT.png?width=467&height=467',
-            red: 'https://media.discordapp.net/attachments/1014724284658225193/1014724777182765127/REDTEAM_TRANSPARENT.png?width=467&height=467',
-            yellow: 'https://media.discordapp.net/attachments/1014724284658225193/1014724777514110996/YELLOWTEAM_TRANSPARENT.png?width=467&height=467'
+            'blue junior': 'https://media.discordapp.net/attachments/1014724284658225193/1014724804160520332/BLUEICON.png?width=467&height=467',
+            'green junior': 'https://media.discordapp.net/attachments/1014724284658225193/1014724804479295578/GREENICON.png?width=467&height=467',
+            'red junior': 'https://media.discordapp.net/attachments/1014724284658225193/1014724804814852116/REDICON.png?width=467&height=467',
+            'yellow junior': 'https://media.discordapp.net/attachments/1014724284658225193/1014724803808219136/YELLOWICON.png?width=467&height=467',
+
+            'blue senior': 'https://media.discordapp.net/attachments/1014724284658225193/1014724804160520332/BLUEICON.png?width=467&height=467',
+            'green senior': 'https://media.discordapp.net/attachments/1014724284658225193/1014724804479295578/GREENICON.png?width=467&height=467',
+            'red senior': 'https://media.discordapp.net/attachments/1014724284658225193/1014724804814852116/REDICON.png?width=467&height=467',
+            'yellow senior': 'https://media.discordapp.net/attachments/1014724284658225193/1014724803808219136/YELLOWICON.png?width=467&height=467'
         }
 
         var teamA, teamB = null
@@ -321,6 +326,7 @@
 
             socket.emit('round_win', {
                 round: round,
+                team: team,
                 team_logo: teams[team]
             })
 

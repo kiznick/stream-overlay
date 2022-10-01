@@ -286,7 +286,7 @@
                 <div class="col my-auto">
                     <p class="h3 text-uppercase round" data-text="round"></p>
                     <img class="img-fluid" data-image="team" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
-                    <p class="h4" data-text="type"></p>
+                    <p class="mt-1 h4" data-text="team"></p>
                 </div>
                 <div class="col my-auto">
                     <p class="h1"></p>
@@ -396,6 +396,7 @@
             is_round_win_playing = true
 
             let round = data.round || null
+            let team = data.team || null
             let team_logo = data.team_logo || event_logo
             let type = data.type || null
 
@@ -403,9 +404,7 @@
                 $('[data-text="round"]').text('ROUND ' + round)
             }
 
-            if(type) {
-                $('[data-text="type"]').text(type)
-            }
+            $('[data-text="team"]').text(team)
 
             $('[data-image="team"]').attr('src', team_logo)
 
@@ -428,7 +427,7 @@
 
                 setTimeout(function() {
                     $('[data-text="round"]').text('')
-                    $('[data-text="type"]').text('')
+                    $('[data-text="team"]').text('')
                     $('[data-image="team"]').attr('src', event_logo)
                     is_round_win_playing = false
                 }, 500)
