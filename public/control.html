@@ -187,21 +187,24 @@
 
             $('#round').val(parseInt(data.round) + 1)
 
-            $('select[data-teamA]').find('option[value="' + data.overlay.teamA.name + '"]').attr('selected', 'selected')
-            $('select[data-teamB]').find('option[value="' + data.overlay.teamB.name + '"]').attr('selected', 'selected')
+            $('select[data-teamA]').find('option[value="' + data.overlay.teamA.name + '"]').attr('selected', 'selected').change()
+            $('select[data-teamB]').find('option[value="' + data.overlay.teamB.name + '"]').attr('selected', 'selected').change()
             
-            $('.team-list [data-team="A"] img').attr('src', data.overlay.teamA.logo)
-            $('.team-list [data-team="A"] .card-body').show()
-            $('.team-list [data-team="A"] .card-body .card-title').html(FirstUP(data.overlay.teamA.name))
-            $('.team-list [data-team="A"] .card-body [data-win]').html(FirstUP(data.overlay.teamA.name) + ' Win').attr('data-win', data.overlay.teamA.name)
-            $('.team-list [data-team="A"] .card-body [data-pause="Timeout"]').html(FirstUP(data.overlay.teamA.name) + ' Timeout').attr('data-team', data.overlay.teamA.name)
-            $('.team-list [data-team="A"] .card-body input[name="game_win"]').val(data.overlay.teamA.score)
+            // $('.team-list [data-team="A"] img').attr('src', data.overlay.teamA.logo)
+            // $('.team-list [data-team="A"] .card-body').show()
+            // $('.team-list [data-team="A"] .card-body .card-title').html(FirstUP(data.overlay.teamA.name))
+            // $('.team-list [data-team="A"] .card-body [data-win]').html(FirstUP(data.overlay.teamA.name) + ' Win').attr('data-win', data.overlay.teamA.name)
+            // $('.team-list [data-team="A"] .card-body [data-pause="Timeout"]').html(FirstUP(data.overlay.teamA.name) + ' Timeout').attr('data-team', data.overlay.teamA.name)
+            // $('.team-list [data-team="A"] .card-body input[name="game_win"]').val(data.overlay.teamA.score)
 
-            $('.team-list [data-team="B"] img').attr('src', data.overlay.teamB.logo)
-            $('.team-list [data-team="B"] .card-body').show()
-            $('.team-list [data-team="B"] .card-body .card-title').html(FirstUP(data.overlay.teamB.name))
-            $('.team-list [data-team="B"] .card-body [data-win]').html(FirstUP(data.overlay.teamB.name) + ' Win').attr('data-win', data.overlay.teamB.name)
-            $('.team-list [data-team="B"] .card-body [data-pause="Timeout"]').html(FirstUP(data.overlay.teamB.name) + ' Timeout').attr('data-team', data.overlay.teamB.name)
+            // $('.team-list [data-team="B"] img').attr('src', data.overlay.teamB.logo)
+            // $('.team-list [data-team="B"] .card-body').show()
+            // $('.team-list [data-team="B"] .card-body .card-title').html(FirstUP(data.overlay.teamB.name))
+            // $('.team-list [data-team="B"] .card-body [data-win]').html(FirstUP(data.overlay.teamB.name) + ' Win').attr('data-win', data.overlay.teamB.name)
+            // $('.team-list [data-team="B"] .card-body [data-pause="Timeout"]').html(FirstUP(data.overlay.teamB.name) + ' Timeout').attr('data-team', data.overlay.teamB.name)
+            // $('.team-list [data-team="B"] .card-body input[name="game_win"]').val(data.overlay.teamB.score)
+
+            $('.team-list [data-team="A"] .card-body input[name="game_win"]').val(data.overlay.teamA.score)
             $('.team-list [data-team="B"] .card-body input[name="game_win"]').val(data.overlay.teamB.score)
 
             if(data.pause.isPaused) {
@@ -229,8 +232,10 @@
 
             teamA = team
 
-            $('[data-teamB] option').prop('disabled', false)
+            $('[data-teamB] option').prop('disabled', false).prop('selected', false)
             $('[data-teamB] option[value="' + team + '"]').prop('disabled', true)
+
+            $('[data-teamA] option').prop('selected', false)
 
             select_team('A', team)
 
@@ -262,6 +267,8 @@
 
             $('[data-teamA] option').prop('disabled', false)
             $('[data-teamA] option[value="' + team + '"]').prop('disabled', true)
+
+            $('[data-teamB] option').prop('selected', false)
 
             select_team('B', team)
 
