@@ -12,7 +12,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" integrity="sha512-HK5fgLBL+xu6dm/Ii3z4xhlSUyZgTT9tuc/hSrtw6uzJOvgRr2a9jyxxT1ely+B+xFAmJKVSTbpM/CuL7qxO8w==" crossorigin="anonymous" />
-    <link rel="stylesheet" href="./animate.min.css"/>
     <style>
         html,
         body {
@@ -253,10 +252,12 @@
             font-size: 18px;
         }
 
-        .banner img {
+        img.banner {
             position: absolute;
-            top: 590px;
             left: 10px;
+            bottom: 10px;
+            width: 500px;
+            height: 500px;
         }
     </style>
 </head>
@@ -317,9 +318,7 @@
 
     <div id="event-items"></div>
 
-    <div class="banner" style="display: none;">
-        <img src="https://media.discordapp.net/attachments/1013141867518505000/1025396832890785873/liquidman_doing_poster.png?width=480&height=480" alt="" class="img-fluid">
-    </div>
+    <img src="https://media.discordapp.net/attachments/1013141867518505000/1025396832890785873/liquidman_doing_poster.png?width=480&height=480" alt="" class="img-fluid banner" style="display: none;">
 
     <script>
         var event_logo = 'https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=671&height=671'
@@ -379,11 +378,11 @@
 
             is_show_banner = true
 
-            $('.banner').show()
-            
-            return animateCSS('.banner', 'fadeInLeftBig', () => {
+            $('.banner').css('opacity', 0).css('left', '-500px').css('bottom', '10px').show()
+
+            return $('.banner').animate({ 'opacity': 1, 'left': '10px' }, 800, function() {
                 setTimeout(() => {
-                    animateCSS('.banner', 'fadeOutLeftBig', () => {
+                    $('.banner').animate({ 'opacity': 0, 'bottom': '-500px' }, 800, function() {
                         $('.banner').hide()
                         is_show_banner = false
                     })
