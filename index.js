@@ -16,6 +16,7 @@ db.defaults(
             team_logo: null,
         },
         overlay: {
+            display: true,
             teamA: {
                 name: null,
                 logo: null,
@@ -191,6 +192,8 @@ control.on('connection', (socket) => {
             db.get('overlay').get('tournament').assign({ type: data.value }).write()
         } else if(data.field == 'event_logo') {
             db.get('overlay').assign({ event_logo: data.value }).write()
+        } else if(data.field == 'display') {
+            db.get('overlay').assign({ display: data.value }).write()
         }
 
         ingame_overlay.emit('overlay_setting', db)

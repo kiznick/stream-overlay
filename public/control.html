@@ -101,6 +101,9 @@
             <p class="h3">Overlay Setting</p>
 
             <form data-form="overlay_setting">
+                <input type="checkbox" id="display_overlay" name="display_overlay" value="1">
+                <label for="display_overlay"> เปิด Overlay</label>
+
                 <label for="name">Name:</label>
                 <input type="text" id="name" name="name" placeholder="Semi final, final, etc.">
     
@@ -181,28 +184,19 @@
 
             $('div.auth').css('pointer-events', 'none')
 
+            $('form[data-form="overlay_setting"] input[type="checkbox"][name="display_overlay"]').prop("checked", data.overlay.display);
             $('form[data-form="overlay_setting"] input[name="name"]').val(data.overlay.tournament.name)
             $('form[data-form="overlay_setting"] input[name="type"]').val(data.overlay.tournament.type)
             $('form[data-form="overlay_setting"] input[name="event_logo"]').val(data.overlay.event_logo)
 
             $('#round').val(parseInt(data.round) + 1)
 
+
+            $('select[data-teamA] > option').removeAttr('selected')
+            $('select[data-teamB] > option').removeAttr('selected')
+
             $('select[data-teamA]').find('option[value="' + data.overlay.teamA.name + '"]').attr('selected', 'selected').change()
             $('select[data-teamB]').find('option[value="' + data.overlay.teamB.name + '"]').attr('selected', 'selected').change()
-            
-            // $('.team-list [data-team="A"] img').attr('src', data.overlay.teamA.logo)
-            // $('.team-list [data-team="A"] .card-body').show()
-            // $('.team-list [data-team="A"] .card-body .card-title').html(FirstUP(data.overlay.teamA.name))
-            // $('.team-list [data-team="A"] .card-body [data-win]').html(FirstUP(data.overlay.teamA.name) + ' Win').attr('data-win', data.overlay.teamA.name)
-            // $('.team-list [data-team="A"] .card-body [data-pause="Timeout"]').html(FirstUP(data.overlay.teamA.name) + ' Timeout').attr('data-team', data.overlay.teamA.name)
-            // $('.team-list [data-team="A"] .card-body input[name="game_win"]').val(data.overlay.teamA.score)
-
-            // $('.team-list [data-team="B"] img').attr('src', data.overlay.teamB.logo)
-            // $('.team-list [data-team="B"] .card-body').show()
-            // $('.team-list [data-team="B"] .card-body .card-title').html(FirstUP(data.overlay.teamB.name))
-            // $('.team-list [data-team="B"] .card-body [data-win]').html(FirstUP(data.overlay.teamB.name) + ' Win').attr('data-win', data.overlay.teamB.name)
-            // $('.team-list [data-team="B"] .card-body [data-pause="Timeout"]').html(FirstUP(data.overlay.teamB.name) + ' Timeout').attr('data-team', data.overlay.teamB.name)
-            // $('.team-list [data-team="B"] .card-body input[name="game_win"]').val(data.overlay.teamB.score)
 
             $('.team-list [data-team="A"] .card-body input[name="game_win"]').val(data.overlay.teamA.score)
             $('.team-list [data-team="B"] .card-body input[name="game_win"]').val(data.overlay.teamB.score)
@@ -235,8 +229,6 @@
             $('[data-teamB] option').prop('disabled', false).prop('selected', false)
             $('[data-teamB] option[value="' + team + '"]').prop('disabled', true)
 
-            $('[data-teamA] option').prop('selected', false)
-
             select_team('A', team)
 
             if(team == '') {
@@ -267,8 +259,6 @@
 
             $('[data-teamA] option').prop('disabled', false)
             $('[data-teamA] option[value="' + team + '"]').prop('disabled', true)
-
-            $('[data-teamB] option').prop('selected', false)
 
             select_team('B', team)
 
@@ -361,7 +351,7 @@
             }
         })
 
-        $('form[data-form="overlay_setting"] input').on('focusout', function () {
+        $('form[data-form="overlay_setting"] input[type!="checkbox"]').on('focusout', function () {
             if(updateing) return
             
             socket.emit('overlay_setting', {
@@ -378,6 +368,28 @@
             })
 
             $('#round').val(parseInt(round) + 1)
+        })
+
+        $('form[data-form="overlay_setting"] input[type="checkbox"][name="display_overlay"]').change(function(e) {
+            if(this.checked) {
+                $(this).prop("checked", false)
+                if (confirm('ต้องการแสดง Overlay?') == true) {
+                    $(this).prop("checked", true)
+                    socket.emit('overlay_setting', {
+                        field: 'display',
+                        value: true
+                    })
+                }
+            } else {
+                $(this).prop("checked", true)
+                if (confirm('ต้องการซ่อน Overlay?') == true) {
+                    $(this).prop("checked", false)
+                    socket.emit('overlay_setting', {
+                        field: 'display',
+                        value: false
+                    })
+                }
+            }
         })
 
         function FirstUP(string) {
