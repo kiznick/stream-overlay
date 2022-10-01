@@ -208,6 +208,10 @@ test.on('connection', (socket) => {
     })
 })
 
+app.get('/animate.min.css', (req, res) => {
+    res.sendFile(__dirname + '/public/animate.min.css')
+})
+
 http.listen(port, () => {
     console.log(`Socket.IO server running at http://localhost:${port}/`)
 })
