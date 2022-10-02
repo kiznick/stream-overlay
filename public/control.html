@@ -464,10 +464,16 @@
                                             <select data-map-select="${v.uuid}">
                                                 <option value="enable">เปิดใช้งาน</option>
                                                 <option value="disable">ปิดใช้งาน</option>
-                                                <option value="A-pick">Team A Pick</option>
-                                                <option value="A-ban">Team A Ban</option>
-                                                <option value="B-pick">Team B Pick</option>
-                                                <option value="B-ban">Team B Ban</option>
+                                                <optgroup label="Team A">
+                                                    <option value="A-pick-attack">Team B Pick Attack</option>
+                                                    <option value="A-pick-defense">Team B Pick Defense</option>
+                                                    <option value="A-ban">Team B Ban</option>
+                                                </optgroup>
+                                                <optgroup label="Team B">
+                                                    <option value="B-pick-attack">Team B Pick Attack</option>
+                                                    <option value="B-pick-defense">Team B Pick Defense</option>
+                                                    <option value="B-ban">Team B Ban</option>
+                                                </optgroup>
                                             </select>
                                         </div>
                                     </div>

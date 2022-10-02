@@ -101,19 +101,24 @@
         .map-detail .team-name {
             color: white;
             text-align: center;
-            width: auto;
             font-size: 30px;
         }
 
         .map-detail .map-select-status {
             color: white;
             text-align: center;
-            width: auto;
-            font-size: 45px;
+            font-size: 80px;
         }
 
         .map-detail [data-team-logo] {
-            padding-top: calc(var(--map-content-height) / 5);
+            padding-top: calc(var(--map-content-height) / 9);
+        }
+
+        .map-detail [data-team-strategy] {
+            color: white;
+            text-align: center;
+            font-size: 30px;
+            margin-top: -45px;
         }
     </style>
 </head>
@@ -156,6 +161,7 @@
                 $('.map-detail').append(`
                     <div class="col mx-2" data-map-detail="${v.uuid}" ${(v.status == 'disable') ? 'style="display: none;"' : ''}>
                         <p class="map-select-status" style="display: none"></p>
+                        <p class="team-strategy" style="display: none" data-team-strategy></p>
                         <img src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" alt="" class="img-fluid" style="display: none" data-team-logo>
                         <p class="team-name" style="display: none" data-team-name></p>
                         <p class="text-white map-name">${v.displayName}</p>
@@ -174,16 +180,20 @@
 
             let team = null
             let status = data.status
+            let strategy = null
 
             if(!['enable', 'disable'].includes(data.status)) {
                 const status_split = data.status.split('-')
 
                 let teamAorB = status_split[0]
                 status = status_split[1]
+                strategy = status_split[2]
 
                 if(!['A', 'B'].includes(teamAorB)) return
 
                 if(!['ban', 'pick'].includes(status)) return
+
+                if(strategy && !['attack', 'defense'].includes(strategy)) return
 
                 team = map_data.team[teamAorB]
             }
@@ -193,18 +203,19 @@
             if(team && team.name && team.white_logo) {
                 $(`.map-detail [data-map-detail="${data.map}"] [data-team-logo]`).attr('src', team.white_logo).fadeIn(default_animate_time)
                 $(`.map-detail [data-map-detail="${data.map}"] [data-team-name]`).text(team.name).fadeIn(default_animate_time)
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).text(strategy).fadeIn(default_animate_time)
                 $(`.map-detail [data-map-detail="${data.map}"] .map-select-status`).text(status).fadeIn(default_animate_time)
             }
 
             if(status == 'enable') {
-                $(`.map-list [data-map-image="${data.map}"]`).fadeIn(default_animate_time)
+                $(`.map-list [data-map-image="${data.map}"]`).removeClass('map-pick map-ban').fadeIn(default_animate_time)
                 setTimeout(() => {
-                    $(`.map-detail [data-map-detail="${data.map}"]`).fadeIn(default_animate_time)
+                    $(`.map-detail [data-map-detail="${data.map}"]`).removeClass('map-pick map-ban').fadeIn(default_animate_time)
                 }, default_animate_time - (default_animate_time / 2))
             } else if(status == 'disable') {
-                $(`.map-list [data-map-image="${data.map}"]`).fadeOut(default_animate_time)
+                $(`.map-list [data-map-image="${data.map}"]`).fadeOut(default_animate_time).removeClass('map-pick map-ban')
                 setTimeout(() => {
-                    $(`.map-detail [data-map-detail="${data.map}"]`).fadeOut(default_animate_time)
+                    $(`.map-detail [data-map-detail="${data.map}"]`).fadeOut(default_animate_time).removeClass('map-pick map-ban')
                 }, default_animate_time - (default_animate_time / 2))
             } else if(status == 'ban') {
                 $(`.map-list [data-map-image="${data.map}"]`).show().removeClass('map-pick').addClass('map-ban').animate({
