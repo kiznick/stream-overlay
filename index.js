@@ -269,6 +269,18 @@ control.on('connection', (socket) => {
             control.emit('reload')
         }
     })
+
+    socket.on('set_round', (data) => {
+        if(!data.round) return
+
+        if(!data.password || data.password != 'kiznick1AB@#') return
+
+        db.assign({ 
+            round: data.round
+        }).write()
+        
+        control.emit('overlay_setting', db)
+    })
 })
 
 const test = io.of('/test')
