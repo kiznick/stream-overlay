@@ -49,13 +49,18 @@ db_mapveto.setState({
     map: []
 }).write()
 
+const db_agent = low(new FileSync('./data/overlay/agent.json'))
+db_agent.setState({
+    agents: []
+}).write()
+
 const default_disable_map = [
     'ee613ee9-28b7-4beb-9666-08db13bb2244', // The Range
     'd960549e-485c-e861-8d71-aa9d1aed12a2', // Split
 ]
 
 function valorant_get_map() {
-    axios.get('https://valorant-api.com/v1/maps').then(function (response) {
+    axios.get('https://valorant-api.com/v1/maps?language=th-TH').then(function (response) {
         if(response.data.status == 200) {
             const disable_map = db_mapveto.get('disable_map').value()
             for (const [k, v] of Object.entries(response.data.data)) {
@@ -78,6 +83,27 @@ function valorant_get_map() {
 
 valorant_get_map()
 
+function valorant_get_agent() {
+    axios.get('https://valorant-api.com/v1/agents?isPlayableCharacter=true&language=th-TH').then(function (response) {
+        if(response.data.status == 200) {
+            //db_agent.get('agents').assign(response.data.data).write()
+            for (const [k, v] of Object.entries(response.data.data)) {
+                db_agent.get('agents').push({
+                    uuid: v.uuid,
+                    displayName: v.displayName,
+                    description: v.description,
+                    displayIcon: v.displayIcon,
+                    fullPortrait: v.fullPortrait,
+                }).write()
+            }
+        }
+    }).catch(function (error) {
+        console.log(error)
+    })
+}
+
+valorant_get_agent()
+
 const overlay_ingame = io.of('/overlay/ingame')
 app.get('/overlay/ingame', (req, res) => {
     res.sendFile(__dirname + '/public/overlay/ingame.html')
@@ -99,6 +125,19 @@ overlay_mapveto.on('connection', (socket) => {
     overlay_mapveto.emit('map_update', {
         map: db_mapveto.get('map').value(),
         team: db.get('overlay.team').value()
+    })
+})
+
+const overlay_agent = io.of('/overlay/agent')
+app.get('/overlay/agent', (req, res) => {
+    res.sendFile(__dirname + '/public/overlay/agent.html')
+})
+
+overlay_agent.on('connection', (socket) => {
+    console.log('connected')
+
+    overlay_agent.emit('agent_update', {
+        agent: db_agent.get('agents').value()
     })
 })
 
@@ -131,7 +170,7 @@ control.on('connection', (socket) => {
             round: data.round
         }).write()
         overlay_ingame.emit('round_win', data)
-        socket.broadcast.emit('overlay_setting', db)
+        control.emit('overlay_setting', db)
     })
 
     socket.on('map_select', (data) => {
@@ -143,7 +182,7 @@ control.on('connection', (socket) => {
             map: data.map,
             status: data.status
         })
-        socket.broadcast.emit('map_data', db_mapveto)
+        control.emit('map_data', db_mapveto)
     })
 
     socket.on('pause', (data) => {
@@ -154,7 +193,7 @@ control.on('connection', (socket) => {
         }).write()
 
         overlay_ingame.emit('pause', data)
-        socket.broadcast.emit('overlay_setting', db)
+        control.emit('overlay_setting', db)
     })
 
     socket.on('overlay_setting', (data) => {
@@ -175,7 +214,7 @@ control.on('connection', (socket) => {
         }
 
         overlay_ingame.emit('overlay_setting', db)
-        socket.broadcast.emit('overlay_setting', db)
+        control.emit('overlay_setting', db)
     })
 
     socket.on('select_team', (data) => {
@@ -203,8 +242,8 @@ control.on('connection', (socket) => {
             map: db_mapveto.get('map').value(),
             team: db.get('overlay.team').value()
         })
-        socket.broadcast.emit('map_data', db_mapveto)
-        socket.broadcast.emit('overlay_setting', db)
+        control.emit('map_data', db_mapveto)
+        control.emit('overlay_setting', db)
     })
 })
 

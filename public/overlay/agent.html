@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overlay | Agent Select</title>
+    <link rel="preconnect" href="https://media.discordapp.net">
+    <link rel="preconnect" href="https://media.valorant-api.com">
+    <link rel="preconnect" href="https://cdn.kiznick.in.th">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" integrity="sha512-HK5fgLBL+xu6dm/Ii3z4xhlSUyZgTT9tuc/hSrtw6uzJOvgRr2a9jyxxT1ely+B+xFAmJKVSTbpM/CuL7qxO8w==" crossorigin="anonymous" />
+    <style>
+        html,
+        body {
+            width: 1920px;
+            height: 1080px;
+            margin: 0;
+            padding: 0;
+            font-family: 'Bebas Neue', cursive;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: #00ff00;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <!-- <script src="https://cdn.socket.io/4.4.1/socket.io.min.js"></script> -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io('/overlay/agent');
+        
+        socket.on('agent_update', (data) => {
+            return agent_update(data)
+        })
+
+        socket.on('agent_select', (data) => {
+            return agent_select(data)
+        })
+    </script>
+    <style>
+        :root {
+            --agent-wrapper-width: 270px;
+            --agent-wrapper-height: 360px;
+
+            --agent-player-name-height: 40px;
+        }
+        
+        body {
+            width: 1920px;
+            height: 1080px;
+            background: url('https://media.discordapp.net/attachments/1013141867518505000/1025857500261646376/20221002_025100_0000.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /*
+        .agent-wrapper {
+            margin-top: 750px;
+        }
+
+        .agent-team-wrapper {
+            background-color: black;
+            width: 150px;
+            height: 185px;
+        }
+
+        .agent-team-wrapper img {
+            width: 150px;
+            height: 150px;
+        }
+        
+        .agent-team-wrapper p {
+            color: white;
+            text-align: center;
+            font-size: 25px;
+        }
+        */
+        .agent-wrapper {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            margin: auto;
+
+            width: 1500px;
+            height: 700px;
+        }
+
+        [data-agent-position] {
+            margin-left: 12px;
+            margin-right: 12px;
+
+            width: var(--agent-wrapper-width);
+            height: var(--agent-wrapper-height);
+        }
+
+        [data-agent-position] .agent-display {
+            /* background-color: #00ff00; */
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            
+            object-fit: cover;
+
+            width: var(--agent-wrapper-width);
+            height: calc(var(--agent-wrapper-height) - var(--agent-player-name-height));
+
+            border: 1px solid white;
+            padding: 10px;
+        }
+     
+        [data-agent-position] .agent-display:before {
+            content: '';
+            border: 1px solid white;
+            display: block;
+            width: 100%;
+        }
+
+        [data-agent-position] .player-name {
+            background-color: black;
+
+            height: var(--agent-player-name-height);
+            width: var(--agent-wrapper-width);
+        }
+
+        [data-agent-position] p {
+            color: white;
+            text-align: center;
+            font-size: 25px;
+        }
+    </style>
+</head>
+
+<body>
+    
+    <div class="agent-wrapper row">
+        <div class="col-12 row mb-4" data-team-agent="A">
+            <div class="col" data-agent-position="1">
+                <div class="agent-display" style="background-image: url('https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/fullportrait.png')"></div>
+                <div class="player-name">
+                    <p>kiznick</p>
+                </div>
+            </div>
+            <div class="col" data-agent-position="2">
+                <div class="agent-display" style="background-image: url('https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/fullportrait.png')"></div>
+                <div class="player-name">
+                    <p>kiznick</p>
+                </div>
+            </div>
+            <div class="col" data-agent-position="3">
+                <div class="agent-display" style="background-image: url('https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/fullportrait.png')"></div>
+                <div class="player-name">
+                    <p>kiznick</p>
+                </div>
+            </div>
+            <div class="col" data-agent-position="4">
+                <div class="agent-display" style="background-image: url('https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/fullportrait.png')"></div>
+                <div class="player-name">
+                    <p>kiznick</p>
+                </div>
+            </div>
+            <div class="col" data-agent-position="5">
+                <div class="agent-display" style="background-image: url('https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/fullportrait.png')"></div>
+                <div class="player-name">
+                    <p>kiznick</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 row" data-team-agent="B">
+            <div class="col" data-agent-position="1">
+                <div class="agent-display" style="background-image: url('https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/fullportrait.png')"></div>
+                <div class="player-name">
+                    <p>kiznick</p>
+                </div>
+            </div>
+            <div class="col" data-agent-position="2">
+                <div class="agent-display" style="background-image: url('https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/fullportrait.png')"></div>
+                <div class="player-name">
+                    <p>kiznick</p>
+                </div>
+            </div>
+            <div class="col" data-agent-position="3">
+                <div class="agent-display" style="background-image: url('https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/fullportrait.png')"></div>
+                <div class="player-name">
+                    <p>kiznick</p>
+                </div>
+            </div>
+            <div class="col" data-agent-position="4">
+                <div class="agent-display" style="background-image: url('https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/fullportrait.png')"></div>
+                <div class="player-name">
+                    <p>kiznick</p>
+                </div>
+            </div>
+            <div class="col" data-agent-position="5">
+                <div class="agent-display" style="background-image: url('https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/fullportrait.png')"></div>
+                <div class="player-name">
+                    <p>kiznick</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="map-list row gx-1"></div>
+
+    <div class="map-detail row gx-1"></div>
+
+    <script>
+        var event_logo = 'https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=671&height=671'
+
+        const default_image = "https://cdn.kiznick.in.th/logo/logo-gold-modern.png";
+        
+        const default_animate_time = 500;
+
+        let agent_data = {}
+
+        $(() => {
+            $('[data-image="event"]').attr('src', event_logo)
+        })
+
+        function map_agent(data) {
+            agent_data = data
+
+            console.log(agent_data)
+
+            $('.map-list').html('')
+            $('.map-detail').html('')
+
+            for (const [k, v] of Object.entries(agent_data.map)) {
+                $('.map-list').append(`<div class="col map-content mx-2" data-map-image="${v.uuid}" style="background-image: url('${v.splash}'); ${(v.status == 'disable') ? 'display: none;' : ''}"></div>`)
+                $('.map-detail').append(`
+                    <div class="col mx-2" data-map-detail="${v.uuid}" ${(v.status == 'disable') ? 'style="display: none;"' : ''}>
+                        <p class="map-select-status" style="display: none"></p>
+                        <p class="team-strategy" style="display: none" data-team-strategy></p>
+                        <img src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" alt="" class="img-fluid" style="display: none" data-team-logo>
+                        <p class="team-name" style="display: none" data-team-name></p>
+                        <p class="text-white map-name">${v.displayName}</p>
+                    </div>
+                `)
+
+                map_agent({
+                    map: v.uuid,
+                    status: v.status,
+                })
+            }
+        }
+
+        function map_agent(data) {
+            if(!data.map || !data.status) return
+
+            let team = null
+            let status = data.status
+            let strategy = null
+
+            if(!['enable', 'disable'].includes(data.status)) {
+                const status_split = data.status.split('-')
+
+                let teamAorB = status_split[0]
+                status = status_split[1]
+                strategy = status_split[2]
+
+                if(!['A', 'B'].includes(teamAorB)) return
+
+                if(!['ban', 'pick'].includes(status)) return
+
+                if(strategy && !['attack', 'defense'].includes(strategy)) return
+
+                team = map_data.team[teamAorB]
+            }
+
+            console.log(data)
+
+            if(team && team.name && team.white_logo) {
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-logo]`).attr('src', team.white_logo).fadeIn(default_animate_time)
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-name]`).text(team.name).fadeIn(default_animate_time)
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).html(strategy || "&#160;").fadeIn(default_animate_time)
+                $(`.map-detail [data-map-detail="${data.map}"] .map-select-status`).text(status).fadeIn(default_animate_time)
+            } else {
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-logo]`).fadeOut(default_animate_time).attr('src', default_image)
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-name]`).fadeOut(default_animate_time).text('')
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).fadeOut(default_animate_time).html("&#160;")
+                $(`.map-detail [data-map-detail="${data.map}"] .map-select-status`).fadeOut(default_animate_time).text('')
+            }
+
+            if(status == 'enable') {
+                $(`.map-list [data-map-image="${data.map}"]`).removeClass('map-pick map-ban').fadeIn(default_animate_time)
+                setTimeout(() => {
+                    $(`.map-detail [data-map-detail="${data.map}"]`).removeClass('map-pick map-ban').fadeIn(default_animate_time)
+                }, default_animate_time - (default_animate_time / 2))
+            } else if(status == 'disable') {
+                $(`.map-list [data-map-image="${data.map}"]`).fadeOut(default_animate_time).removeClass('map-pick map-ban')
+                setTimeout(() => {
+                    $(`.map-detail [data-map-detail="${data.map}"]`).fadeOut(default_animate_time).removeClass('map-pick map-ban')
+                }, default_animate_time - (default_animate_time / 2))
+            } else if(status == 'ban') {
+                $(`.map-list [data-map-image="${data.map}"]`).show().removeClass('map-pick').addClass('map-ban').animate({
+                    'margin-top': '16px'
+                }, default_animate_time)
+                setTimeout(() => {
+                    $(`.map-detail [data-map-detail="${data.map}"]`).show().removeClass('map-pick').addClass('map-ban').animate({
+                        'margin-top': '16px'
+                    }, default_animate_time)
+                    $(`.map-detail [data-map-detail="${data.map}"] .map-name`).animate({
+                        'bottom': '-32px'
+                    }, default_animate_time)
+                }, default_animate_time - (default_animate_time / 2))
+            } else if(status == 'pick') {
+                $(`.map-list [data-map-image="${data.map}"]`).show().removeClass('map-ban').addClass('map-pick').animate({
+                    'margin-top': '-16px'
+                }, default_animate_time)
+                setTimeout(() => {
+                    $(`.map-detail [data-map-detail="${data.map}"]`).show().removeClass('map-ban').addClass('map-pick').animate({
+                        'margin-top': '-16px'
+                    }, default_animate_time)
+                    $(`.map-detail [data-map-detail="${data.map}"] .map-name`).animate({
+                        'bottom': '0px'
+                    }, default_animate_time)
+                }, default_animate_time - (default_animate_time / 2))
+            }
+        }
+    </script>
+</body>
+
+</html>
