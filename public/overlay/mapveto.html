@@ -137,13 +137,6 @@
 
         let map_data = {}
 
-        const $round_win = $('.round_win')
-        const $round_win_background = $('.round_win > .background')
-        const $round_win_content = $('.round_win > .content') 
-        const $round_win_content_inner = $('.round_win > .content > .content-inner')
-
-        let is_round_win_playing, is_pauseing, is_show_banner = false
-
         $(() => {
             $('[data-image="event"]').attr('src', event_logo)
         })
@@ -213,14 +206,14 @@
             }
 
             if(status == 'enable') {
-                $(`.map-list [data-map-image="${data.map}"]`).removeClass('map-pick map-ban').fadeIn(default_animate_time)
+                $(`.map-list [data-map-image="${data.map}"]`).css('margin-top', 'unset').removeClass('map-pick map-ban').fadeIn(default_animate_time)
                 setTimeout(() => {
-                    $(`.map-detail [data-map-detail="${data.map}"]`).removeClass('map-pick map-ban').fadeIn(default_animate_time)
+                    $(`.map-detail [data-map-detail="${data.map}"]`).css('bottom', 'unset').removeClass('map-pick map-ban').fadeIn(default_animate_time)
                 }, default_animate_time - (default_animate_time / 2))
             } else if(status == 'disable') {
-                $(`.map-list [data-map-image="${data.map}"]`).fadeOut(default_animate_time).removeClass('map-pick map-ban')
+                $(`.map-list [data-map-image="${data.map}"]`).fadeOut(default_animate_time).removeClass('map-pick map-ban').css('margin-top', 'unset')
                 setTimeout(() => {
-                    $(`.map-detail [data-map-detail="${data.map}"]`).fadeOut(default_animate_time).removeClass('map-pick map-ban')
+                    $(`.map-detail [data-map-detail="${data.map}"]`).fadeOut(default_animate_time).removeClass('map-pick map-ban').css('bottom', 'unset')
                 }, default_animate_time - (default_animate_time / 2))
             } else if(status == 'ban') {
                 $(`.map-list [data-map-image="${data.map}"]`).show().removeClass('map-pick').addClass('map-ban').animate({
