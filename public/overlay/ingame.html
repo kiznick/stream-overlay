@@ -362,6 +362,10 @@
                     name: null,
                     type: null,
                 }
+            },
+            banner: {
+                banner: null,
+                duration: null,
             }
         }
 
@@ -376,6 +380,8 @@
         const $pause_content_inner = $('.pause > .content > .content-inner')
 
         let is_round_win_playing, is_pauseing, is_show_banner = false
+
+        let banner_interval = null
 
         $(() => {
             $('[data-image="event"]').attr('src', event_logo)
@@ -411,15 +417,19 @@
             } else {
                 $('.overlay').hide()
             }
+
+            banner(data.banner)
         }
 
+        // Banner fix time
+        /*
         function banner(data) {
             if(is_show_banner) return
+            is_show_banner = true
+
             const banner = data.banner || default_image
             const duration = data.duration || 5
-                //JSON.parse(str);
-
-            is_show_banner = true
+            
 
             function banner_loop(banner_list) {
                 let image = banner_list.shift()
@@ -444,6 +454,51 @@
                 return banner_loop(JSON.parse(banner))
             } else {
                 return banner_loop([banner])
+            }
+        }
+        */
+
+        // Banner open - close
+        function banner(data) {
+            if(data.banner == null) {
+                if(!is_show_banner) return
+                return $('.banner').animate({ 'opacity': 0, 'bottom': '-500px' }, 800, function() {
+                    $('.banner').hide()
+                    clearTimeout(banner_interval)
+                    is_show_banner = false
+                })
+            }
+
+            if(is_show_banner) return
+            is_show_banner = true
+
+            const banner = data.banner || default_image
+            const duration = data.duration || 3
+
+            function banner_loop(banner_list) {
+                let image = banner_list.shift()
+
+                $('.banner').attr('src', image).css('opacity', 0).css('left', '-500px').css('bottom', '10px').show()
+                return $('.banner').animate({ 'opacity': 1, 'left': '10px' }, 800, function() {
+                    banner_interval = setTimeout(() => {
+                        $('.banner').animate({ 'opacity': 0, 'bottom': '-500px' }, 800, function() {
+                            $('.banner').hide()
+
+                            if(banner_list.length > 0) {
+                                banner_loop(banner_list)
+                            } else {
+                                banner_loop(JSON.parse(banner))
+                            }
+                        })
+                    }, duration * 1000)
+                })
+            }
+
+            if(isJson(banner)) {
+                return banner_loop(JSON.parse(banner))
+            } else {
+                $('.banner').attr('src', banner).css('opacity', 0).css('left', '-500px').css('bottom', '10px').show()
+                return $('.banner').animate({ 'opacity': 1, 'left': '10px' }, 800)
             }
         }
 

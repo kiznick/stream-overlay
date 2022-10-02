@@ -131,14 +131,20 @@
                 <hr>
                 <p class="h3">Banner</p>
 
+                <!-- 
                 <label for="banner_duration">Duration (Second):</label>
                 <input type="number" min="1" id="banner_duration" name="banner_duration" value="5">
+                -->
 
-                <button class="btn btn-success" data-banner='["https://media.discordapp.net/attachments/1013141867518505000/1026157994641199164/Green_Shirt_Pre-order.png?width=516&height=516", "https://media.discordapp.net/attachments/1013141867518505000/1026157995039666197/Red_Shirt_Pre-order.png?width=516&height=516", "https://media.discordapp.net/attachments/1013141867518505000/1026157995391983748/Yellow_Shirt_Pre-order.png?width=516&height=516"]'>ขายเสื้อ 3 สี</button>
-                <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1026157995391983748/Yellow_Shirt_Pre-order.png?width=516&height=516">ขายเสื้อสีเหลือง</button>
-                <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1026157995039666197/Red_Shirt_Pre-order.png?width=516&height=516">ขายเสื้อสีแดง</button>
-                <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1026157994641199164/Green_Shirt_Pre-order.png?width=516&height=516">ขายเสื้อสีเขียว</button>
-            
+                <div class="banner">
+                    <button class="btn btn-success" data-banner='["https://media.discordapp.net/attachments/1013141867518505000/1026157994641199164/Green_Shirt_Pre-order.png?width=516&height=516", "https://media.discordapp.net/attachments/1013141867518505000/1026157995039666197/Red_Shirt_Pre-order.png?width=516&height=516", "https://media.discordapp.net/attachments/1013141867518505000/1026157995391983748/Yellow_Shirt_Pre-order.png?width=516&height=516"]'>ขายเสื้อ 3 สี</button>
+                    <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1026157995391983748/Yellow_Shirt_Pre-order.png?width=516&height=516">ขายเสื้อสีเหลือง</button>
+                    <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1026157995039666197/Red_Shirt_Pre-order.png?width=516&height=516">ขายเสื้อสีแดง</button>
+                    <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1026157994641199164/Green_Shirt_Pre-order.png?width=516&height=516">ขายเสื้อสีเขียว</button>
+                </div>
+
+                <button class="btn btn-danger banner-hide" style="display: none;">Hide Banner</button>
+
                 <hr>
                 <p class="h3">Map veto</p>
                 <div class="row" data-map-selector></div>
@@ -347,6 +353,14 @@
                     $('#unpause').hide()
                 }
 
+                if(data.banner.banner) {
+                    $('.banner').hide()
+                    $('.banner-hide').show()
+                } else {
+                    $('.banner').show()
+                    $('.banner-hide').hide()
+                }
+
                 setTimeout(() => {
                     $('div.auth').css('pointer-events', 'unset')
                     updateing = 0
@@ -510,12 +524,24 @@
                 const banner = $(this).attr('data-banner')
                 const duration = $(this).attr('data-duration') || $('input[name="banner_duration"]').val() || 5
 
+                $('.banner').hide()
+                $('.banner-hide').show()
+
+
                 socket.emit('banner', {
                     banner: banner,
                     duration: duration
                 })
+            })
 
-                $('#round').val(parseInt(round) + 1)
+            // Hide Banner
+            $('.banner-hide').on('click', function () {
+                $('.banner').show()
+                $('.banner-hide').hide()
+
+                socket.emit('banner', {
+                    banner: null
+                })
             })
 
             // Map Veto

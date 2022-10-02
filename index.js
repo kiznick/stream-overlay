@@ -41,6 +41,10 @@ db.defaults({
             name: null,
             type: null,
         }
+    },
+    banner: {
+        banner: null,
+        duration: null,
     }
 }).write()
 
@@ -162,13 +166,20 @@ control.on('connection', (socket) => {
     socket.emit('map_data', db_mapveto)
 
     socket.on('banner', (data) => {
+        db.get('banner').assign({ 
+            banner: data.banner || null,
+            duration: data.duration || null,
+        }).write()
+
         overlay_ingame.emit('banner', data)
+        control.emit('overlay_setting', db)
     })
 
     socket.on('round_win', (data) => {
         db.assign({ 
             round: data.round
         }).write()
+        
         overlay_ingame.emit('round_win', data)
         control.emit('overlay_setting', db)
     })
