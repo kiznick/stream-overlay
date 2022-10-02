@@ -213,13 +213,13 @@
                 $(`.map-list [data-map-image="${data.map}"]`).css('margin-top', 'unset').removeClass('map-pick map-ban').fadeIn(default_animate_time)
                 setTimeout(() => {
                     $(`.map-detail [data-map-detail="${data.map}"]`).css('bottom', 'unset').removeClass('map-pick map-ban').fadeIn(default_animate_time)
-                    $(`.map-detail [data-map-detail="${data.map}"] .map-name`).css('bottom', 'unset').fadeIn(default_animate_time)
+                    $(`.map-detail [data-map-detail="${data.map}"] .map-name`).css('bottom', '0px').fadeIn(default_animate_time)
                 }, default_animate_time - (default_animate_time / 2))
             } else if(status == 'disable') {
                 $(`.map-list [data-map-image="${data.map}"]`).fadeOut(default_animate_time).removeClass('map-pick map-ban').css('margin-top', 'unset')
                 setTimeout(() => {
                     $(`.map-detail [data-map-detail="${data.map}"]`).fadeOut(default_animate_time).removeClass('map-pick map-ban').css('bottom', 'unset')
-                    $(`.map-detail [data-map-detail="${data.map}"] .map-name`).fadeOut(default_animate_time).css('bottom', 'unset')
+                    $(`.map-detail [data-map-detail="${data.map}"] .map-name`).fadeOut(default_animate_time).css('bottom', '0px')
                 }, default_animate_time - (default_animate_time / 2))
             } else if(status == 'ban') {
                 $(`.map-list [data-map-image="${data.map}"]`).show().removeClass('map-pick').addClass('map-ban').animate({
