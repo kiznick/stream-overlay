@@ -210,16 +210,24 @@
             }
 
             if(status == 'enable') {
-                $(`.map-list [data-map-image="${data.map}"]`).css('margin-top', 'unset').removeClass('map-pick map-ban').fadeIn(default_animate_time)
+                $(`.map-list [data-map-image="${data.map}"]`).animate({
+                        'margin-top': ''
+                }, default_animate_time).removeClass('map-pick map-ban').fadeIn(default_animate_time)
                 setTimeout(() => {
                     $(`.map-detail [data-map-detail="${data.map}"]`).css('bottom', 'unset').removeClass('map-pick map-ban').fadeIn(default_animate_time)
-                    $(`.map-detail [data-map-detail="${data.map}"] .map-name`).css('bottom', '').fadeIn(default_animate_time)
+                    $(`.map-detail [data-map-detail="${data.map}"] .map-name`).animate({
+                        'bottom': '-16px'
+                    }, default_animate_time).fadeIn(default_animate_time)
                 }, default_animate_time - (default_animate_time / 2))
             } else if(status == 'disable') {
-                $(`.map-list [data-map-image="${data.map}"]`).fadeOut(default_animate_time).removeClass('map-pick map-ban').css('margin-top', 'unset')
+                $(`.map-list [data-map-image="${data.map}"]`).animate({
+                        'margin-top': ''
+                }, default_animate_time).removeClass('map-pick map-ban').fadeOut(default_animate_time)
                 setTimeout(() => {
                     $(`.map-detail [data-map-detail="${data.map}"]`).fadeOut(default_animate_time).removeClass('map-pick map-ban').css('bottom', 'unset')
-                    $(`.map-detail [data-map-detail="${data.map}"] .map-name`).fadeOut(default_animate_time).css('bottom', '')
+                    $(`.map-detail [data-map-detail="${data.map}"] .map-name`).animate({
+                        'bottom': '-16px'
+                    }, default_animate_time).fadeOut(default_animate_time)
                 }, default_animate_time - (default_animate_time / 2))
             } else if(status == 'ban') {
                 $(`.map-list [data-map-image="${data.map}"]`).show().removeClass('map-pick').addClass('map-ban').animate({
