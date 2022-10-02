@@ -1,3 +1,5 @@
+const axios = require('axios').default;
+
 const app = require('express')()
 const http = require('http').Server(app)
 const io = require('socket.io')(http)
@@ -6,124 +8,97 @@ const port = process.env.PORT || 3000
 const low = require('lowdb')
 const FileSync = require('lowdb/adapters/FileSync')
  
-const db = low(new FileSync('./data/ingame_overlay.json'))
-db.defaults(
-    {
-        round: 1,
-        pause: {
-            isPaused: false,
-            reason: null,
-            team_logo: null,
-        },
-        overlay: {
-            display: true,
-            teamA: {
+const db = low(new FileSync('./data/overlay/ingame.json'))
+db.defaults({
+    round: null,
+    pause: {
+        isPaused: false,
+        reason: null,
+        team: null,
+    },
+    overlay: {
+        display: true,
+        team: {
+            A: {
+                id: null,
+                group: null,
                 name: null,
                 logo: null,
+                white_logo: null,
                 score: null,
             },
-            teamB: {
+            B: {
+                id: null,
+                group: null,
                 name: null,
                 logo: null,
+                white_logo: null,
                 score: null,
-            },
-            event_logo: null,
-            tournament: {
-                name: null,
-                type: null,
             }
+        },
+        event_logo: null,
+        tournament: {
+            name: null,
+            type: null,
         }
     }
-).write()
+}).write()
 
-/*
-const killfeed = io.of('/killfeed')
-app.get('/killfeed', (req, res) => {
-    res.sendFile(__dirname + '/public/killfeed.html')
+const db_mapveto = low(new FileSync('./data/overlay/mapveto.json'))
+db_mapveto.setState({
+    map: []
+}).write()
+
+const default_disable_map = [
+    'ee613ee9-28b7-4beb-9666-08db13bb2244', // The Range
+    'd960549e-485c-e861-8d71-aa9d1aed12a2', // Split
+]
+
+function valorant_get_map() {
+    axios.get('https://valorant-api.com/v1/maps').then(function (response) {
+        if(response.data.status == 200) {
+            const disable_map = db_mapveto.get('disable_map').value()
+            for (const [k, v] of Object.entries(response.data.data)) {
+                db_mapveto.get('map').push({
+                    uuid: v.uuid,
+                    displayName: v.displayName,
+                    coordinates: v.coordinates,
+                    displayIcon: v.displayIcon,
+                    listViewIcon: v.listViewIcon,
+                    splash: v.splash,
+                    status: (default_disable_map.includes(v.uuid)) ? 'disable' : 'enable'
+                }).write()
+            }
+
+        }
+    }).catch(function (error) {
+        console.log(error)
+    })
+}
+
+valorant_get_map()
+
+const overlay_ingame = io.of('/overlay/ingame')
+app.get('/overlay/ingame', (req, res) => {
+    res.sendFile(__dirname + '/public/overlay/ingame.html')
 })
 
-killfeed.on('connection', (socket) => {
+overlay_ingame.on('connection', (socket) => {
     console.log('connected')
-    socket.on('show', (msg) => {
-        console.log('emit')
-        killfeed.emit('show', msg)
-    })
-
-    socket.on('reload', (msg) => {
-        console.log('reload')
-        killfeed.emit('reload')
-    })
+    overlay_ingame.emit('overlay_setting', db)
 })
 
-const alert = io.of('/alert')
-app.get('/alert', (req, res) => {
-    res.sendFile(__dirname + '/public/alert.html')
+const overlay_mapveto = io.of('/overlay/mapveto')
+app.get('/overlay/mapveto', (req, res) => {
+    res.sendFile(__dirname + '/public/overlay/mapveto.html')
 })
 
-alert.on('connection', (socket) => {
+overlay_mapveto.on('connection', (socket) => {
     console.log('connected')
-    socket.on('show', (msg) => {
-        console.log('emit')
-        alert.emit('show', msg)
-    })
 
-    socket.on('reload', (msg) => {
-        console.log('reload')
-        alert.emit('reload')
-    })
-})
-
-const transcript = io.of('/transcript')
-app.get('/transcript', (req, res) => {
-    res.sendFile(__dirname + '/public/transcript.html');
-})
-
-transcript.on('connection', (socket) => {
-    console.log('connected')
-    socket.on('show', (msg) => {
-        console.log(msg)
-        transcript.emit('show', msg)
-    })
-
-    socket.on('reload', (msg) => {
-        console.log('reload')
-        transcript.emit('reload')
-    })
-
-    socket.on('exit', (msg) => {
-        console.log('exit')
-        transcript.emit('exit')
-    })
-})
-*/
-
-const ingame_overlay = io.of('/ingame_overlay')
-app.get('/ingame_overlay', (req, res) => {
-    res.sendFile(__dirname + '/public/ingame_overlay.html')
-})
-
-ingame_overlay.on('connection', (socket) => {
-    console.log('connected')
-    ingame_overlay.emit('overlay_setting', db)
-
-    socket.on('round_win', (msg) => {
-        console.log(msg)
-        ingame_overlay.emit('round_win', msg)
-    })
-
-    socket.on('show', (msg) => {
-        console.log(msg)
-        ingame_overlay.emit('show', msg)
-    })
-
-    socket.on('reload', (msg) => {
-        console.log('reload')
-        ingame_overlay.emit('reload')
-    })
-
-    socket.on('exit', (msg) => {
-        console.log('exit')
-        ingame_overlay.emit('exit')
+    overlay_mapveto.emit('map_update', {
+        map: db_mapveto.get('map').value(),
+        team: db.get('overlay.team').value()
     })
 })
 
@@ -145,58 +120,89 @@ control.on('connection', (socket) => {
     console.log('connected')
 
     socket.emit('overlay_setting', db)
+    socket.emit('map_data', db_mapveto)
 
     socket.on('banner', (data) => {
-        ingame_overlay.emit('banner', data)
+        overlay_ingame.emit('banner', data)
     })
 
     socket.on('round_win', (data) => {
         db.assign({ 
             round: data.round
         }).write()
-        ingame_overlay.emit('round_win', data)
+        overlay_ingame.emit('round_win', data)
         socket.broadcast.emit('overlay_setting', db)
+    })
+
+    socket.on('map_select', (data) => {
+        db_mapveto.get('map').find({ uuid: data.map }).assign({ 
+            status: data.status
+        }).write()
+
+        overlay_mapveto.emit('map_select', {
+            map: data.map,
+            status: data.status
+        })
+        socket.broadcast.emit('map_data', db_mapveto)
     })
 
     socket.on('pause', (data) => {
         db.get('pause').assign({ 
             isPaused: (data.reason == 'Unpause') ? false : true,
             reason: data.reason || null,
-            team_logo: data.team_logo || null
+            team: data.team || null
         }).write()
 
-        ingame_overlay.emit('pause', data)
+        overlay_ingame.emit('pause', data)
         socket.broadcast.emit('overlay_setting', db)
     })
 
     socket.on('overlay_setting', (data) => {
+
         console.log(data)
 
-        if(data.action && data.action == 'select_team') {
-            if(data.team == 'A') {
-                db.get('overlay').get('teamA').assign({
-                    name: data.name,
-                    logo: data.logo,
-                    score: data.score
-                }).write()
-            } else if(data.team == 'B') {
-                db.get('overlay').get('teamB').assign({
-                    name: data.name,
-                    logo: data.logo,
-                    score: data.score
-                }).write()
-            }
-        } else if(data.field == 'name') {
+        if(data.field == 'name') {
             db.get('overlay').get('tournament').assign({ name: data.value }).write()
         } else if(data.field == 'type') {
             db.get('overlay').get('tournament').assign({ type: data.value }).write()
         } else if(data.field == 'event_logo') {
             db.get('overlay').assign({ event_logo: data.value }).write()
         } else if(data.field == 'display') {
+
+            if(![true, false].includes(data.value)) return
+
             db.get('overlay').assign({ display: data.value }).write()
         }
 
-        ingame_overlay.emit('overlay_setting', db)
+        overlay_ingame.emit('overlay_setting', db)
+        socket.broadcast.emit('overlay_setting', db)
+    })
+
+    socket.on('select_team', (data) => {
+        if(!['A', 'B'].includes(data.team)) return
+
+        db.get('overlay').get('team').get(data.team).assign({
+            ...data.data,
+            score: data.score
+        }).write()
+
+        let disable_map = db_mapveto.get('map').filter({'status': 'disable'}).map('uuid').value()
+
+        db_mapveto.get('map').each((map) => {map.status = 'enable'}).write()
+
+        for (const uuid of disable_map) {
+            db_mapveto.get('map').find({uuid: uuid}).assign({
+                status: 'disable'
+            }).write()
+        }
+        
+        console.log(disable_map)
+
+        overlay_ingame.emit('overlay_setting', db)
+        overlay_mapveto.emit('map_update', {
+            map: db_mapveto.get('map').value(),
+            team: db.get('overlay.team').value()
+        })
         socket.broadcast.emit('overlay_setting', db)
     })
 })

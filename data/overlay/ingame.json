@@ -1,0 +1,34 @@
+{
+  "round": "10",
+  "pause": {
+    "isPaused": false,
+    "reason": "Unpause",
+    "team": null
+  },
+  "overlay": {
+    "display": true,
+    "team": {
+      "A": {
+        "group": 1,
+        "name": "Blue Junior",
+        "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724804160520332/BLUEICON.png?width=467&height=467",
+        "white_logo": "https://media.discordapp.net/attachments/1014724284658225193/1026036779352072222/BLUE_WHITE.png",
+        "score": 0,
+        "id": "1"
+      },
+      "B": {
+        "group": 1,
+        "name": "Red Junior",
+        "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724804814852116/REDICON.png?width=467&height=467",
+        "white_logo": "https://media.discordapp.net/attachments/1014724284658225193/1026036780002185297/RED_WHITE.png",
+        "score": 0,
+        "id": "3"
+      }
+    },
+    "event_logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=467&height=467",
+    "tournament": {
+      "name": "",
+      "type": null
+    }
+  }
+}

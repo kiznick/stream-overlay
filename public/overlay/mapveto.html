@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overlay | Mapveto</title>
+    <link rel="preconnect" href="https://media.discordapp.net">
+    <link rel="preconnect" href="https://media.valorant-api.com">
+    <link rel="preconnect" href="https://cdn.kiznick.in.th">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" integrity="sha512-HK5fgLBL+xu6dm/Ii3z4xhlSUyZgTT9tuc/hSrtw6uzJOvgRr2a9jyxxT1ely+B+xFAmJKVSTbpM/CuL7qxO8w==" crossorigin="anonymous" />
+    <style>
+        html,
+        body {
+            width: 1920px;
+            height: 1080px;
+            margin: 0;
+            padding: 0;
+            font-family: 'Bebas Neue', cursive;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: #00ff00;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <!-- <script src="https://cdn.socket.io/4.4.1/socket.io.min.js"></script> -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io('/overlay/mapveto');
+        
+        socket.on('map_update', (data) => {
+            return map_update(data)
+        })
+
+        socket.on('map_select', (data) => {
+            return map_select(data)
+        })
+    </script>
+    <style>
+        :root {
+            --map-content-height: 700px;
+        }
+        
+        body {
+            width: 1920px;
+            height: 1080px;
+            background: url('https://media.discordapp.net/attachments/1013141867518505000/1025857500261646376/20221002_025100_0000.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .map-list, .map-detail {
+            position: absolute;
+            right: 0;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            width: 1850px;
+            height: var(--map-content-height);
+        }
+
+        .map-content {
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: var(--map-content-height);
+
+            -webkit-transition: all 0.5s ease;
+            -moz-transition: all 0.5s ease;
+            -o-transition: all 0.5s ease;
+            transition: all 0.5s ease;
+        }
+
+        .map-content.map-ban {
+            filter: blur(5px);
+            -webkit-filter: blur(5px);
+        }
+
+        .map-detail {
+            -webkit-transition: all 0.5s ease;
+            -moz-transition: all 0.5s ease;
+            -o-transition: all 0.5s ease;
+            transition: all 0.5s ease;
+        }
+
+        .map-detail .map-name {
+            position: absolute;
+            font-size: 50px;
+            bottom: -16px;
+            margin-left: 16px;
+        }
+
+        .map-detail .team-name {
+            color: white;
+            text-align: center;
+            width: auto;
+            font-size: 30px;
+        }
+
+        .map-detail .map-select-status {
+            color: white;
+            text-align: center;
+            width: auto;
+            font-size: 45px;
+        }
+
+        .map-detail [data-team-logo] {
+            padding-top: calc(var(--map-content-height) / 5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="map-list row gx-1"></div>
+
+    <div class="map-detail row gx-1"></div>
+
+    <script>
+        var event_logo = 'https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=671&height=671'
+
+        const default_image = "https://cdn.kiznick.in.th/logo/logo-gold-modern.png";
+        
+        const default_animate_time = 500;
+
+        let map_data = {}
+
+        const $round_win = $('.round_win')
+        const $round_win_background = $('.round_win > .background')
+        const $round_win_content = $('.round_win > .content') 
+        const $round_win_content_inner = $('.round_win > .content > .content-inner')
+
+        let is_round_win_playing, is_pauseing, is_show_banner = false
+
+        $(() => {
+            $('[data-image="event"]').attr('src', event_logo)
+        })
+
+        function map_update(data) {
+            map_data = data
+
+            console.log(map_data)
+
+            $('.map-list').html('')
+            $('.map-detail').html('')
+
+            for (const [k, v] of Object.entries(map_data.map)) {
+                $('.map-list').append(`<div class="col map-content mx-2" data-map-image="${v.uuid}" style="background-image: url('${v.splash}'); ${(v.status == 'disable') ? 'display: none;' : ''}"></div>`)
+                $('.map-detail').append(`
+                    <div class="col mx-2" data-map-detail="${v.uuid}" ${(v.status == 'disable') ? 'style="display: none;"' : ''}>
+                        <p class="map-select-status" style="display: none"></p>
+                        <img src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" alt="" class="img-fluid" style="display: none" data-team-logo>
+                        <p class="team-name" style="display: none" data-team-name></p>
+                        <p class="text-white map-name">${v.displayName}</p>
+                    </div>
+                `)
+
+                map_select({
+                    map: v.uuid,
+                    status: v.status,
+                })
+            }
+        }
+
+        function map_select(data) {
+            if(!data.map || !data.status) return
+
+            let team = null
+            let status = data.status
+
+            if(!['enable', 'disable'].includes(data.status)) {
+                const status_split = data.status.split('-')
+
+                let teamAorB = status_split[0]
+                status = status_split[1]
+
+                if(!['A', 'B'].includes(teamAorB)) return
+
+                if(!['ban', 'pick'].includes(status)) return
+
+                team = map_data.team[teamAorB]
+            }
+
+            console.log(data)
+
+            if(team && team.name && team.white_logo) {
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-logo]`).attr('src', team.white_logo).fadeIn(default_animate_time)
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-name]`).text(team.name).fadeIn(default_animate_time)
+                $(`.map-detail [data-map-detail="${data.map}"] .map-select-status`).text(status).fadeIn(default_animate_time)
+            }
+
+            if(status == 'enable') {
+                $(`.map-list [data-map-image="${data.map}"]`).fadeIn(default_animate_time)
+                setTimeout(() => {
+                    $(`.map-detail [data-map-detail="${data.map}"]`).fadeIn(default_animate_time)
+                }, default_animate_time - (default_animate_time / 2))
+            } else if(status == 'disable') {
+                $(`.map-list [data-map-image="${data.map}"]`).fadeOut(default_animate_time)
+                setTimeout(() => {
+                    $(`.map-detail [data-map-detail="${data.map}"]`).fadeOut(default_animate_time)
+                }, default_animate_time - (default_animate_time / 2))
+            } else if(status == 'ban') {
+                $(`.map-list [data-map-image="${data.map}"]`).show().removeClass('map-pick').addClass('map-ban').animate({
+                    'margin-top': '16px'
+                }, default_animate_time)
+                setTimeout(() => {
+                    $(`.map-detail [data-map-detail="${data.map}"]`).show().removeClass('map-pick').addClass('map-ban').animate({
+                        'margin-top': '16px'
+                    }, default_animate_time)
+                    $(`.map-detail [data-map-detail="${data.map}"] .map-name`).animate({
+                        'bottom': '-32px'
+                    }, default_animate_time)
+                }, default_animate_time - (default_animate_time / 2))
+            } else if(status == 'pick') {
+                $(`.map-list [data-map-image="${data.map}"]`).show().removeClass('map-ban').addClass('map-pick').animate({
+                    'margin-top': '-16px'
+                }, default_animate_time)
+                setTimeout(() => {
+                    $(`.map-detail [data-map-detail="${data.map}"]`).show().removeClass('map-ban').addClass('map-pick').animate({
+                        'margin-top': '-16px'
+                    }, default_animate_time)
+                    $(`.map-detail [data-map-detail="${data.map}"] .map-name`).animate({
+                        'bottom': '0px'
+                    }, default_animate_time)
+                }, default_animate_time - (default_animate_time / 2))
+            }
+        }
+    </script>
+</body>
+
+</html>

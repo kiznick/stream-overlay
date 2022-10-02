@@ -4,22 +4,21 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ingame_overlay</title>
+    <title>Overlay | Ingame</title>
     <link rel="preconnect" href="https://media.discordapp.net">
     <link rel="preconnect" href="https://cdn.kiznick.in.th">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" integrity="sha512-HK5fgLBL+xu6dm/Ii3z4xhlSUyZgTT9tuc/hSrtw6uzJOvgRr2a9jyxxT1ely+B+xFAmJKVSTbpM/CuL7qxO8w==" crossorigin="anonymous" />
     <style>
         html,
         body {
-            height: 100%;
-            width: 100%;
+            width: 1920px;
+            height: 1080px;
             margin: 0;
-            margin: 0px;
-            padding: 0px;
+            padding: 0;
             font-family: 'Bebas Neue', cursive;
             overflow: hidden;
         }
@@ -32,26 +31,26 @@
     <!-- <script src="https://cdn.socket.io/4.4.1/socket.io.min.js"></script> -->
     <script src="/socket.io/socket.io.js"></script>
     <script>
-        const socket = io('/ingame_overlay');
+        const socket = io('/overlay/ingame');
         
         socket.on('overlay_setting', (data) => {
-            overlay_setting(data)
+            return overlay_setting(data)
         })
 
         socket.on('banner', (data) => {
-            banner(data)
+            return banner(data)
         })
 
         socket.on('round_win', (data) => {
-            round_win(data)
+            return round_win(data)
         })
 
         socket.on('pause', (data) => {
-            pause(data)
+            return pause(data)
         })
         
         socket.on('show', (data) => {
-            show(data)
+            return show(data)
         })
 
         socket.on('reload', (data) => {
@@ -97,8 +96,8 @@
         }
         
         .overlay {
-            width: 100%;
-            height: 100%;
+            width: 1920px;
+            height: 1080px;
             /* background: url('https://media.discordapp.net/attachments/1013141867518505000/1025356215074689024/Artboard_1.png'); */
             background: url('https://media.discordapp.net/attachments/1013141867518505000/1025369018598694984/Artboard_1.png');
             background-size: contain;
@@ -136,8 +135,8 @@
 
         .round_win > .content .round {
             position: absolute;
-            top: -35px;
-            left: -35px;
+            top: 10px;
+            left: 10px;
         }
 
         .pause > .background {
@@ -286,14 +285,15 @@
             <div class="m-5 row text-white text-center content-inner">
                 <div class="col my-auto">
                     <p class="h3 text-uppercase round" data-text="round"></p>
-                    <img class="img-fluid" data-image="team" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
-                    <p class="mt-1 h4" data-text="team"></p>
+                    <img class="img-fluid" data-image="teamA" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
+                    <p class="mt-1 h4" data-text="teamA"></p>
                 </div>
                 <div class="col my-auto">
                     <p class="h1"></p>
                 </div>
                 <div class="col my-auto">
-                    <img class="img-fluid" data-image="event" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
+                    <img class="img-fluid" data-image="teamB" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
+                    <p class="mt-1 h4" data-text="teamB"></p>
                 </div>
             </div>
         </div>
@@ -304,13 +304,15 @@
         <div class="content">
             <div class="m-5 row text-white text-center content-inner">
                 <div class="col my-auto">
-                    <img class="img-fluid" data-pause="team" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
+                    <img class="img-fluid" data-pause="teamA" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
+                    <p class="mt-1 h4" data-text="teamA"></p>
                 </div>
                 <div class="col my-auto">
                     <p style="font-size: 100px;" data-pause="reason">Pause</p>
                 </div>
                 <div class="col my-auto">
-                    <img class="img-fluid" data-image="event" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
+                    <img class="img-fluid" data-pause="teamB" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
+                    <p class="mt-1 h4" data-text="teamB"></p>
                 </div>
             </div>
         </div>
@@ -325,6 +327,42 @@
 
         const default_image = "https://cdn.kiznick.in.th/logo/logo-gold-modern.png";
         
+
+        let overlay_setting_data = {
+            round: null,
+            pause: {
+                isPaused: false,
+                reason: null,
+                team: null,
+            },
+            overlay: {
+                display: true,
+                team: {
+                    A: {
+                        id: null,
+                        group: null,
+                        name: null,
+                        logo: null,
+                        white_logo: null,
+                        score: null,
+                    },
+                    B: {
+                        id: null,
+                        group: null,
+                        name: null,
+                        logo: null,
+                        white_logo: null,
+                        score: null,
+                    }
+                },
+                event_logo: null,
+                tournament: {
+                    name: null,
+                    type: null,
+                }
+            }
+        }
+
         const $round_win = $('.round_win')
         const $round_win_background = $('.round_win > .background')
         const $round_win_content = $('.round_win > .content') 
@@ -342,18 +380,19 @@
         })
 
         function overlay_setting(data) {
+            overlay_setting_data = data
 
             console.log(data)
 
-            $('.teamA .team-name').html(data.overlay.teamA.name)
-            $('.teamA .team-logo').attr('src', data.overlay.teamA.logo || default_image)
-            $('.teamA .team-score').html(data.overlay.teamA.score)
+            $('.teamA .team-name').html(data.overlay.team.A.name)
+            $('.teamA .team-logo').attr('src', data.overlay.team.A.logo || default_image)
+            $('.teamA .team-score').html(data.overlay.team.A.score)
 
-            $('.teamB .team-name').html(data.overlay.teamB.name)
-            $('.teamB .team-logo').attr('src', data.overlay.teamB.logo || default_image)
-            $('.teamB .team-score').html(data.overlay.teamB.score)
+            $('.teamB .team-name').html(data.overlay.team.B.name)
+            $('.teamB .team-logo').attr('src', data.overlay.team.B.logo || default_image)
+            $('.teamB .team-score').html(data.overlay.team.B.score)
 
-            $('.teamB .team-score').html(data.overlay.teamB.score)
+            $('.teamB .team-score').html(data.overlay.team.B.score)
 
             event_logo = data.overlay.event_logo
             $('[data-image="event"]').attr('src', event_logo)
@@ -396,16 +435,21 @@
 
             let round = data.round || null
             let team = data.team || null
-            let team_logo = data.team_logo || event_logo
-            let type = data.type || null
-
+            
             if(round || String(round).length > 8) {
                 $('[data-text="round"]').text('ROUND ' + round)
             }
 
-            $('[data-text="team"]').text(team)
-
-            $('[data-image="team"]').attr('src', team_logo)
+            if(team == 'A') {
+                $('[data-text="teamA"]').text(overlay_setting_data.overlay.team.A.name || 'kiznick')
+                $('[data-image="teamA"]').attr('src', overlay_setting_data.overlay.team.A.logo || default_image)
+            } else if(team == 'B') {
+                $('[data-text="teamB"]').text(overlay_setting_data.overlay.team.B.name || 'kiznick')
+                $('[data-image="teamB"]').attr('src', overlay_setting_data.overlay.team.B.logo || default_image)
+            } else {
+                $('[data-text="teamA"]').text('kiznick')
+                $('[data-image="teamA"]').attr('src', default_image)
+            }
 
             $round_win_background.css('height', 0)
             $round_win_content.css('height', 0)
@@ -426,8 +470,10 @@
 
                 setTimeout(function() {
                     $('[data-text="round"]').text('')
-                    $('[data-text="team"]').text('')
-                    $('[data-image="team"]').attr('src', event_logo)
+                    $('[data-text="teamA"]').text('')
+                    $('[data-text="teamB"]').text('')
+                    $('[data-image="teamA"]').attr('src', event_logo)
+                    $('[data-image="teamB"]').attr('src', event_logo)
                     is_round_win_playing = false
                 }, 500)
             }, 3000)
@@ -449,7 +495,6 @@
 
                 return setTimeout(function() {
                     $('[data-pause="reason"]').text('Pause')
-                    $('[data-pause="team"]').attr('src', event_logo)
                     is_pauseing = false
                 }, 500)
             }
@@ -457,9 +502,27 @@
             if (is_pauseing) return
             is_pauseing = true
 
-            const team_logo = data.team_logo || null
-            if(team_logo) {
-                $('[data-pause="team"]').attr('src', team_logo)
+            $('[data-text="teamA"]').text('')
+            $('[data-text="teamB"]').text('')
+            $('[data-pause="teamA"]').attr('src', event_logo)
+            $('[data-pause="teamB"]').attr('src', event_logo)
+
+            const team = data.team || null
+            if(team) {
+                if(team == 'A') {
+                    $('[data-pause="teamA"]').attr('src', overlay_setting_data.overlay.team.A.logo || default_image)
+                    $('[data-pause="teamB"]').attr('src', event_logo || default_image)
+                    $('[data-text="teamA"]').text(overlay_setting_data.overlay.team.A.name || 'kiznick')
+                } else if(team == 'B') {
+                    $('[data-pause="teamA"]').attr('src', event_logo || default_image)
+                    $('[data-pause="teamB"]').attr('src', overlay_setting_data.overlay.team.B.logo || default_image)
+                    $('[data-text="teamB"]').text(overlay_setting_data.overlay.team.B.name || 'kiznick')
+                } else {
+                    $('[data-pause="teamA"]').attr('src', default_image)
+                    $('[data-pause="teamB"]').attr('src', default_image)
+                    $('[data-text="teamA"]').text('kiznick')
+                    $('[data-text="teamB"]').text('kiznick')
+                }
             }
 
             $pause.hide()
@@ -488,25 +551,6 @@
                     $el.remove()
                 }, 500)
             }, duration * 1000)
-        }
-
-        const animateCSS = async (element, animation, callback) =>  {
-            const prefix = 'animate__'
-            await (new Promise ((resolve, reject) => {
-                const animationName = `${prefix}${animation}`;
-                const node = document.querySelector(element);
-
-                node.classList.add(`${prefix}animated`, animationName);
-
-                function handleAnimationEnd(event) {
-                    event.stopPropagation();
-                    node.classList.remove(`${prefix}animated`, animationName);
-                    resolve('Animation ended');
-                }
-
-                node.addEventListener('animationend', handleAnimationEnd, {once: true});
-            }))
-            return callback()
         }
     </script>
 </body>
