@@ -203,6 +203,7 @@ control.on('connection', (socket) => {
             map: db_mapveto.get('map').value(),
             team: db.get('overlay.team').value()
         })
+        socket.broadcast.emit('map_data', db_mapveto)
         socket.broadcast.emit('overlay_setting', db)
     })
 })
