@@ -416,6 +416,7 @@
         function banner(data) {
             if(is_show_banner) return
             const banner = data.banner || default_image
+            const duration = data.duration || 5
 
             is_show_banner = true
 
@@ -427,7 +428,7 @@
                         $('.banner').hide()
                         is_show_banner = false
                     })
-                }, 3000)
+                }, duration * 1000)
             })
         }
 

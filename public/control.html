@@ -130,7 +130,7 @@
 
                 <hr>
                 <p class="h3">Banner</p>
-                <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1025978100586131476/New_shirt_pre_order.png?width=500&height=500">ขายเสื้อ</button>
+                <button class="btn btn-success" data-duration="5" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1025978100586131476/New_shirt_pre_order.png?width=500&height=500">ขายเสื้อ</button>
             
                 <hr>
                 <p class="h3">Map veto</p>
@@ -490,9 +490,11 @@
             // Display Banner
             $('[data-banner]').on('click', function () {
                 const banner = $(this).attr('data-banner')
+                const duration = $(this).attr('data-duration')
 
                 socket.emit('banner', {
-                    banner: banner
+                    banner: banner,
+                    duration: duration
                 })
 
                 $('#round').val(parseInt(round) + 1)
