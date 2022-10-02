@@ -243,6 +243,28 @@ control.on('connection', (socket) => {
         control.emit('map_data', db_mapveto)
         control.emit('overlay_setting', db)
     })
+
+
+    socket.on('reload', (data) => {
+        if(!data.target) return
+
+        if(!data.password || data.password != 'kiznick1AB@#') return
+
+        if(data.target == 'agent') {
+            overlay_agent.emit('reload')
+        } else if(data.target == 'mapveto') {
+            overlay_mapveto.emit('reload')
+        } else if(data.target == 'ingame') {
+            overlay_ingame.emit('reload')
+        } else if(data.target == 'control') {
+            control.emit('reload')
+        } else if(data.target == 'all') {
+            overlay_agent.emit('reload')
+            overlay_mapveto.emit('reload')
+            overlay_ingame.emit('reload')
+            control.emit('reload')
+        }
+    })
 })
 
 const test = io.of('/test')
