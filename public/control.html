@@ -364,7 +364,7 @@
                 const opAorB = AorB == 'A' ? 'B' : 'A'
 
                 const team = this.value
-                if(team == team_selected[opAorB]) return $(this).val('')
+                if(team == team_selected[opAorB] && team != '') return $(this).val('')
 
                 team_selected[AorB] = team
 
