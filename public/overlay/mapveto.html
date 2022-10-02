@@ -206,10 +206,10 @@
                 $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).html(strategy || "&#160;").fadeIn(default_animate_time)
                 $(`.map-detail [data-map-detail="${data.map}"] .map-select-status`).text(status).fadeIn(default_animate_time)
             } else {
-                $(`.map-detail [data-map-detail="${data.map}"] [data-team-logo]`).attr('src', default_image).fadeOut(default_animate_time)
-                $(`.map-detail [data-map-detail="${data.map}"] [data-team-name]`).text('').fadeOut(default_animate_time)
-                $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).html("&#160;").fadeOut(default_animate_time)
-                $(`.map-detail [data-map-detail="${data.map}"] .map-select-status`).text('').fadeOut(default_animate_time)
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-logo]`).fadeOut(default_animate_time).attr('src', default_image)
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-name]`).fadeOut(default_animate_time).text('')
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).fadeOut(default_animate_time).html("&#160;")
+                $(`.map-detail [data-map-detail="${data.map}"] .map-select-status`).fadeOut(default_animate_time).text('')
             }
 
             if(status == 'enable') {
