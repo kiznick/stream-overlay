@@ -417,19 +417,34 @@
             if(is_show_banner) return
             const banner = data.banner || default_image
             const duration = data.duration || 5
+                //JSON.parse(str);
 
             is_show_banner = true
 
-            $('.banner').attr('src', banner).css('opacity', 0).css('left', '-500px').css('bottom', '10px').show()
+            function banner_loop(banner_list) {
+                let image = banner_list.shift()
+                $('.banner').attr('src', image).css('opacity', 0).css('left', '-500px').css('bottom', '10px').show()
+                
+                return $('.banner').animate({ 'opacity': 1, 'left': '10px' }, 800, function() {
+                    setTimeout(() => {
+                        $('.banner').animate({ 'opacity': 0, 'bottom': '-500px' }, 800, function() {
+                            $('.banner').hide()
 
-            return $('.banner').animate({ 'opacity': 1, 'left': '10px' }, 800, function() {
-                setTimeout(() => {
-                    $('.banner').animate({ 'opacity': 0, 'bottom': '-500px' }, 800, function() {
-                        $('.banner').hide()
-                        is_show_banner = false
-                    })
-                }, duration * 1000)
-            })
+                            if(banner_list.length > 0) {
+                                banner_loop(banner_list)
+                            } else {
+                                is_show_banner = false
+                            }
+                        })
+                    }, duration * 1000)
+                })
+            }
+
+            if(isJson(banner)) {
+                return banner_loop(JSON.parse(banner))
+            } else {
+                return banner_loop([banner])
+            }
         }
 
         function round_win(data) {
@@ -554,6 +569,15 @@
                     $el.remove()
                 }, 500)
             }, duration * 1000)
+        }
+
+        function isJson(str) {
+            try {
+                JSON.parse(str)
+            } catch (e) {
+                return false
+            }
+            return true
         }
     </script>
 </body>

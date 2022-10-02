@@ -130,7 +130,14 @@
 
                 <hr>
                 <p class="h3">Banner</p>
-                <button class="btn btn-success" data-duration="5" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1025978100586131476/New_shirt_pre_order.png?width=500&height=500">ขายเสื้อ</button>
+
+                <label for="banner_duration">Duration (Second):</label>
+                <input type="number" min="1" id="banner_duration" name="banner_duration" value="5">
+
+                <button class="btn btn-success" data-banner='["https://media.discordapp.net/attachments/1013141867518505000/1026157994641199164/Green_Shirt_Pre-order.png?width=516&height=516", "https://media.discordapp.net/attachments/1013141867518505000/1026157995039666197/Red_Shirt_Pre-order.png?width=516&height=516", "https://media.discordapp.net/attachments/1013141867518505000/1026157995391983748/Yellow_Shirt_Pre-order.png?width=516&height=516"]'>ขายเสื้อ 3 สี</button>
+                <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1026157995391983748/Yellow_Shirt_Pre-order.png?width=516&height=516">ขายเสื้อสีเหลือง</button>
+                <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1026157995039666197/Red_Shirt_Pre-order.png?width=516&height=516">ขายเสื้อสีแดง</button>
+                <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1026157994641199164/Green_Shirt_Pre-order.png?width=516&height=516">ขายเสื้อสีเขียว</button>
             
                 <hr>
                 <p class="h3">Map veto</p>
@@ -501,7 +508,7 @@
             // Display Banner
             $('[data-banner]').on('click', function () {
                 const banner = $(this).attr('data-banner')
-                const duration = $(this).attr('data-duration')
+                const duration = $(this).attr('data-duration') || $('input[name="banner_duration"]').val() || 5
 
                 socket.emit('banner', {
                     banner: banner,
