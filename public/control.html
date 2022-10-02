@@ -383,6 +383,11 @@
                     $(`.team-list [data-team="${AorB}"] .card-body [data-win]`).html('Win')
                     $(`.team-list [data-team="${AorB}"] .card-body [data-pause="Timeout"]`).html('Timeout')
                     $(`.team-list [data-team="${AorB}"] .card-body input[name="game_win"]`).val('0')
+
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}"]`).attr('label', `Team ${AorB}`)
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-attack"]`).attr('label', 'Team ' + AorB + ' Pick Attack')
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-defense"]`).attr('label', 'Team ' + AorB + ' Pick Defense')
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-ban"]`).attr('label', 'Team ' + AorB + ' Ban')
                     return
                 }
                 
@@ -392,8 +397,14 @@
                 $(`.team-list [data-team="${AorB}"] .card-body [data-win]`).html(teams[team].name + ' Win')
                 $(`.team-list [data-team="${AorB}"] .card-body [data-pause="Timeout"]`).html(teams[team].name + ' Timeout')
                 $(`.team-list [data-team="${AorB}"] .card-body input[name="game_win"]`).val('0')
-            })
 
+                setTimeout(() => {
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}"]`).attr('label', teams[team].name)
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-attack"]`).attr('label', teams[team].name + ' Pick Attack')
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-defense"]`).attr('label', teams[team].name + ' Pick Defense')
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-ban"]`).attr('label', teams[team].name + ' Ban')
+                }, 200)
+            })
             function update_team(AorB, team_id, score = 0) {
                 if(updateing) return
                 return socket.emit('select_team', {
@@ -524,15 +535,15 @@
                                             <select data-map-select="${v.uuid}">
                                                 <option value="enable">เปิดใช้งาน</option>
                                                 <option value="disable">ปิดใช้งาน</option>
-                                                <optgroup label="Team A">
-                                                    <option value="A-pick-attack">Team A Pick Attack</option>
-                                                    <option value="A-pick-defense">Team A Pick Defense</option>
-                                                    <option value="A-ban">Team A Ban</option>
+                                                <optgroup label="Team A" data-map-select-text="team-A">
+                                                    <option value="A-pick-attack" data-map-select-text="team-A-attack">Team A Pick Attack</option>
+                                                    <option value="A-pick-defense" data-map-select-text="team-A-defense">Team A Pick Defense</option>
+                                                    <option value="A-ban" data-map-select-text="team-A-ban">Team A Ban</option>
                                                 </optgroup>
-                                                <optgroup label="Team B">
-                                                    <option value="B-pick-attack">Team B Pick Attack</option>
-                                                    <option value="B-pick-defense">Team B Pick Defense</option>
-                                                    <option value="B-ban">Team B Ban</option>
+                                                <optgroup label="Team B" data-map-select-text="team-B">
+                                                    <option value="B-pick-attack" data-map-select-text="team-B-attack">Team B Pick Attack</option>
+                                                    <option value="B-pick-defense" data-map-select-text="team-B-defense">Team B Pick Defense</option>
+                                                    <option value="B-ban" data-map-select-text="team-B-ban">Team B Ban</option>
                                                 </optgroup>
                                             </select>
                                         </div>
