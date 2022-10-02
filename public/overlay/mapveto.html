@@ -203,7 +203,7 @@
             if(team && team.name && team.white_logo) {
                 $(`.map-detail [data-map-detail="${data.map}"] [data-team-logo]`).attr('src', team.white_logo).fadeIn(default_animate_time)
                 $(`.map-detail [data-map-detail="${data.map}"] [data-team-name]`).text(team.name).fadeIn(default_animate_time)
-                $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).text(strategy).fadeIn(default_animate_time)
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).html(strategy || "&#160;").fadeIn(default_animate_time)
                 $(`.map-detail [data-map-detail="${data.map}"] .map-select-status`).text(status).fadeIn(default_animate_time)
             }
 
