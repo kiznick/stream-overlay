@@ -226,6 +226,10 @@ control.on('connection', (socket) => {
             score: data.score
         }).write()
 
+        db.assign({ 
+            round: 0
+        }).write()
+
         let disable_map = db_mapveto.get('map').filter({'status': 'disable'}).map('uuid').value()
 
         db_mapveto.get('map').each((map) => {map.status = 'enable'}).write()
