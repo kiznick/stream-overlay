@@ -419,7 +419,7 @@
 
             is_show_banner = true
 
-            $('.banner').css('opacity', 0).css('left', '-500px').css('bottom', '10px').show()
+            $('.banner').attr('src', banner).css('opacity', 0).css('left', '-500px').css('bottom', '10px').show()
 
             return $('.banner').animate({ 'opacity': 1, 'left': '10px' }, 800, function() {
                 setTimeout(() => {
