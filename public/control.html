@@ -402,7 +402,7 @@
                         id: team_id,
                         ...teams[team_id]
                     },
-                    score: 0,
+                    score: score,
                 })
             }
 
@@ -410,8 +410,9 @@
             $(document).on('focusout', '.team-list [data-team] .card-body input[name="game_win"]', function () {
                 if(updateing) return
                 const team = $(this).parent().parent().attr('data-team')
+                console.log($(`.team-list [data-team="${team}"] .card-body input[name="game_win"]`).val())
                 if(team) {
-                    return update_team(team, team_selected[team], $('.team-list [data-team="A"] .card-body input[name="game_win"]').val())
+                    return update_team(team, team_selected[team], $(`.team-list [data-team="${team}"] .card-body input[name="game_win"]`).val())
                 }
             })
 

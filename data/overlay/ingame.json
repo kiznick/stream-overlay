@@ -14,15 +14,22 @@
         "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724804160520332/BLUEICON.png?width=467&height=467",
         "white_logo": "https://media.discordapp.net/attachments/1014724284658225193/1026036779352072222/BLUE_WHITE.png",
         "score": 0,
-        "id": "1"
+        "id": "1",
+        "members": {
+          "1": "test",
+          "2": "test",
+          "3": "test",
+          "4": "test",
+          "5": "test"
+        }
       },
       "B": {
         "group": 1,
-        "name": "Yellow Junior",
-        "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724803808219136/YELLOWICON.png?width=467&height=467",
-        "white_logo": "https://media.discordapp.net/attachments/1014724284658225193/1026036779670843412/YELLOW_WHITE.png",
+        "name": "Greed Junior",
+        "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724804479295578/GREENICON.png?width=467&height=467",
+        "white_logo": "https://media.discordapp.net/attachments/1014724284658225193/1026036780312567818/GREEN_WHITE.png",
         "score": 0,
-        "id": "4",
+        "id": "2",
         "members": {
           "1": "YLW JohnyNICE",
           "2": "YLW Narit",

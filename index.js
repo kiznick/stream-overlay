@@ -218,6 +218,7 @@ control.on('connection', (socket) => {
     })
 
     socket.on('select_team', (data) => {
+        console.log(data)
         if(!['A', 'B'].includes(data.team)) return
 
         db.get('overlay').get('team').get(data.team).assign({
@@ -234,9 +235,6 @@ control.on('connection', (socket) => {
                 status: 'disable'
             }).write()
         }
-        
-        console.log(disable_map)
-
         overlay_ingame.emit('overlay_setting', db)
         overlay_mapveto.emit('map_update', {
             map: db_mapveto.get('map').value(),
