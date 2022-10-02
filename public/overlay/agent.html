@@ -41,6 +41,10 @@
         socket.on('agent_select', (data) => {
             return agent_select(data)
         })
+        
+        socket.on('reload', (data) => {
+            return location.reload()
+        })
     </script>
     <style>
         :root {

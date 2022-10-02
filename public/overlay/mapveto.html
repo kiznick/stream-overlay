@@ -41,6 +41,10 @@
         socket.on('map_select', (data) => {
             return map_select(data)
         })
+        
+        socket.on('reload', (data) => {
+            return location.reload()
+        })
     </script>
     <style>
         :root {
