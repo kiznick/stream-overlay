@@ -205,6 +205,11 @@
                 $(`.map-detail [data-map-detail="${data.map}"] [data-team-name]`).text(team.name).fadeIn(default_animate_time)
                 $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).html(strategy || "&#160;").fadeIn(default_animate_time)
                 $(`.map-detail [data-map-detail="${data.map}"] .map-select-status`).text(status).fadeIn(default_animate_time)
+            } else {
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-logo]`).attr('src', default_image).fadeOut(default_animate_time)
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-name]`).text('').fadeOut(default_animate_time)
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).html("&#160;").fadeOut(default_animate_time)
+                $(`.map-detail [data-map-detail="${data.map}"] .map-select-status`).text('').fadeOut(default_animate_time)
             }
 
             if(status == 'enable') {
