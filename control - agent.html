@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Control</title>
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link rel="preconnect" href="https://media.discordapp.net">
+        <link rel="preconnect" href="https://cdn.kiznick.in.th">
+        <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;700&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
+
+        <style>
+            html, body {
+                font-family: 'Prompt', sans-serif;
+            }
+
+            :root {
+                color-scheme: dark;
+                
+            }
+            
+            body {
+                background-color: #121212;
+                color: white;
+            }
+
+            .img-fluid {
+                max-width: 50% !important;
+                height: auto;
+            }
+
+            .card {
+                background-color: #1D1D1D;
+            }
+
+            hr {
+                border: 1px solid #332E30;
+            }
+
+            .map-image {
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+
+                width: 100%;
+                height: 100%;
+
+                -webkit-transition: all 0.5s ease;
+                -moz-transition: all 0.5s ease;
+                -o-transition: all 0.5s ease;
+                transition: all 0.5s ease;
+            }
+        </style>
+        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-4+XzXVhsDmqanXGHaHvgh1gMQKX40OUvDEBTu8JcmNs=" crossorigin="anonymous"></script>
+        <!-- <script src="https://cdn.socket.io/4.4.1/socket.io.min.js"></script> -->
+        <script src="/socket.io/socket.io.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
+    </head>
+
+    <body>
+        <div class="container status my-5">Please enter password.</div>
+        <div class="container auth my-5" style="display: none;">
+            <div>
+                <p class="h3">Manage</p>
+
+                <label for="round">Round No.:</label>
+                <input type="number" min="1" id="round" name="round" value="1">
+
+                <label for="teamA">Team A:</label>
+                <select id="teamA" data-team-select="A">
+                    <option value="" selected>กรุณาเลือกทีม</option>
+                </select>
+
+                <label for="teamB">Team B:</label>
+                <select id="teamB" data-team-select="B">
+                    <option value="" selected>กรุณาเลือกทีม</option>
+                </select>
+
+                <div class="team-list row">
+                    <div class="col-6 card" data-team="A">
+                        <img src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" class="card-img-top" alt="kiznick">
+                        <div class="card-body" style="display: none;">
+                            <h5 class="card-title"></h5>
+                            <button class="btn btn-success" data-win="A">Win</button>
+                            <button class="btn btn-danger" data-pause="Timeout" data-team="A">Timeout</button>
+                            <label for="game_win">Game Win:</label>
+                            <input type="text" id="game_win" name="game_win" value="0">
+                        </div>
+                    </div>
+
+                    <div class="col-6 card" data-team="B">
+                        <img src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" class="card-img-top" alt="kiznick">
+                        <div class="card-body" style="display: none;">
+                            <h5 class="card-title"></h5>
+                            <button class="btn btn-success" data-win="B">Win</button>
+                            <button class="btn btn-danger" data-pause="Timeout" data-team="B">Timeout</button>
+                            <label for="game_win">Game Win:</label>
+                            <input type="text" id="game_win" name="game_win" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+                <p class="h3">Game Pause</p>
+
+                <div id="pause">
+                    <button class="btn btn-danger" data-pause="Technical Pause">Technical pause</button>
+                </div>
+
+                <button class="btn btn-danger" style="display: none;" id="unpause" data-pause="Unpause">Unpause</button>
+
+                <hr>
+                <p class="h3">Overlay Setting</p>
+
+                <form data-form="overlay_setting">
+                    <input type="checkbox" id="display_overlay" name="display_overlay" value="1">
+                    <label for="display_overlay"> เปิด Overlay</label>
+
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Semi final, final, etc.">
+        
+                    <label for="type">Type:</label>
+                    <input type="text" id="type" name="type" placeholder="Best of 3, Best of 1, etc.">
+
+                    <label for="event_logo">Event Logo:</label>
+                    <input type="text" id="event_logo" name="event_logo" placeholder="https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=671&height=671">
+                </form>
+
+                <hr>
+                <p class="h3">Banner</p>
+
+                <!-- 
+                <label for="banner_duration">Duration (Second):</label>
+                <input type="number" min="1" id="banner_duration" name="banner_duration" value="5">
+                -->
+
+                <div class="banner">
+                    <button class="btn btn-success" data-banner='["https://media.discordapp.net/attachments/1013141867518505000/1026162860637835264/Bluee_Shirt_Pre-order.png?width=516&height=516", "https://media.discordapp.net/attachments/1013141867518505000/1026162860998529084/Green_Shirt_Pre-order.png?width=516&height=516", "https://media.discordapp.net/attachments/1013141867518505000/1026162861388607518/Red_Shirt_Pre-order.png?width=516&height=516", "https://media.discordapp.net/attachments/1013141867518505000/1026162861740937266/Yellow_Shirt_Pre-order.png?width=516&height=516"]'>ขายเสื้อ 4 สี</button>
+                    <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1026162860637835264/Bluee_Shirt_Pre-order.png?width=516&height=516">ขายเสื้อสีฟ้า</button>
+                    <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1026162860998529084/Green_Shirt_Pre-order.png?width=516&height=516">ขายเสื้อสีเขียว</button>
+                    <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1026162861388607518/Red_Shirt_Pre-order.png?width=516&height=516">ขายเสื้อสีแดง</button>
+                    <button class="btn btn-success" data-banner="https://media.discordapp.net/attachments/1013141867518505000/1026162861740937266/Yellow_Shirt_Pre-order.png?width=516&height=516">ขายเสื้อสีเหลือง</button>
+                </div>
+
+                <button class="btn btn-danger banner-hide" style="display: none;">Hide Banner</button>
+
+                <hr>
+                <p class="h3">Map veto</p>
+                <div class="row" data-map-selector></div>
+
+                <hr>
+                <p class="h3">Agent Select</p>
+                <div class="row">
+                    <div class="col row" data-agent-selector="A"></div>
+                    <div class="col row" data-agent-selector="B"></div>
+                </div>
+            </div>
+        </div>
+    </body>
+    <script>
+        $(() => {
+            const default_image = "https://cdn.kiznick.in.th/logo/logo-gold-modern.png";
+
+            const groups = {
+                1: "Junior",
+                2: "Senior"
+            }
+
+            const teams = {
+                1: {
+                    group: 1,
+                    name: 'Blue Junior',
+                    logo: 'https://media.discordapp.net/attachments/1014724284658225193/1014724804160520332/BLUEICON.png?width=467&height=467',
+                    white_logo: 'https://media.discordapp.net/attachments/1014724284658225193/1026036779352072222/BLUE_WHITE.png',
+                    members: {
+                        1: 'test',
+                        2: 'test',
+                        3: 'test',
+                        4: 'test',
+                        5: 'test',
+                    },
+                },
+                2: {
+                    group: 1,
+                    name: 'Green Junior',
+                    logo: 'https://media.discordapp.net/attachments/1014724284658225193/1014724804479295578/GREENICON.png?width=467&height=467',
+                    white_logo: 'https://media.discordapp.net/attachments/1014724284658225193/1026036780312567818/GREEN_WHITE.png',
+                    members: {
+                        1: 'test',
+                        2: 'test',
+                        3: 'test',
+                        4: 'test',
+                        5: 'test',
+                    },
+                },
+                3: {
+                    group: 1,
+                    name: 'Red Junior',
+                    logo: 'https://media.discordapp.net/attachments/1014724284658225193/1014724804814852116/REDICON.png?width=467&height=467',
+                    white_logo: 'https://media.discordapp.net/attachments/1014724284658225193/1026036780002185297/RED_WHITE.png',
+                    members: {
+                        1: 'test',
+                        2: 'test',
+                        3: 'test',
+                        4: 'test',
+                        5: 'test',
+                    },
+                },
+                4: {
+                    group: 1,
+                    name: 'Yellow Junior',
+                    logo: 'https://media.discordapp.net/attachments/1014724284658225193/1014724803808219136/YELLOWICON.png?width=467&height=467',
+                    white_logo: 'https://media.discordapp.net/attachments/1014724284658225193/1026036779670843412/YELLOW_WHITE.png',
+                    members: {
+                        1: 'YLW JohnyNICE',
+                        2: 'YLW Narit',
+                        3: 'YLW Useless one',
+                        4: 'YLW Palamy',
+                        5: 'YLW PonZ',
+                        6: 'YLW Tonkao',
+                    },
+                },
+
+                5: {
+                    group: 2,
+                    name: 'Blue Senior',
+                    logo: 'https://media.discordapp.net/attachments/1014724284658225193/1014724804160520332/BLUEICON.png?width=467&height=467',
+                    white_logo: 'https://media.discordapp.net/attachments/1014724284658225193/1026036779352072222/BLUE_WHITE.png',
+                    members: {
+                        1: 'test',
+                        2: 'test',
+                        3: 'test',
+                        4: 'test',
+                        5: 'test',
+                    },
+                },
+                6: {
+                    group: 2,
+                    name: 'Green Senior',
+                    logo: 'https://media.discordapp.net/attachments/1014724284658225193/1014724804479295578/GREENICON.png?width=467&height=467',
+                    white_logo: 'https://media.discordapp.net/attachments/1014724284658225193/1026036780312567818/GREEN_WHITE.png',
+                    members: {
+                        1: 'test',
+                        2: 'test',
+                        3: 'test',
+                        4: 'test',
+                        5: 'test',
+                    },
+                },
+                7: {
+                    group: 2,
+                    name: 'Red Senior',
+                    logo: 'https://media.discordapp.net/attachments/1014724284658225193/1014724804814852116/REDICON.png?width=467&height=467',
+                    white_logo: 'https://media.discordapp.net/attachments/1014724284658225193/1026036780002185297/RED_WHITE.png',
+                    members: {
+                        1: 'test',
+                        2: 'test',
+                        3: 'test',
+                        4: 'test',
+                        5: 'test',
+                    },
+                },
+                8: {
+                    group: 2,
+                    name: 'Yellow Senior',
+                    logo: 'https://media.discordapp.net/attachments/1014724284658225193/1014724803808219136/YELLOWICON.png?width=467&height=467',
+                    white_logo: 'https://media.discordapp.net/attachments/1014724284658225193/1026036779670843412/YELLOW_WHITE.png',
+                    members: {
+                        1: 'test',
+                        2: 'test',
+                        3: 'test',
+                        4: 'test',
+                        5: 'test',
+                    },
+                }
+            }
+
+            var team_selected = {}
+            var updateing = 0
+
+            const password = 'kiznick'/*prompt('Please enter password.')*/
+
+            if(!password) {
+                $('body').html('Password incorrect.')
+            }
+            
+            const socket = io('/control', {
+                auth: {
+                    password: password
+                },
+                reconnection: false
+            })
+
+            socket.on("connect_error", (err) => {
+                $('body').html(err.message)
+            })
+            
+            socket.on("connect", () => {
+                $('div.status').hide()
+                $('div.auth').show()
+            })
+
+            socket.on("disconnect", () => {
+                $('div.status').show()
+                $('div.auth').hide()
+
+                $('div.status').html('Server Disconnect, Reconnecting...')
+
+                return socket_reconnect()
+            })
+
+            function socket_reconnect() {
+                setTimeout(() => {
+                    return socket.connect();
+                }, 200);
+            }
+
+            socket.on('overlay_setting', (data) => {
+                return overlay_setting(data)
+            })
+
+            socket.on('map_data', (data) => {
+                return map_data(data)
+            })
+
+            socket.on('reload', (data) => {
+                return location.reload()
+            })
+
+            // Update data
+            function overlay_setting(data) {
+                updateing = 1
+
+                console.log(data)
+                $('div.auth').css('pointer-events', 'none')
+
+                $('form[data-form="overlay_setting"] input[type="checkbox"][name="display_overlay"]').prop("checked", data.overlay.display);
+                $('form[data-form="overlay_setting"] input[name="name"]').val(data.overlay.tournament.name)
+                $('form[data-form="overlay_setting"] input[name="type"]').val(data.overlay.tournament.type)
+                $('form[data-form="overlay_setting"] input[name="event_logo"]').val(data.overlay.event_logo)
+
+                $('#round').val(parseInt(data.round) + 1)
+
+
+                $('select[data-team-select="A"] > option').removeAttr('selected')
+                $('select[data-team-select="B"] > option').removeAttr('selected')
+
+                $('select[data-team-select="A"]').find('option[value="' + data.overlay.team.A.id + '"]').attr('selected', 'selected').change()
+                $('select[data-team-select="B"]').find('option[value="' + data.overlay.team.B.id + '"]').attr('selected', 'selected').change()
+
+                $('.team-list [data-team-select="A"] .card-body input[name="game_win"]').val(data.overlay.team.A.score)
+                $('.team-list [data-team-select="B"] .card-body input[name="game_win"]').val(data.overlay.team.B.score)
+
+                if(data.pause.isPaused) {
+                    $('#pause').hide()
+                    $('#unpause').show()
+                } else {
+                    $('#pause').show()
+                    $('#unpause').hide()
+                }
+
+                if(data.banner.banner) {
+                    $('.banner').hide()
+                    $('.banner-hide').show()
+                } else {
+                    $('.banner').show()
+                    $('.banner-hide').hide()
+                }
+
+                setTimeout(() => {
+                    $('div.auth').css('pointer-events', 'unset')
+                    updateing = 0
+                }, 100)
+            }
+
+            // Display team list
+            for (const [k, v] of Object.entries(groups)) {
+                $('[data-team-select]').append(`<optgroup data-group="${k}" label="${v}"></optgroup>`)
+            }
+
+            for (const [k, v] of Object.entries(teams)) {
+                $(`[data-team-select] optgroup[data-group="${v.group}"]`).append(`<option value="${k}">${v.name}</option>`)
+            }
+            
+            // Select team
+            $('[data-team-select]').on('change', function(e) {
+                const AorB = $(this).attr('data-team-select')
+
+                if(!['A', 'B'].includes(AorB)) return
+
+                const opAorB = AorB == 'A' ? 'B' : 'A'
+
+                const team = this.value
+                if(team == team_selected[opAorB] && team != '') return $(this).val('')
+
+                team_selected[AorB] = team
+
+                $(`[data-team-select="${opAorB}"] option`).prop('disabled', false)
+                $(`[data-team-select="${opAorB}"] option[value="${team}"]`).prop('disabled', true)
+                $(`[data-team-select="${opAorB}"] option[value="${team_selected[opAorB]}"]`).prop('selected', true)
+
+                update_team(AorB, team)
+
+                if(team == '') {
+                    teamB = null
+                    $(`[data-team-select="${opAorB}"] option[value=""]`).prop('disabled', false)
+                    $(`.team-list [data-team="${AorB}"] img`).attr('src', default_image)
+                    $(`.team-list [data-team="${AorB}"] .card-body`).hide()
+                    $(`.team-list [data-team="${AorB}"] .card-body .card-title`).html('')
+                    $(`.team-list [data-team="${AorB}"] .card-body [data-win]`).html('Win')
+                    $(`.team-list [data-team="${AorB}"] .card-body [data-pause="Timeout"]`).html('Timeout')
+                    $(`.team-list [data-team="${AorB}"] .card-body input[name="game_win"]`).val('0')
+
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}"]`).attr('label', `Team ${AorB}`)
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-attack"]`).attr('label', 'Team ' + AorB + ' Pick Attack')
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-defense"]`).attr('label', 'Team ' + AorB + ' Pick Defense')
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-ban"]`).attr('label', 'Team ' + AorB + ' Ban')
+                    return
+                }
+                
+                $(`.team-list [data-team="${AorB}"] img`).attr('src', teams[team].logo)
+                $(`.team-list [data-team="${AorB}"] .card-body`).show()
+                $(`.team-list [data-team="${AorB}"] .card-body .card-title`).html(teams[team].name)
+                $(`.team-list [data-team="${AorB}"] .card-body [data-win]`).html(teams[team].name + ' Win')
+                $(`.team-list [data-team="${AorB}"] .card-body [data-pause="Timeout"]`).html(teams[team].name + ' Timeout')
+                $(`.team-list [data-team="${AorB}"] .card-body input[name="game_win"]`).val('0')
+
+                setTimeout(() => {
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}"]`).attr('label', teams[team].name)
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-attack"]`).attr('label', teams[team].name + ' Pick Attack')
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-defense"]`).attr('label', teams[team].name + ' Pick Defense')
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-ban"]`).attr('label', teams[team].name + ' Ban')
+                }, 200)
+
+                
+                // Display player name
+                $(`[data-agent-selecto="${AorB}"]`).html(``)
+
+                for (const [k, v] of Object.entries(teams[team].members)) {
+                    $(`[data-agent-selector="${AorB}"]`).append(`
+                        <div class="col-12 mb-2">
+                            <div class="card">
+                                <div class="row g-0">
+                                    <div class="col-md-4">
+                                        <img src="${teams[team].logo}" class="map-image rounded-start" alt="...">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="card-body">
+                                            <h5 class="card-title">${teams[team].name} - ${v}</h5>
+                                            <p class="card-text"></p>
+                                            <select data-map-select="${v.k}">
+                                                <option value="enable">เปิดใช้งาน</option>
+                                                <option value="disable">ปิดใช้งาน</option>
+                                                <optgroup label="Team A" data-map-select-text="team-A">
+                                                    <option value="A-pick-attack" data-map-select-text="team-A-attack">Team A Pick Attack</option>
+                                                    <option value="A-pick-defense" data-map-select-text="team-A-defense">Team A Pick Defense</option>
+                                                    <option value="A-ban" data-map-select-text="team-A-ban">Team A Ban</option>
+                                                </optgroup>
+                                                <optgroup label="Team B" data-map-select-text="team-B">
+                                                    <option value="B-pick-attack" data-map-select-text="team-B-attack">Team B Pick Attack</option>
+                                                    <option value="B-pick-defense" data-map-select-text="team-B-defense">Team B Pick Defense</option>
+                                                    <option value="B-ban" data-map-select-text="team-B-ban">Team B Ban</option>
+                                                </optgroup>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `)
+                }
+            })
+            function update_team(AorB, team_id, score = 0) {
+                if(updateing) return
+                return socket.emit('select_team', {
+                    team: AorB,
+                    data: {
+                        id: team_id,
+                        ...teams[team_id]
+                    },
+                    score: score,
+                })
+            }
+
+            // Game score
+            $(document).on('focusout', '.team-list [data-team] .card-body input[name="game_win"]', function () {
+                if(updateing) return
+                const team = $(this).parent().parent().attr('data-team')
+                console.log($(`.team-list [data-team="${team}"] .card-body input[name="game_win"]`).val())
+                if(team) {
+                    return update_team(team, team_selected[team], $(`.team-list [data-team="${team}"] .card-body input[name="game_win"]`).val())
+                }
+            })
+
+            // Round win
+            $(document).on('click', '[data-win]', function () {
+                const team = $(this).attr('data-win')
+                const round = $('#round').val();
+
+                socket.emit('round_win', {
+                    round: round,
+                    team: team
+                })
+
+                $('#round').val(parseInt(round) + 1)
+            })
+
+            // Game pause
+            $(document).on('click', '[data-pause]', function () {
+                const reason = $(this).attr('data-pause')
+
+                if(reason == 'Timeout') {
+                    const team = $(this).attr('data-team')
+                    socket.emit('pause', {
+                        reason: reason,
+                        team: team
+                    })
+                } else {
+                    socket.emit('pause', {
+                        reason: reason
+                    })
+                }
+
+                if(reason == 'Unpause') {
+                    $('#pause').show()
+                    $('#unpause').hide()
+                } else {
+                    $('#pause').hide()
+                    $('#unpause').show()
+                }
+            })
+
+            // Overlay Setting
+            $('form[data-form="overlay_setting"] input[type!="checkbox"]').on('focusout', function () {
+                if(updateing) return
+                
+                socket.emit('overlay_setting', {
+                    field: $(this).attr('name'),
+                    value: $(this).val()
+                })
+            })
+
+            // Display Overlay
+            $('form[data-form="overlay_setting"] input[type="checkbox"][name="display_overlay"]').change(function(e) {
+                if(this.checked) {
+                    $(this).prop("checked", false)
+                    if (confirm('ต้องการแสดง Overlay?') == true) {
+                        $(this).prop("checked", true)
+                        socket.emit('overlay_setting', {
+                            field: 'display',
+                            value: true
+                        })
+                    }
+                } else {
+                    $(this).prop("checked", true)
+                    if (confirm('ต้องการซ่อน Overlay?') == true) {
+                        $(this).prop("checked", false)
+                        socket.emit('overlay_setting', {
+                            field: 'display',
+                            value: false
+                        })
+                    }
+                }
+            })
+
+            // Display Banner
+            $('[data-banner]').on('click', function () {
+                const banner = $(this).attr('data-banner')
+                const duration = $(this).attr('data-duration') || $('input[name="banner_duration"]').val() || 5
+
+                $('.banner').hide()
+                $('.banner-hide').show()
+
+
+                socket.emit('banner', {
+                    banner: banner,
+                    duration: duration
+                })
+            })
+
+            // Hide Banner
+            $('.banner-hide').on('click', function () {
+                $('.banner').show()
+                $('.banner-hide').hide()
+
+                socket.emit('banner', {
+                    banner: null
+                })
+            })
+
+            // Map Veto
+
+            // Display Map
+            function map_data(data) {
+
+                console.log(data)
+
+                $('[data-map-selector]').html(``)
+                
+                for (const [k, v] of Object.entries(data.map)) {
+                    $('[data-map-selector]').append(`
+                        <div class="col-12 col-md-6 p-2">
+                            <div class="card">
+                                <div class="row g-0">
+                                    <div class="col-md-4">
+                                        <img src="${v.splash}" class="map-image rounded-start" alt="...">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="card-body">
+                                            <h5 class="card-title">${v.displayName} - ${v.coordinates}</h5>
+                                            <p class="card-text"></p>
+                                            <select data-map-select="${v.uuid}">
+                                                <option value="enable">เปิดใช้งาน</option>
+                                                <option value="disable">ปิดใช้งาน</option>
+                                                <optgroup label="Team A" data-map-select-text="team-A">
+                                                    <option value="A-pick-attack" data-map-select-text="team-A-attack">Team A Pick Attack</option>
+                                                    <option value="A-pick-defense" data-map-select-text="team-A-defense">Team A Pick Defense</option>
+                                                    <option value="A-ban" data-map-select-text="team-A-ban">Team A Ban</option>
+                                                </optgroup>
+                                                <optgroup label="Team B" data-map-select-text="team-B">
+                                                    <option value="B-pick-attack" data-map-select-text="team-B-attack">Team B Pick Attack</option>
+                                                    <option value="B-pick-defense" data-map-select-text="team-B-defense">Team B Pick Defense</option>
+                                                    <option value="B-ban" data-map-select-text="team-B-ban">Team B Ban</option>
+                                                </optgroup>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `)
+
+                    $(`[data-map-selector] [data-map-select="${v.uuid}"]`).find(`option[value="${v.status}"]`).attr('selected', 'selected')
+                }
+            }
+            
+            $(document).on('change', '[data-map-select]', function(e) {
+                const map = $(this).attr('data-map-select')
+                const status = $(this).val()
+
+                console.log(map, status)
+
+                socket.emit('map_select', {
+                    map: map,
+                    status: status
+                })
+            })
+        })
+    </script>
+</html>

@@ -147,6 +147,10 @@
                 <button class="btn btn-danger banner-hide" style="display: none;">Hide Banner</button>
 
                 <hr>
+                <p class="h3">MC</p>
+                <button class="btn btn-success show-badge">Show Badge</button>
+
+                <hr>
                 <p class="h3">Map veto</p>
                 <div class="row" data-map-selector></div>
             </div>
@@ -542,6 +546,13 @@
 
                 socket.emit('banner', {
                     banner: null
+                })
+            })
+
+            // Show MC Badge
+            $('.show-badge').on('click', function () {
+                socket.emit('mc_badge', {
+                    isShow: true
                 })
             })
 

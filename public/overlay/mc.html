@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overlay | Ingame</title>
+    <link rel="preconnect" href="https://media.discordapp.net">
+    <link rel="preconnect" href="https://cdn.kiznick.in.th">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" integrity="sha512-HK5fgLBL+xu6dm/Ii3z4xhlSUyZgTT9tuc/hSrtw6uzJOvgRr2a9jyxxT1ely+B+xFAmJKVSTbpM/CuL7qxO8w==" crossorigin="anonymous" />
+    <style>
+        html,
+        body {
+            width: 1920px;
+            height: 1080px;
+            margin: 0;
+            padding: 0;
+            font-family: 'Bebas Neue', cursive;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: #00ff00;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <!-- <script src="https://cdn.socket.io/4.4.1/socket.io.min.js"></script> -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io('/overlay/ingame');
+        
+        socket.on('mc_badge', (data) => {
+            return badge(data)
+        })
+
+        socket.on('reload', (data) => {
+            return location.reload()
+        })
+    </script>
+    <style>
+        .event-item {
+            font-size: 32px;
+            color: white;
+            padding-left: 10px;
+            /* background-color: black; */
+            position: relative;
+            animation-name: example;
+            animation-duration: 0.2s;
+            overflow: hidden;
+            margin-bottom: 2px;
+        }
+        .event-item.out {
+            animation-name: example-out;
+            animation-duration: 0.2s;
+        }
+        .event-item-inner {
+            /*background-color: #fff;*/
+            padding: 2px 5px;
+        }
+        @keyframes example {
+            0%      {right:-400px; opacity: 0; height: 0px;}
+            100%    {right:0px; opacity: 1;}
+        }
+        @keyframes example-out {
+            0%      {right:0px;opacity: 1;}
+            100%    {right:-400px; opacity: 0; height: 0px;}
+        }
+    </style>
+
+    <style>
+        :root {
+            --round_win-width: 960px;
+            --round_win-height: 300px;
+            
+            --pause-height: 340px;
+        }
+
+        p {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <img src="https://media.discordapp.net/attachments/1013141867518505000/1027269293362135110/mc.boo.png?width=1193&height=671" alt="" class="img-fluid badge" style="display: none;">
+
+    <script>
+        var event_logo = 'https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=671&height=671'
+
+        const default_image = "https://cdn.kiznick.in.th/logo/logo-gold-modern.png";
+
+        let is_show_badge = false
+
+        $(() => {
+            $('[data-image="event"]').attr('src', event_logo)
+        })
+
+        function badge(data) {
+            const badge_image = 'https://media.discordapp.net/attachments/1013141867518505000/1027269293362135110/mc.boo.png?width=1193&height=671'
+            /*
+            if(data.isShow == false) {
+                if(!is_show_badge) return
+                return $('.badge').animate({ 'opacity': 0, 'left': '-500px' }, 800, function() {
+                    $('.badge').hide()
+                    is_show_banner = false
+                })
+            }
+            */
+
+            if(is_show_badge) return
+            is_show_badge = true
+
+            $('.badge').attr('src', badge_image).css('opacity', 0).css('left', '-500px').css('bottom', '10px').show()
+            return $('.badge').animate({ 'opacity': 1, 'left': '10px' }, 800, function() {
+                setTimeout(() => {
+                    return $('.badge').animate({ 'opacity': 0, 'left': '-500px' }, 800, function() {
+                        $('.badge').hide()
+                        is_show_banner = false
+                    })
+                }, 5000)
+            })
+        }
+    </script>
+</body>
+
+</html>

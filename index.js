@@ -145,6 +145,15 @@ overlay_agent.on('connection', (socket) => {
     })
 })
 
+const overlay_mc = io.of('/overlay/overlay_mc')
+app.get('/overlay/mc', (req, res) => {
+    res.sendFile(__dirname + '/public/overlay/mc.html')
+})
+
+overlay_mc.on('connection', (socket) => {
+    console.log('connected')
+})
+
 const control = io.of('/control')
 app.get('/control', (req, res) => {
     res.sendFile(__dirname + '/public/control.html')
@@ -194,6 +203,11 @@ control.on('connection', (socket) => {
             status: data.status
         })
         control.emit('map_data', db_mapveto)
+    })
+    
+    socket.on('mc_badge', (data) => {
+        console.log(data)
+        overlay_mc.emit('mc_badge', data)
     })
 
     socket.on('pause', (data) => {
@@ -273,10 +287,13 @@ control.on('connection', (socket) => {
             overlay_ingame.emit('reload')
         } else if(data.target == 'control') {
             control.emit('reload')
+        } else if(data.target == 'mc') {
+            overlay_mc.emit('reload')
         } else if(data.target == 'all') {
             overlay_agent.emit('reload')
             overlay_mapveto.emit('reload')
             overlay_ingame.emit('reload')
+            overlay_mc.emit('reload')
             control.emit('reload')
         }
     })
