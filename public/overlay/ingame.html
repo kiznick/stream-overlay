@@ -92,7 +92,7 @@
             --round_win-width: 960px;
             --round_win-height: 300px;
             
-            --pause-height: 300px;
+            --pause-height: 340px;
         }
         
         .overlay {
@@ -284,7 +284,7 @@
     <div class="round_win" style="display: none;">
         <div class="background"></div>
         <div class="content">
-            <div class="m-5 row text-white text-center content-inner">
+            <div class="h-100 m-auto row text-white text-center content-inner">
                 <div class="col my-auto">
                     <p class="h3 text-uppercase round" data-text="round"></p>
                     <img class="img-fluid" data-image="teamA" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
@@ -304,7 +304,7 @@
     <div class="pause" style="display: none;">
         <div class="background"></div>
         <div class="content">
-            <div class="m-5 row text-white text-center content-inner">
+            <div class="h-100 m-auto row text-white text-center content-inner">
                 <div class="col my-auto">
                     <img class="img-fluid" data-pause="teamA" src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" />
                     <p class="mt-1 h4" data-text="teamA"></p>
@@ -607,8 +607,8 @@
             $pause.show()
             $pause_content_inner.show()
 
-            $pause_background.animate({ 'height': '300px' }, 300)
-            $pause_content.animate({ 'height': '300px' }, 400)
+            $pause_background.animate({ 'height': '340px' }, 300)
+            $pause_content.animate({ 'height': '340px' }, 400)
         }
 
         function show(data) {
