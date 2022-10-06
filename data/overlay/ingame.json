@@ -1,5 +1,5 @@
 {
-  "round": "2",
+  "round": "1",
   "pause": {
     "isPaused": false,
     "reason": "Unpause",
@@ -10,11 +10,11 @@
     "team": {
       "A": {
         "group": 1,
-        "name": "Blue Junior",
-        "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724804160520332/BLUEICON.png?width=467&height=467",
-        "white_logo": "https://media.discordapp.net/attachments/1014724284658225193/1026036779352072222/BLUE_WHITE.png",
+        "name": "Red Junior",
+        "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724804814852116/REDICON.png?width=467&height=467",
+        "white_logo": "https://media.discordapp.net/attachments/1014724284658225193/1026036780002185297/RED_WHITE.png",
         "score": 0,
-        "id": "1",
+        "id": "3",
         "members": {
           "1": "test",
           "2": "test",
@@ -25,25 +25,24 @@
       },
       "B": {
         "group": 1,
-        "name": "Yellow Junior",
-        "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724803808219136/YELLOWICON.png?width=467&height=467",
-        "white_logo": "https://media.discordapp.net/attachments/1014724284658225193/1026036779670843412/YELLOW_WHITE.png",
+        "name": "Green Junior",
+        "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724804479295578/GREENICON.png?width=467&height=467",
+        "white_logo": "https://media.discordapp.net/attachments/1014724284658225193/1026036780312567818/GREEN_WHITE.png",
         "score": 0,
-        "id": "4",
+        "id": "2",
         "members": {
-          "1": "YLW JohnyNICE",
-          "2": "YLW Narit",
-          "3": "YLW Useless one",
-          "4": "YLW Palamy",
-          "5": "YLW PonZ",
-          "6": "YLW Tonkao"
+          "1": "test",
+          "2": "test",
+          "3": "test",
+          "4": "test",
+          "5": "test"
         }
       }
     },
     "event_logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=467&height=467",
     "tournament": {
-      "name": "",
-      "type": null
+      "name": "test",
+      "type": "bo3"
     }
   },
   "banner": {

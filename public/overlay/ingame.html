@@ -99,6 +99,7 @@
             width: 1920px;
             height: 1080px;
             background: url('https://cdn.discordapp.com/attachments/1013141867518505000/1027402202823790602/blue_v_green.png');
+            /* background: url('https://media.discordapp.net/attachments/1013141867518505000/1027592979944329338/blue_v_green.png'); */
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
@@ -186,7 +187,7 @@
 
         .overlay_info .teamA .team-logo {
             position: absolute;
-            top: 10px;
+            top: 9px;
             left: 352px;
         }
 
@@ -202,31 +203,31 @@
 
         .overlay_info .teamA .team-score {
             position: absolute;
-            top: 28px;
-            left: 860px;
+            top: 29px;
+            left: 858px;
             width: 50px;
         }
 
         .overlay_info .teamB .team-logo {
             position: absolute;
-            top: 10px;
-            right: 352px;
+            top: 9px;
+            right: 348px;
         }
 
         .overlay_info .teamB .team-name {
             position: absolute;
-            top: 2px;
-            right: 431px;
-            width: 389px;
+            top: 0px;
+            right: 384px;
+            width: 479px;
             padding: 3px;
             height: 25px;
-            font-size: 20px;
+            font-size: 22px;
         }
 
         .overlay_info .teamB .team-score {
             position: absolute;
-            top: 28px;
-            right: 860px;
+            top: 29px;
+            right: 857px;
             width: 50px;
         }
 
@@ -472,7 +473,7 @@
             is_show_banner = true
 
             const banner = data.banner || default_image
-            const duration = data.duration || 3
+            const duration = data.duration || 5
 
             function banner_loop(banner_list) {
                 let image = banner_list.shift()
@@ -480,6 +481,8 @@
                 $('.banner').attr('src', image).css('opacity', 0).css('left', '-500px').css('bottom', '10px').show()
                 return $('.banner').animate({ 'opacity': 1, 'left': '10px' }, 800, function() {
                     banner_interval = setTimeout(() => {
+                        if(!is_show_banner) return
+
                         $('.banner').animate({ 'opacity': 0, 'bottom': '-500px' }, 800, function() {
                             $('.banner').hide()
 
@@ -515,12 +518,18 @@
             if(team == 'A') {
                 $('[data-text="teamA"]').text(overlay_setting_data.overlay.team.A.name || 'kiznick')
                 $('[data-image="teamA"]').attr('src', overlay_setting_data.overlay.team.A.logo || default_image)
+                $('[data-text="teamB"]').text('')
+                $('[data-image="teamB"]').attr('src', event_logo)
             } else if(team == 'B') {
+                $('[data-text="teamA"]').text('')
+                $('[data-image="teamA"]').attr('src', event_logo)
                 $('[data-text="teamB"]').text(overlay_setting_data.overlay.team.B.name || 'kiznick')
                 $('[data-image="teamB"]').attr('src', overlay_setting_data.overlay.team.B.logo || default_image)
             } else {
                 $('[data-text="teamA"]').text('kiznick')
                 $('[data-image="teamA"]').attr('src', default_image)
+                $('[data-text="teamB"]').text('kiznick')
+                $('[data-image="teamB"]').attr('src', default_image)
             }
 
             $round_win_background.css('height', 0)

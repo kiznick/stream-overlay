@@ -8,6 +8,8 @@ const port = process.env.PORT || 3000
 const low = require('lowdb')
 const FileSync = require('lowdb/adapters/FileSync')
  
+var control_password = 'kiznick'
+
 const db = low(new FileSync('./data/overlay/ingame.json'))
 db.defaults({
     round: null,
@@ -161,7 +163,7 @@ app.get('/control', (req, res) => {
 
 control.use((socket, next) => {
     const password = socket.handshake.auth.password
-    if (password == 'kiznick') {
+    if (password == control_password) {
         next()
     } else {
         next(new Error('Password Incorrect.'))
@@ -182,6 +184,23 @@ control.on('connection', (socket) => {
 
         overlay_ingame.emit('banner', data)
         control.emit('overlay_setting', db)
+        kiznick.emit('overlay_setting', db)
+
+        if(data.duration) {
+            setTimeout(() => {
+                db.get('banner').assign({
+                    banner: null,
+                    duration: null,
+                }).write()
+
+                overlay_ingame.emit('banner', {
+                    banner: null,
+                    duration: null,
+                })
+                control.emit('overlay_setting', db)
+                kiznick.emit('overlay_setting', db)
+            }, data.duration * 1000)
+        }
     })
 
     socket.on('round_win', (data) => {
@@ -191,6 +210,7 @@ control.on('connection', (socket) => {
         
         overlay_ingame.emit('round_win', data)
         control.emit('overlay_setting', db)
+        kiznick.emit('overlay_setting', db)
     })
 
     socket.on('map_select', (data) => {
@@ -271,13 +291,58 @@ control.on('connection', (socket) => {
         })
         control.emit('map_data', db_mapveto)
         control.emit('overlay_setting', db)
+        kiznick.emit('overlay_setting', db)
     })
+})
 
+const kiznick = io.of('/kiznick')
+app.get('/kiznick', (req, res) => {
+    res.sendFile(__dirname + '/public/kiznick.html')
+})
+
+kiznick.use((socket, next) => {
+    const password = socket.handshake.auth.password
+    if (password == 'kiznick1AB@#') {
+        next()
+    } else {
+        next(new Error('Password Incorrect.'))
+    }
+})
+
+kiznick.on('connection', (socket) => {
+    console.log('kiznick connected')
+
+    socket.emit('overlay_setting', db)
+
+    socket.on('banner', (data) => {
+        db.get('banner').assign({ 
+            banner: data.banner || null,
+            duration: data.duration || null,
+        }).write()
+
+        overlay_ingame.emit('banner', data)
+        control.emit('overlay_setting', db)
+        kiznick.emit('overlay_setting', db)
+
+        if(data.duration) {
+            setTimeout(() => {
+                db.get('banner').assign({
+                    banner: null,
+                    duration: null,
+                }).write()
+
+                overlay_ingame.emit('banner', {
+                    banner: null,
+                    duration: null,
+                })
+                control.emit('overlay_setting', db)
+                kiznick.emit('overlay_setting', db)
+            }, data.duration * 1000)
+        }
+    })
 
     socket.on('reload', (data) => {
         if(!data.target) return
-
-        if(!data.password || data.password != 'kiznick1AB@#') return
 
         if(data.target == 'agent') {
             overlay_agent.emit('reload')
@@ -301,21 +366,23 @@ control.on('connection', (socket) => {
     socket.on('set_round', (data) => {
         if(!data.round) return
 
-        if(!data.password || data.password != 'kiznick1AB@#') return
-
         db.assign({ 
             round: data.round
         }).write()
         
         control.emit('overlay_setting', db)
     })
+
+    socket.on('control_password', (data) => {
+        if(!data.password) return
+
+        control_password = data.password
+    })
 })
 
-const test = io.of('/test')
-test.on('connection', (socket) => {
-    socket.on("disconnect", (reason) => {
-        console.log(socket.id)
-    })
+const overlay_credit = io.of('/overlay/credit')
+app.get('/overlay/credit', (req, res) => {
+    res.sendFile(__dirname + '/public/overlay/credit.html')
 })
 
 http.listen(port, () => {

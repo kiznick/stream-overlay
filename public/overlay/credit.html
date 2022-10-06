@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overlay | Ingame</title>
+    <link rel="preconnect" href="https://media.discordapp.net">
+    <link rel="preconnect" href="https://cdn.kiznick.in.th">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" integrity="sha512-HK5fgLBL+xu6dm/Ii3z4xhlSUyZgTT9tuc/hSrtw6uzJOvgRr2a9jyxxT1ely+B+xFAmJKVSTbpM/CuL7qxO8w==" crossorigin="anonymous" />
+    <style>
+        html,
+        body {
+            width: 1920px;
+            height: 1080px;
+            margin: 0;
+            padding: 0;
+            font-family: 'Bebas Neue', cursive;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: #00ff00;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <!-- <script src="https://cdn.socket.io/4.4.1/socket.io.min.js"></script> -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io('/overlay/credit');
+        
+        socket.on('credit', (data) => {
+            return credit(data)
+        })
+
+        socket.on('reload', (data) => {
+            return location.reload()
+        })
+    </script>
+    <style>
+        body {
+            width: 1920px;
+            height: 1080px;
+            background: url('https://media.discordapp.net/attachments/1013141867518505000/1025857500261646376/20221002_025100_0000.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        @keyframes rainbow-animation {
+            to {
+                background-position: 4500vh;
+            }
+        }
+
+        .wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            margin: auto;
+
+            width: 100vw;
+            text-align: center;
+            text-transform: uppercase;
+            color: #fff;
+            animation: 60s credits linear infinite;
+        }
+
+        div {
+            background-image: 
+                linear-gradient(135deg, red, orange, yellow, green, blue, indigo, violet, red); 
+            -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;  
+            animation: rainbow-animation 35s linear infinite;
+        }
+        
+        .project_name {
+            margin-bottom: 50px;
+            font-size: 50px;
+        }
+        
+        .title {
+            margin-top: 50px;
+            font-size: 30px;
+        }
+        
+        .job {
+            margin-top: 25px;
+            font-size: 25px;
+        }
+        
+        .name {
+            margin-bottom: 10px;
+            font-size: 40px;
+        }
+        
+        @keyframes credits {
+            0% {
+                top: 100%;
+            }
+            100% {
+                top: -500%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper"></div>
+
+    <script>
+        var event_logo = 'https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=671&height=671'
+
+        const default_image = "https://cdn.kiznick.in.th/logo/logo-gold-modern.png"
+        
+        var is_show_credit = true
+
+        const project_name = 'PDS Esports – Patumwan Demonstration School'
+        const credit = {
+            '': {
+                'Executive Producer': [
+                    'T.Kittisak Nithan',
+                ],
+                'Producer': [
+                    'T.Direk Promsaka Na Sakolnakon',
+                ],
+                'President': [
+                    'Nattakit Sunthonthip',
+                ],
+                'Vice President': [
+                    'Viritphon Chongpermwattanpol',
+                    'Suyada Thammakornkul',
+                ],
+                'Consultant': [
+                    'Yoswairs Lawpaiboon',
+                    'Chaichana Juisiri',
+                ],
+            },
+            'Production': {
+                'Lead Graphic Designer': [
+                    'Kanisorn Jarasrattanapaiboon',
+                ],
+                'Graphic Designer': [
+                    'Chutiporn Boonkasem',
+                    'Napatchanan Damrongsiri',
+                    'Wongwat Silawatanawong',
+                    'Kittiwat Kalanchai',
+                    'Thepthee Phornphisutthimas',
+                    'Suvee Promyoo',
+                ],
+                'Motion Graphic Designer': [
+                    'Kanisorn Jarasrattanapaiboon',
+                ],
+                'Video Editor': [
+                    'Suvee Promyoo',
+                ],
+                'Cinematographer': [
+                    'Kanisorn Jarasrattanapaiboon',
+                ],
+                'Photographer': [
+                    'Waranthon Uamcharoen',
+                    'Voradon Subsitthiwed',
+                    'Nanchaphan Lertsadhit',
+                    'Natthamon Sabampaikul',
+                ],
+                'Lighting': [
+                    'Kanrapikarn Hiransophan',
+                ],
+                'Broadcast': [
+                    'Pattharadorn Samintharapunya',
+                    'Krittanat Sartsook',
+                    'Yannavot Phoonuan',
+                ],
+                'Broadcast Operation Real-Time Graphic': [
+                    'Yoswaris Lawpaiboon',
+                ],
+                'In-Game Observer': [
+                    'Pattharadorn Samintharapunya',
+                    'Krittanat Sartsook',
+                    'Yannavot phoonuan',
+                ],
+                'MC': [
+                    'Narinthima Sujaritchant',
+                ],
+                'Caster': [
+                    'Natchaphon Hong',
+                    'Parin Mittrarath' ,
+                    'Khemapsorn Hu',
+                    'T.Direk Promsaka Na Sakolnakon',
+                ]
+            },
+            'Tournament Organizer': {
+                'Project Manager': [
+                    'T.Direk Promsaka Na Sakolnakon',
+                ],
+                'Head Staff': [
+                    'Nattakit Sunthonthip',
+                ],
+                'Coordinator': [
+                    'Napatchanan Damrongsiri',
+                    'Navin Vongphanich',
+                    'Nanchaphan Lertsadhit',
+                    'Nattakawee Wiwattanarattanabut',
+                    'Natthamon Sabampaikul',
+                    'Rachata Cheewarattanaporn',
+                ],
+                'Technical Staff': [
+                    'Pattarakrich Virajphand',
+                    'Pawin Athicomrangsarit',
+                ],
+                'Staff': [
+                    'Runrawee Kalanchai',
+                    'Khantitham chayakornsawat',
+                    'Natthadon Chairuangsirikul',
+                    'Kasamsan Tanratpatkun',
+                ],
+                'Referee': [
+                    'Kittiwat Kalanchai',
+                    'Chutiporn Boonkasem',
+                    'Thepthee Phornhisutthimas',
+                    'Chutiwongse Chutiwonse',
+                ]
+            }
+
+        }
+
+        $(() => {
+            $('.wrapper').append(`
+                <div class="project_name">
+                    ${project_name}
+                </div>
+            `)
+            for (const [title, data] of Object.entries(credit)) {
+                $('.wrapper').append(`
+                    <div class="title">
+                        ${title}
+                    </div>
+                `)
+                for (const [job, name_list] of Object.entries(data)) {
+                    $('.wrapper').append(`
+                        <div class="job">
+                            ${job}
+                        </div>
+                    `)
+                    for (const name of name_list) {
+                        $('.wrapper').append(`
+                            <div class="name">
+                                ${name}
+                            </div>
+                        `)
+                    }
+                }
+            }
+        })
+
+        function banner(data) {
+            if(data.banner == null) {
+                if(!is_show_banner) return
+                return $('.banner').animate({ 'opacity': 0, 'bottom': '-500px' }, 800, function() {
+                    $('.banner').hide()
+                    clearTimeout(banner_interval)
+                    is_show_banner = false
+                })
+            }
+
+            if(is_show_banner) return
+            is_show_banner = true
+
+            const banner = data.banner || default_image
+            const duration = data.duration || 5
+
+            function banner_loop(banner_list) {
+                let image = banner_list.shift()
+
+                $('.banner').attr('src', image).css('opacity', 0).css('left', '-500px').css('bottom', '10px').show()
+                return $('.banner').animate({ 'opacity': 1, 'left': '10px' }, 800, function() {
+                    banner_interval = setTimeout(() => {
+                        if(!is_show_banner) return
+
+                        $('.banner').animate({ 'opacity': 0, 'bottom': '-500px' }, 800, function() {
+                            $('.banner').hide()
+
+                            if(banner_list.length > 0) {
+                                banner_loop(banner_list)
+                            } else {
+                                banner_loop(JSON.parse(banner))
+                            }
+                        })
+                    }, duration * 1000)
+                })
+            }
+        }
+    </script>
+</body>
+
+</html>

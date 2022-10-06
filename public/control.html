@@ -276,6 +276,7 @@
 
             var team_selected = {}
             var updateing = 0
+            var overlay_setting_data = null
 
             const password = prompt('Please enter password.')
 
@@ -329,6 +330,8 @@
             // Update data
             function overlay_setting(data) {
                 updateing = 1
+
+                overlay_setting_data = data
 
                 console.log(data)
                 $('div.auth').css('pointer-events', 'none')
@@ -422,7 +425,10 @@
                 $(`.team-list [data-team="${AorB}"] .card-body .card-title`).html(teams[team].name)
                 $(`.team-list [data-team="${AorB}"] .card-body [data-win]`).html(teams[team].name + ' Win')
                 $(`.team-list [data-team="${AorB}"] .card-body [data-pause="Timeout"]`).html(teams[team].name + ' Timeout')
-                $(`.team-list [data-team="${AorB}"] .card-body input[name="game_win"]`).val('0')
+
+                if(overlay_setting_data.overlay.team[AorB].id != team_selected[AorB]) {
+                    $(`.team-list [data-team="${AorB}"] .card-body input[name="game_win"]`).val('0')
+                }
 
                 setTimeout(() => {
                     $(`[data-map-selector] [data-map-select-text="team-${AorB}"]`).attr('label', teams[team].name)
@@ -431,6 +437,7 @@
                     $(`[data-map-selector] [data-map-select-text="team-${AorB}-ban"]`).attr('label', teams[team].name + ' Ban')
                 }, 200)
             })
+            
             function update_team(AorB, team_id, score = 0) {
                 if(updateing) return
                 return socket.emit('select_team', {
@@ -447,7 +454,6 @@
             $(document).on('focusout', '.team-list [data-team] .card-body input[name="game_win"]', function () {
                 if(updateing) return
                 const team = $(this).parent().parent().attr('data-team')
-                console.log($(`.team-list [data-team="${team}"] .card-body input[name="game_win"]`).val())
                 if(team) {
                     return update_team(team, team_selected[team], $(`.team-list [data-team="${team}"] .card-body input[name="game_win"]`).val())
                 }
@@ -527,7 +533,7 @@
             // Display Banner
             $('[data-banner]').on('click', function () {
                 const banner = $(this).attr('data-banner')
-                const duration = $(this).attr('data-duration') || $('input[name="banner_duration"]').val() || 5
+                const duration = $(this).attr('data-duration') || null
 
                 $('.banner').hide()
                 $('.banner-hide').show()
