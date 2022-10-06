@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Overlay | Ingame</title>
+    <title>Overlay | MC</title>
     <link rel="preconnect" href="https://media.discordapp.net">
     <link rel="preconnect" href="https://cdn.kiznick.in.th">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,45 +42,12 @@
         })
     </script>
     <style>
-        .event-item {
-            font-size: 32px;
-            color: white;
-            padding-left: 10px;
-            /* background-color: black; */
-            position: relative;
-            animation-name: example;
-            animation-duration: 0.2s;
-            overflow: hidden;
-            margin-bottom: 2px;
-        }
-        .event-item.out {
-            animation-name: example-out;
-            animation-duration: 0.2s;
-        }
-        .event-item-inner {
-            /*background-color: #fff;*/
-            padding: 2px 5px;
-        }
-        @keyframes example {
-            0%      {right:-400px; opacity: 0; height: 0px;}
-            100%    {right:0px; opacity: 1;}
-        }
-        @keyframes example-out {
-            0%      {right:0px;opacity: 1;}
-            100%    {right:-400px; opacity: 0; height: 0px;}
-        }
-    </style>
-
-    <style>
-        :root {
-            --round_win-width: 960px;
-            --round_win-height: 300px;
-            
-            --pause-height: 340px;
-        }
-
-        p {
-            margin: 0;
+        img.badge {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            width: 100px;
+            height: 40px;
         }
     </style>
 </head>
@@ -120,7 +87,7 @@
                 setTimeout(() => {
                     return $('.badge').animate({ 'opacity': 0, 'left': '-500px' }, 800, function() {
                         $('.badge').hide()
-                        is_show_banner = false
+                        is_show_badge = false
                     })
                 }, 5000)
             })
