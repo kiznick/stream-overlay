@@ -64,7 +64,7 @@ const default_disable_map = [
 ]
 
 function valorant_get_map() {
-    axios.get('https://valorant-api.com/v1/maps?language=th-TH').then(function (response) {
+    axios.get('https://valorant-api.com/v1/maps').then(function (response) {
         if(response.data.status == 200) {
             const disable_map = db_mapveto.get('disable_map').value()
             for (const [k, v] of Object.entries(response.data.data)) {
@@ -145,7 +145,7 @@ overlay_agent.on('connection', (socket) => {
     })
 })
 
-const overlay_mc = io.of('/overlay/overlay_mc')
+const overlay_mc = io.of('/overlay/mc')
 app.get('/overlay/mc', (req, res) => {
     res.sendFile(__dirname + '/public/overlay/mc.html')
 })
