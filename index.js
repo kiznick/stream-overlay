@@ -293,6 +293,11 @@ control.on('connection', (socket) => {
         control.emit('overlay_setting', db)
         kiznick.emit('overlay_setting', db)
     })
+
+    socket.on('credit', (data) => {
+        console.log(data)
+        overlay_credit.emit('credit', {})
+    })
 })
 
 const kiznick = io.of('/kiznick')
@@ -377,6 +382,10 @@ kiznick.on('connection', (socket) => {
         if(!data.password) return
 
         control_password = data.password
+    })
+
+    socket.on('rainbow', (data) => {
+        overlay_credit.emit('rainbow', {})
     })
 })
 

@@ -111,6 +111,10 @@
                 <label for="round">Password:</label>
                 <input type="text" id="control_password" name="control_password">
                 <p id="control_password-response" style="display: none;"></p>
+
+                <hr>
+                <p class="h3">Credit</p>
+                <button class="btn btn-success rainbow-credit">Rainbow Credit</button>
             </div>
         </div>
     </body>
@@ -263,6 +267,13 @@
 
                 socket.emit('banner', {
                     banner: null
+                })
+            })
+
+            // Rainbow Credit
+            $('.rainbow-credit').on('click', function () {
+                socket.emit('rainbow', {
+                    isShow: true
                 })
             })
         })

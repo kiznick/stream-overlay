@@ -34,7 +34,11 @@
         const socket = io('/overlay/credit');
         
         socket.on('credit', (data) => {
-            return credit(data)
+            return credit()
+        })
+        
+        socket.on('rainbow', (data) => {
+            return rainbow()
         })
 
         socket.on('reload', (data) => {
@@ -61,18 +65,18 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
             margin: auto;
 
-            width: 100vw;
+            margin-top: 25px;
             text-align: center;
             text-transform: uppercase;
             color: #fff;
             animation: 60s credits linear infinite;
         }
 
-        div {
+        div.rainbow {
             background-image: 
                 linear-gradient(135deg, red, orange, yellow, green, blue, indigo, violet, red); 
             -webkit-background-clip: text;
@@ -102,17 +106,17 @@
         
         @keyframes credits {
             0% {
-                top: 100%;
+                top: 120%;
             }
             100% {
-                top: -500%;
+                top: -600%;
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="wrapper"></div>
+    <div class="" data-credit style="display: none;"></div>
 
     <script>
         var event_logo = 'https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=671&height=671'
@@ -122,7 +126,7 @@
         var is_show_credit = true
 
         const project_name = 'PDS Esports – Patumwan Demonstration School'
-        const credit = {
+        const credit_list = {
             '': {
                 'Executive Producer': [
                     'T.Kittisak Nithan',
@@ -231,25 +235,25 @@
         }
 
         $(() => {
-            $('.wrapper').append(`
+            $('[data-credit]').append(`
                 <div class="project_name">
                     ${project_name}
                 </div>
             `)
-            for (const [title, data] of Object.entries(credit)) {
-                $('.wrapper').append(`
+            for (const [title, data] of Object.entries(credit_list)) {
+                $('[data-credit]').append(`
                     <div class="title">
                         ${title}
                     </div>
                 `)
                 for (const [job, name_list] of Object.entries(data)) {
-                    $('.wrapper').append(`
+                    $('[data-credit]').append(`
                         <div class="job">
                             ${job}
                         </div>
                     `)
                     for (const name of name_list) {
-                        $('.wrapper').append(`
+                        $('[data-credit]').append(`
                             <div class="name">
                                 ${name}
                             </div>
@@ -259,42 +263,20 @@
             }
         })
 
-        function banner(data) {
-            if(data.banner == null) {
-                if(!is_show_banner) return
-                return $('.banner').animate({ 'opacity': 0, 'bottom': '-500px' }, 800, function() {
-                    $('.banner').hide()
-                    clearTimeout(banner_interval)
-                    is_show_banner = false
-                })
-            }
+        function credit() {
+            if(is_show_credit) return
+            is_show_credit = true
 
-            if(is_show_banner) return
-            is_show_banner = true
+            $('[data-credit]').addClass('wrapper').show()
 
-            const banner = data.banner || default_image
-            const duration = data.duration || 5
+            setTimeout(() => {
+                $('[data-credit]').removeClass('wrapper rainbow').hide()
+                is_show_credit = false
+            }, 60 * 1000)
+        }
 
-            function banner_loop(banner_list) {
-                let image = banner_list.shift()
-
-                $('.banner').attr('src', image).css('opacity', 0).css('left', '-500px').css('bottom', '10px').show()
-                return $('.banner').animate({ 'opacity': 1, 'left': '10px' }, 800, function() {
-                    banner_interval = setTimeout(() => {
-                        if(!is_show_banner) return
-
-                        $('.banner').animate({ 'opacity': 0, 'bottom': '-500px' }, 800, function() {
-                            $('.banner').hide()
-
-                            if(banner_list.length > 0) {
-                                banner_loop(banner_list)
-                            } else {
-                                banner_loop(JSON.parse(banner))
-                            }
-                        })
-                    }, duration * 1000)
-                })
-            }
+        function rainbow() {
+            $('[data-credit]').addClass('rainbow')
         }
     </script>
 </body>

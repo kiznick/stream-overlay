@@ -151,6 +151,10 @@
                 <button class="btn btn-success show-badge">Show Badge</button>
 
                 <hr>
+                <p class="h3">Credit</p>
+                <button class="btn btn-success show-credit">Show Credit</button>
+
+                <hr>
                 <p class="h3">Map veto</p>
                 <div class="row" data-map-selector></div>
             </div>
@@ -558,6 +562,13 @@
             // Show MC Badge
             $('.show-badge').on('click', function () {
                 socket.emit('mc_badge', {
+                    isShow: true
+                })
+            })
+
+            // Show Credit
+            $('.show-credit').on('click', function () {
+                socket.emit('credit', {
                     isShow: true
                 })
             })
