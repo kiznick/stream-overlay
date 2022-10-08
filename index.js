@@ -295,7 +295,6 @@ control.on('connection', (socket) => {
     })
 
     socket.on('credit', (data) => {
-        console.log(data)
         overlay_credit.emit('credit', {})
     })
 })
