@@ -393,6 +393,10 @@ app.get('/overlay/credit', (req, res) => {
     res.sendFile(__dirname + '/public/overlay/credit.html')
 })
 
+app.get('/overlay/caster', (req, res) => {
+    res.sendFile(__dirname + '/public/overlay/caster.html')
+})
+
 http.listen(port, () => {
     console.log(`Socket.IO server running at http://localhost:${port}/`)
 })
