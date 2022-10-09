@@ -597,15 +597,15 @@
                                             <select data-map-select="${v.uuid}">
                                                 <option value="enable">เปิดใช้งาน</option>
                                                 <option value="disable">ปิดใช้งาน</option>
-                                                <optgroup label="Team A" data-map-select-text="team-A">
-                                                    <option value="A-pick-attack" data-map-select-text="team-A-attack">Team A Pick Attack</option>
-                                                    <option value="A-pick-defense" data-map-select-text="team-A-defense">Team A Pick Defense</option>
-                                                    <option value="A-ban" data-map-select-text="team-A-ban">Team A Ban</option>
+                                                <optgroup label="${teams[team_selected['A']] ? teams[team_selected['A']].name : 'Team A'}" data-map-select-text="team-A">
+                                                    <option value="A-pick-attack" data-map-select-text="team-A-attack">${teams[team_selected['A']] ? teams[team_selected['A']].name : 'Team A'} Pick Attack</option>
+                                                    <option value="A-pick-defense" data-map-select-text="team-A-defense">${teams[team_selected['A']] ? teams[team_selected['A']].name : 'Team A'} Pick Defense</option>
+                                                    <option value="A-ban" data-map-select-text="team-A-ban">${teams[team_selected['A']] ? teams[team_selected['A']].name : 'Team A'} Ban</option>
                                                 </optgroup>
-                                                <optgroup label="Team B" data-map-select-text="team-B">
-                                                    <option value="B-pick-attack" data-map-select-text="team-B-attack">Team B Pick Attack</option>
-                                                    <option value="B-pick-defense" data-map-select-text="team-B-defense">Team B Pick Defense</option>
-                                                    <option value="B-ban" data-map-select-text="team-B-ban">Team B Ban</option>
+                                                <optgroup label="${teams[team_selected['B']] ? teams[team_selected['B']].name : 'Team B'}" data-map-select-text="team-B">
+                                                    <option value="B-pick-attack" data-map-select-text="team-B-attack">${teams[team_selected['B']] ? teams[team_selected['B']].name : 'Team B'} Pick Attack</option>
+                                                    <option value="B-pick-defense" data-map-select-text="team-B-defense">${teams[team_selected['B']] ? teams[team_selected['B']].name : 'Team B'} Pick Defense</option>
+                                                    <option value="B-ban" data-map-select-text="team-B-ban">${teams[team_selected['B']] ? teams[team_selected['B']].name : 'Team B'} Ban</option>
                                                 </optgroup>
                                             </select>
                                         </div>
