@@ -115,14 +115,26 @@
         }
 
         .map-detail [data-team-logo] {
-            padding-top: calc(var(--map-content-height) / 9);
+            padding-top: calc(var(--map-content-height) / 20);
         }
 
         .map-detail [data-team-strategy] {
             color: white;
             text-align: center;
             font-size: 30px;
-            margin-top: -45px;
+            margin-top: -20px;
+        }
+
+        .map-detail [data-team-strategy-name] {
+            color: white;
+            text-align: center;
+            font-size: 25px;
+            margin-top: -40px;
+        }
+
+        .map-detail [data-team-strategy-logo] {
+            max-width: 50px;
+            height: auto;
         }
     </style>
 </head>
@@ -158,6 +170,7 @@
                 $('.map-detail').append(`
                     <div class="col mx-2" data-map-detail="${v.uuid}" ${(v.status == 'disable') ? 'style="display: none;"' : ''}>
                         <p class="map-select-status" style="display: none"></p>
+                        <p class="team-strategy" style="display: none" data-team-strategy-name><img src="" alt="" data-team-strategy-logo> <span></span></p>
                         <p class="team-strategy" style="display: none" data-team-strategy></p>
                         <img src="https://cdn.kiznick.in.th/logo/logo-gold-modern.png" alt="" class="img-fluid" style="display: none" data-team-logo>
                         <p class="team-name" style="display: none" data-team-name></p>
@@ -175,6 +188,7 @@
         function map_select(data) {
             if(!data.map || !data.status) return
 
+            let teamAorB = null
             let team = null
             let status = data.status
             let strategy = null
@@ -182,7 +196,7 @@
             if(!['enable', 'disable'].includes(data.status)) {
                 const status_split = data.status.split('-')
 
-                let teamAorB = status_split[0]
+                teamAorB = status_split[0]
                 status = status_split[1]
                 strategy = status_split[2]
 
@@ -190,22 +204,39 @@
 
                 if(!['ban', 'pick'].includes(status)) return
 
-                if(strategy && !['attack', 'defense'].includes(strategy)) return
+                //if(strategy && !['attack', 'defense'].includes(strategy)) return
 
                 team = map_data.team[teamAorB]
             }
 
             console.log(data)
 
-            if(team && team.name && team.white_logo) {
+            if(team && team.name && team.white_logo && teamAorB) {
                 $(`.map-detail [data-map-detail="${data.map}"] [data-team-logo]`).attr('src', team.white_logo).fadeIn(default_animate_time)
                 $(`.map-detail [data-map-detail="${data.map}"] [data-team-name]`).text(team.name).fadeIn(default_animate_time)
-                $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).html(strategy || "&#160;").fadeIn(default_animate_time)
+
+                if(strategy) {
+                    $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy-logo]`).attr('src', map_data.team[teamAorB == 'A' ? 'B' : 'A'].white_logo)
+                    $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy-name] span`).text(map_data.team[teamAorB == 'A' ? 'B' : 'A'].name)
+                    $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy-name]`).fadeIn(default_animate_time)
+                    $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).html(strategy || "&#160;").fadeIn(default_animate_time)
+                } else {
+                    $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy-logo]`).attr('src', default_image)
+                    $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy-name] span`).text('kiznick')
+                    $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy-name]`).fadeOut(default_animate_time)
+                    $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).html("&#160;").fadeIn(default_animate_time)
+                }
+
                 $(`.map-detail [data-map-detail="${data.map}"] .map-select-status`).text(status).fadeIn(default_animate_time)
             } else {
                 $(`.map-detail [data-map-detail="${data.map}"] [data-team-logo]`).fadeOut(default_animate_time).attr('src', default_image)
                 $(`.map-detail [data-map-detail="${data.map}"] [data-team-name]`).fadeOut(default_animate_time).text('')
-                $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).fadeOut(default_animate_time).html("&#160;")
+                
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy-logo]`).attr('src', default_image)
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy-name] span`).text('kiznick')
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy-name]`).fadeOut(default_animate_time)
+                $(`.map-detail [data-map-detail="${data.map}"] [data-team-strategy]`).html("&#160;").fadeIn(default_animate_time)
+
                 $(`.map-detail [data-map-detail="${data.map}"] .map-select-status`).fadeOut(default_animate_time).text('')
             }
 

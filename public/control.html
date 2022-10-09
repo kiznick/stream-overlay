@@ -418,8 +418,9 @@
                     $(`.team-list [data-team="${AorB}"] .card-body input[name="game_win"]`).val('0')
 
                     $(`[data-map-selector] [data-map-select-text="team-${AorB}"]`).attr('label', `Team ${AorB}`)
-                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-attack"]`).attr('label', 'Team ' + AorB + ' Pick Attack')
-                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-defense"]`).attr('label', 'Team ' + AorB + ' Pick Defense')
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-pick"]`).attr('label', `Team ${AorB} Pick`)
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-attack"]`).attr('label', 'Team ' + AorB + ' Pick -> Team' + opAorB + ' Attack')
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-defense"]`).attr('label', 'Team ' + AorB + ' Pick -> Team' + opAorB + ' Defense')
                     $(`[data-map-selector] [data-map-select-text="team-${AorB}-ban"]`).attr('label', 'Team ' + AorB + ' Ban')
                     return
                 }
@@ -436,8 +437,9 @@
 
                 setTimeout(() => {
                     $(`[data-map-selector] [data-map-select-text="team-${AorB}"]`).attr('label', teams[team].name)
-                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-attack"]`).attr('label', teams[team].name + ' Pick Attack')
-                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-defense"]`).attr('label', teams[team].name + ' Pick Defense')
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-pick"]`).attr('label', teams[team].name + ' Pick')
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-attack"]`).attr('label', teams[team].name + ' Pick -> ' + teams[team_selected[opAorB]].name + ' Attack')
+                    $(`[data-map-selector] [data-map-select-text="team-${AorB}-defense"]`).attr('label', teams[team].name + ' Pick -> ' + teams[team_selected[opAorB]].name + ' Defense')
                     $(`[data-map-selector] [data-map-select-text="team-${AorB}-ban"]`).attr('label', teams[team].name + ' Ban')
                 }, 200)
             })
@@ -598,13 +600,15 @@
                                                 <option value="enable">เปิดใช้งาน</option>
                                                 <option value="disable">ปิดใช้งาน</option>
                                                 <optgroup label="${teams[team_selected['A']] ? teams[team_selected['A']].name : 'Team A'}" data-map-select-text="team-A">
-                                                    <option value="A-pick-attack" data-map-select-text="team-A-attack">${teams[team_selected['A']] ? teams[team_selected['A']].name : 'Team A'} Pick Attack</option>
-                                                    <option value="A-pick-defense" data-map-select-text="team-A-defense">${teams[team_selected['A']] ? teams[team_selected['A']].name : 'Team A'} Pick Defense</option>
+                                                    <option value="A-pick" data-map-select-text="team-A-pick">${teams[team_selected['A']] ? teams[team_selected['A']].name : 'Team A'} Pick</option>
+                                                    <option value="A-pick-attack" data-map-select-text="team-A-attack">${teams[team_selected['A']] ? teams[team_selected['A']].name : 'Team A'} Pick -> ${teams[team_selected['B']] ? teams[team_selected['B']].name : 'Team A'} Attack</option>
+                                                    <option value="A-pick-defense" data-map-select-text="team-A-defense">${teams[team_selected['A']] ? teams[team_selected['A']].name : 'Team A'} Pick -> ${teams[team_selected['B']] ? teams[team_selected['B']].name : 'Team A'} Defense</option>
                                                     <option value="A-ban" data-map-select-text="team-A-ban">${teams[team_selected['A']] ? teams[team_selected['A']].name : 'Team A'} Ban</option>
                                                 </optgroup>
                                                 <optgroup label="${teams[team_selected['B']] ? teams[team_selected['B']].name : 'Team B'}" data-map-select-text="team-B">
-                                                    <option value="B-pick-attack" data-map-select-text="team-B-attack">${teams[team_selected['B']] ? teams[team_selected['B']].name : 'Team B'} Pick Attack</option>
-                                                    <option value="B-pick-defense" data-map-select-text="team-B-defense">${teams[team_selected['B']] ? teams[team_selected['B']].name : 'Team B'} Pick Defense</option>
+                                                    <option value="B-pick" data-map-select-text="team-B-pick">${teams[team_selected['B']] ? teams[team_selected['B']].name : 'Team B'} Pick</option>
+                                                    <option value="B-pick-attack" data-map-select-text="team-B-attack">${teams[team_selected['B']] ? teams[team_selected['B']].name : 'Team B'} Pick -> ${teams[team_selected['A']] ? teams[team_selected['A']].name : 'Team A'} Attack</option>
+                                                    <option value="B-pick-defense" data-map-select-text="team-B-defense">${teams[team_selected['B']] ? teams[team_selected['B']].name : 'Team B'} Pick -> ${teams[team_selected['A']] ? teams[team_selected['A']].name : 'Team A'} Defense</option>
                                                     <option value="B-ban" data-map-select-text="team-B-ban">${teams[team_selected['B']] ? teams[team_selected['B']].name : 'Team B'} Ban</option>
                                                 </optgroup>
                                             </select>
