@@ -26,6 +26,15 @@
         body {
             background-color: #00ff00;
         }
+
+        body {
+            width: 1920px;
+            height: 1080px;
+            background: url('https://media.discordapp.net/attachments/998142545374761072/1028547421116043314/unknown.png?width=831&height=467');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
     </style>
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     <!-- <script src="https://cdn.socket.io/4.4.1/socket.io.min.js"></script> -->
@@ -55,10 +64,13 @@
 
         img.banner {
             position: absolute;
-            left: 10px;
-            bottom: 10px;
-            width: 500px;
-            height: 500px;
+            bottom: 100px;
+            left: 0;
+            right: 0;
+            margin-left: auto;
+            margin-right: auto;
+            width: 600px;
+            height: 600px;
         }
     </style>
 </head>
@@ -149,8 +161,8 @@
             function banner_loop(banner_list) {
                 let image = banner_list.shift()
 
-                $('.banner').attr('src', image).css('opacity', 0).css('left', '-500px').css('bottom', '10px').show()
-                return $('.banner').animate({ 'opacity': 1, 'left': '10px' }, 800, function() {
+                $('.banner').attr('src', image).css('opacity', 0).css('bottom', '-500px').show()
+                return $('.banner').animate({ 'opacity': 1, 'bottom': '100px' }, 800, function() {
                     banner_interval = setTimeout(() => {
                         if(!is_show_banner) return
 
@@ -170,8 +182,8 @@
             if(isJson(banner)) {
                 return banner_loop(JSON.parse(banner))
             } else {
-                $('.banner').attr('src', banner).css('opacity', 0).css('left', '-500px').css('bottom', '10px').show()
-                return $('.banner').animate({ 'opacity': 1, 'left': '10px' }, 800)
+                $('.banner').attr('src', banner).css('opacity', 0).css('bottom', '-500px').show()
+                return $('.banner').animate({ 'opacity': 1, 'bottom': '100px' }, 800)
             }
         }
 
