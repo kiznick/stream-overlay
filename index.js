@@ -9,6 +9,7 @@ const low = require('lowdb')
 const FileSync = require('lowdb/adapters/FileSync')
  
 var control_password = 'kiznick'
+var advance_control_password = 'DkaTzET4'
 
 const db = low(new FileSync('./data/overlay/ingame.json'))
 db.defaults({
@@ -306,7 +307,7 @@ app.get('/kiznick', (req, res) => {
 
 kiznick.use((socket, next) => {
     const password = socket.handshake.auth.password
-    if (password == 'kiznick1AB@#') {
+    if (password == advance_control_password) {
         next()
     } else {
         next(new Error('Password Incorrect.'))
