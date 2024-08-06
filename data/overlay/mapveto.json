@@ -1,6 +1,15 @@
 {
   "map": [
     {
+      "uuid": "224b0a95-48b9-f703-1bd8-67aca101a61f",
+      "displayName": "Abyss",
+      "coordinates": "70° 50' AJ\" N, 9° 00' VX\" W",
+      "displayIcon": "https://media.valorant-api.com/maps/224b0a95-48b9-f703-1bd8-67aca101a61f/displayicon.png",
+      "listViewIcon": "https://media.valorant-api.com/maps/224b0a95-48b9-f703-1bd8-67aca101a61f/listviewicon.png",
+      "splash": "https://media.valorant-api.com/maps/224b0a95-48b9-f703-1bd8-67aca101a61f/splash.png",
+      "status": "enable"
+    },
+    {
       "uuid": "7eaecc1b-4337-bbf6-6ab9-04b8f06b3319",
       "displayName": "Ascent",
       "coordinates": "45°26'BF'N,12°20'Q'E",
@@ -10,22 +19,13 @@
       "status": "enable"
     },
     {
-      "uuid": "d960549e-485c-e861-8d71-aa9d1aed12a2",
-      "displayName": "Split",
-      "coordinates": "35°41'CD'N,139°41'WX'E",
-      "displayIcon": "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/displayicon.png",
-      "listViewIcon": "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/listviewicon.png",
-      "splash": "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/splash.png",
+      "uuid": "1f10dab3-4294-3827-fa35-c2aa00213cf3",
+      "displayName": "Basic Training",
+      "coordinates": null,
+      "displayIcon": null,
+      "listViewIcon": "https://media.valorant-api.com/maps/1f10dab3-4294-3827-fa35-c2aa00213cf3/listviewicon.png",
+      "splash": "https://media.valorant-api.com/maps/1f10dab3-4294-3827-fa35-c2aa00213cf3/splash.png",
       "status": "disable"
-    },
-    {
-      "uuid": "b529448b-4d60-346e-e89e-00a4c527a405",
-      "displayName": "Fracture",
-      "coordinates": "35°48'BI\"N 106°08'YQ\"W",
-      "displayIcon": "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/displayicon.png",
-      "listViewIcon": "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/listviewicon.png",
-      "splash": "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/splash.png",
-      "status": "enable"
     },
     {
       "uuid": "2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba",
@@ -52,16 +52,7 @@
       "displayIcon": "https://media.valorant-api.com/maps/690b3ed2-4dff-945b-8223-6da834e30d24/displayicon.png",
       "listViewIcon": "https://media.valorant-api.com/maps/690b3ed2-4dff-945b-8223-6da834e30d24/listviewicon.png",
       "splash": "https://media.valorant-api.com/maps/690b3ed2-4dff-945b-8223-6da834e30d24/splash.png",
-      "status": "enable"
-    },
-    {
-      "uuid": "12452a9d-48c3-0b02-e7eb-0381c3520404",
-      "displayName": "Kasbah",
-      "coordinates": null,
-      "displayIcon": "https://media.valorant-api.com/maps/12452a9d-48c3-0b02-e7eb-0381c3520404/displayicon.png",
-      "listViewIcon": "https://media.valorant-api.com/maps/12452a9d-48c3-0b02-e7eb-0381c3520404/listviewicon.png",
-      "splash": "https://media.valorant-api.com/maps/12452a9d-48c3-0b02-e7eb-0381c3520404/splash.png",
-      "status": "enable"
+      "status": "disable"
     },
     {
       "uuid": "2c09d728-42d5-30d8-43dc-96a05cc7ee9d",
@@ -70,42 +61,24 @@
       "displayIcon": "https://media.valorant-api.com/maps/2c09d728-42d5-30d8-43dc-96a05cc7ee9d/displayicon.png",
       "listViewIcon": "https://media.valorant-api.com/maps/2c09d728-42d5-30d8-43dc-96a05cc7ee9d/listviewicon.png",
       "splash": "https://media.valorant-api.com/maps/2c09d728-42d5-30d8-43dc-96a05cc7ee9d/splash.png",
+      "status": "disable"
+    },
+    {
+      "uuid": "b529448b-4d60-346e-e89e-00a4c527a405",
+      "displayName": "Fracture",
+      "coordinates": "35°48'BI\"N 106°08'YQ\"W",
+      "displayIcon": "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/displayicon.png",
+      "listViewIcon": "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/listviewicon.png",
+      "splash": "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/splash.png",
       "status": "enable"
     },
     {
-      "uuid": "de28aa9b-4cbe-1003-320e-6cb3ec309557",
-      "displayName": "Piazza",
-      "coordinates": null,
-      "displayIcon": "https://media.valorant-api.com/maps/de28aa9b-4cbe-1003-320e-6cb3ec309557/displayicon.png",
-      "listViewIcon": "https://media.valorant-api.com/maps/de28aa9b-4cbe-1003-320e-6cb3ec309557/listviewicon.png",
-      "splash": "https://media.valorant-api.com/maps/de28aa9b-4cbe-1003-320e-6cb3ec309557/splash.png",
-      "status": "enable"
-    },
-    {
-      "uuid": "2fe4ed3a-450a-948b-6d6b-e89a78e680a9",
-      "displayName": "Lotus",
-      "coordinates": "14°07'AD.4\"N8 74°53'XY\"E8",
-      "displayIcon": "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/displayicon.png",
-      "listViewIcon": "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/listviewicon.png",
-      "splash": "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/splash.png",
-      "status": "enable"
-    },
-    {
-      "uuid": "92584fbe-486a-b1b2-9faa-39b0f486b498",
-      "displayName": "Sunset",
-      "coordinates": "34° 2′ C″ N, 118° 12′ YT″ W",
-      "displayIcon": "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/displayicon.png",
-      "listViewIcon": "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/listviewicon.png",
-      "splash": "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/splash.png",
-      "status": "enable"
-    },
-    {
-      "uuid": "fd267378-4d1d-484f-ff52-77821ed10dc2",
-      "displayName": "Pearl",
-      "coordinates": "38°42'ED\"N8 9°08'XS\"W8",
-      "displayIcon": "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/displayicon.png",
-      "listViewIcon": "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/listviewicon.png",
-      "splash": "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/splash.png",
+      "uuid": "2bee0dc9-4ffe-519b-1cbd-7fbe763a6047",
+      "displayName": "Haven",
+      "coordinates": "27°28'A'N,89°38'WZ'E",
+      "displayIcon": "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/displayicon.png",
+      "listViewIcon": "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/listviewicon.png",
+      "splash": "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/splash.png",
       "status": "enable"
     },
     {
@@ -118,6 +91,60 @@
       "status": "enable"
     },
     {
+      "uuid": "12452a9d-48c3-0b02-e7eb-0381c3520404",
+      "displayName": "Kasbah",
+      "coordinates": null,
+      "displayIcon": "https://media.valorant-api.com/maps/12452a9d-48c3-0b02-e7eb-0381c3520404/displayicon.png",
+      "listViewIcon": "https://media.valorant-api.com/maps/12452a9d-48c3-0b02-e7eb-0381c3520404/listviewicon.png",
+      "splash": "https://media.valorant-api.com/maps/12452a9d-48c3-0b02-e7eb-0381c3520404/splash.png",
+      "status": "disable"
+    },
+    {
+      "uuid": "2fe4ed3a-450a-948b-6d6b-e89a78e680a9",
+      "displayName": "Lotus",
+      "coordinates": "14°07'AD.4\"N8 74°53'XY\"E8",
+      "displayIcon": "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/displayicon.png",
+      "listViewIcon": "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/listviewicon.png",
+      "splash": "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/splash.png",
+      "status": "enable"
+    },
+    {
+      "uuid": "fd267378-4d1d-484f-ff52-77821ed10dc2",
+      "displayName": "Pearl",
+      "coordinates": "38°42'ED\"N8 9°08'XS\"W8",
+      "displayIcon": "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/displayicon.png",
+      "listViewIcon": "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/listviewicon.png",
+      "splash": "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/splash.png",
+      "status": "enable"
+    },
+    {
+      "uuid": "de28aa9b-4cbe-1003-320e-6cb3ec309557",
+      "displayName": "Piazza",
+      "coordinates": null,
+      "displayIcon": "https://media.valorant-api.com/maps/de28aa9b-4cbe-1003-320e-6cb3ec309557/displayicon.png",
+      "listViewIcon": "https://media.valorant-api.com/maps/de28aa9b-4cbe-1003-320e-6cb3ec309557/listviewicon.png",
+      "splash": "https://media.valorant-api.com/maps/de28aa9b-4cbe-1003-320e-6cb3ec309557/splash.png",
+      "status": "disable"
+    },
+    {
+      "uuid": "d960549e-485c-e861-8d71-aa9d1aed12a2",
+      "displayName": "Split",
+      "coordinates": "35°41'CD'N,139°41'WX'E",
+      "displayIcon": "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/displayicon.png",
+      "listViewIcon": "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/listviewicon.png",
+      "splash": "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/splash.png",
+      "status": "enable"
+    },
+    {
+      "uuid": "92584fbe-486a-b1b2-9faa-39b0f486b498",
+      "displayName": "Sunset",
+      "coordinates": "34° 2′ C″ N, 118° 12′ YT″ W",
+      "displayIcon": "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/displayicon.png",
+      "listViewIcon": "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/listviewicon.png",
+      "splash": "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/splash.png",
+      "status": "enable"
+    },
+    {
       "uuid": "ee613ee9-28b7-4beb-9666-08db13bb2244",
       "displayName": "The Range",
       "coordinates": "45°26'FF'N,12°20'Q'E",
@@ -127,13 +154,13 @@
       "status": "disable"
     },
     {
-      "uuid": "2bee0dc9-4ffe-519b-1cbd-7fbe763a6047",
-      "displayName": "Haven",
-      "coordinates": "27°28'A'N,89°38'WZ'E",
-      "displayIcon": "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/displayicon.png",
-      "listViewIcon": "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/listviewicon.png",
-      "splash": "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/splash.png",
-      "status": "enable"
+      "uuid": "5914d1e0-40c4-cfdd-6b88-eba06347686c",
+      "displayName": "The Range",
+      "coordinates": "45°26'FF'N,12°20'Q'E",
+      "displayIcon": null,
+      "listViewIcon": "https://media.valorant-api.com/maps/5914d1e0-40c4-cfdd-6b88-eba06347686c/listviewicon.png",
+      "splash": "https://media.valorant-api.com/maps/5914d1e0-40c4-cfdd-6b88-eba06347686c/splash.png",
+      "status": "disable"
     }
   ]
 }

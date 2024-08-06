@@ -1,5 +1,5 @@
 {
-  "round": "1",
+  "round": 0,
   "pause": {
     "isPaused": false,
     "reason": "Unpause",
@@ -10,11 +10,11 @@
     "team": {
       "A": {
         "group": 1,
-        "name": "Red Junior",
-        "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724804814852116/REDICON.png?width=467&height=467",
-        "white_logo": "https://media.discordapp.net/attachments/1014724284658225193/1026036780002185297/RED_WHITE.png",
+        "name": "DekdeeEsport",
+        "logo": "https://media.discordapp.net/attachments/1087337921188737086/1192137297433473024/dekdeeesport-dde.png?ex=65a7fb60&is=65958660&hm=43ac800f7d95396975f4353d9b5494e23eb3fdb024930eec3c686a4bfb8c315e&=&format=webp&quality=lossless&width=936&height=936",
+        "white_logo": "https://media.discordapp.net/attachments/1087337921188737086/1192137297433473024/dekdeeesport-dde.png?ex=65a7fb60&is=65958660&hm=43ac800f7d95396975f4353d9b5494e23eb3fdb024930eec3c686a4bfb8c315e&=&format=webp&quality=lossless&width=936&height=936",
         "score": 0,
-        "id": "3",
+        "id": "1",
         "members": {
           "1": "test",
           "2": "test",
@@ -25,11 +25,11 @@
       },
       "B": {
         "group": 1,
-        "name": "Green Junior",
-        "logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724804479295578/GREENICON.png?width=467&height=467",
-        "white_logo": "https://media.discordapp.net/attachments/1014724284658225193/1026036780312567818/GREEN_WHITE.png",
+        "name": "BIG BOM",
+        "logo": "https://cdn.kiznick.in.th/logo/logo-silver-modern.png",
+        "white_logo": "https://media.discordapp.net/attachments/1087337921188737086/1192137298343641189/bigberm-big.jpeg?ex=65a7fb60&is=65958660&hm=6ad49f34fe702cacac8ef00db83ed0166fe879433e9df2b1e07b6de08946b8ca&=&format=webp&width=936&height=936",
         "score": 0,
-        "id": "2",
+        "id": "3",
         "members": {
           "1": "test",
           "2": "test",
@@ -41,7 +41,7 @@
     },
     "event_logo": "https://media.discordapp.net/attachments/1014724284658225193/1014724671159156746/Artboard_9.png?width=467&height=467",
     "tournament": {
-      "name": "test",
+      "name": "test1",
       "type": "bo3"
     }
   },

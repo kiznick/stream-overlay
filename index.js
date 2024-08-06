@@ -1,5 +1,5 @@
 const axios = require('axios').default;
-
+const { uuid } = require('uuidv4')
 const app = require('express')()
 const http = require('http').Server(app)
 const io = require('socket.io')(http)
@@ -9,7 +9,7 @@ const low = require('lowdb')
 const FileSync = require('lowdb/adapters/FileSync')
  
 var control_password = 'kiznick'
-var advance_control_password = 'DkaTzET4'
+var advance_control_password = '192547'
 
 const db = low(new FileSync('./data/overlay/ingame.json'))
 db.defaults({
@@ -61,26 +61,84 @@ db_agent.setState({
     agents: []
 }).write()
 
+const db_team = low(new FileSync('./data/overlay/team.json'))
+db_team.setState({
+    teams: {
+        1: {
+            name: 'DekdeeEsport',
+            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137297433473024/dekdeeesport-dde.png?ex=65a7fb60&is=65958660&hm=43ac800f7d95396975f4353d9b5494e23eb3fdb024930eec3c686a4bfb8c315e&=&format=webp&quality=lossless&width=936&height=936',
+            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137297433473024/dekdeeesport-dde.png?ex=65a7fb60&is=65958660&hm=43ac800f7d95396975f4353d9b5494e23eb3fdb024930eec3c686a4bfb8c315e&=&format=webp&quality=lossless&width=936&height=936',
+        },
+        2: {
+            name: 'YUMYUM',
+            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137298008084581/yunyun-yun.jpg?ex=65a7fb60&is=65958660&hm=c05b13afcb35b9104c0676b92c8b65ebf805254926ff715f36f1f37772b199b4&=&format=webp&width=936&height=936',
+            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137298008084581/yunyun-yun.jpg?ex=65a7fb60&is=65958660&hm=c05b13afcb35b9104c0676b92c8b65ebf805254926ff715f36f1f37772b199b4&=&format=webp&width=936&height=936',
+        },
+        3: {
+            name: 'BIG BOM',
+            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137298343641189/bigberm-big.jpeg?ex=65a7fb60&is=65958660&hm=6ad49f34fe702cacac8ef00db83ed0166fe879433e9df2b1e07b6de08946b8ca&=&format=webp&width=936&height=936',
+            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137298343641189/bigberm-big.jpeg?ex=65a7fb60&is=65958660&hm=6ad49f34fe702cacac8ef00db83ed0166fe879433e9df2b1e07b6de08946b8ca&=&format=webp&width=936&height=936',
+        },
+        4: {
+            name: 'DEN TEAM',
+            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137298687570084/den.jpeg?ex=65a7fb60&is=65958660&hm=dd9c323b997c4b3a65f10510252d62fee4db67875f68e9367548b5341063deb9&=&format=webp&width=944&height=936',
+            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137298687570084/den.jpeg?ex=65a7fb60&is=65958660&hm=dd9c323b997c4b3a65f10510252d62fee4db67875f68e9367548b5341063deb9&=&format=webp&width=944&height=936',
+        },
+        5: {
+            name: 'TTT',
+            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137299044077568/ttt.png?ex=65a7fb60&is=65958660&hm=c8bd72aa4c81015c04e2faaea26a38167c6a9d24b97bbbd10d19b49cf5ca8cd8&=&format=webp&quality=lossless&width=936&height=936',
+            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137299044077568/ttt.png?ex=65a7fb60&is=65958660&hm=c8bd72aa4c81015c04e2faaea26a38167c6a9d24b97bbbd10d19b49cf5ca8cd8&=&format=webp&quality=lossless&width=936&height=936',
+        },
+        6: {
+            name: 'play for MOM',
+            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137299425771560/playformom-pfm.png?ex=65a7fb61&is=65958661&hm=a82edbdea3c99417dbeb9f43c8f0941c8d27e3d5e7ec512cf85ec4718185ada0&=&format=webp&quality=lossless&width=936&height=936',
+            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137299425771560/playformom-pfm.png?ex=65a7fb61&is=65958661&hm=a82edbdea3c99417dbeb9f43c8f0941c8d27e3d5e7ec512cf85ec4718185ada0&=&format=webp&quality=lossless&width=936&height=936',
+        },
+        7: {
+            name: 'YingMaiDon',
+            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137299878752346/yingmaidon-ymd.png?ex=65a7fb61&is=65958661&hm=91aab44f37e3672d3788d6474f7676166e90d17251c20b848c7c9e75b34fa426&=&format=webp&quality=lossless&width=936&height=936',
+            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137299878752346/yingmaidon-ymd.png?ex=65a7fb61&is=65958661&hm=91aab44f37e3672d3788d6474f7676166e90d17251c20b848c7c9e75b34fa426&=&format=webp&quality=lossless&width=936&height=936',
+        },
+        8: {
+            name: 'ODM',
+            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137300298174525/odinmaster-odm.jpg?ex=65a7fb61&is=65958661&hm=f678e856253d678e64291f71bc1d0f3802957b62e1a770a772652664da796df8&=&format=webp&width=730&height=936',
+            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137300298174525/odinmaster-odm.jpg?ex=65a7fb61&is=65958661&hm=f678e856253d678e64291f71bc1d0f3802957b62e1a770a772652664da796df8&=&format=webp&width=730&height=936',
+        },
+        9: {
+            name: 'NOK',
+            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137300625342624/NOK.png?ex=65a7fb61&is=65958661&hm=cd3c2331629f464ebaf84c8738c0a0d0f17900be0be7a89d735b36ce384d9c96&=&format=webp&quality=lossless&width=936&height=936',
+            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137300625342624/NOK.png?ex=65a7fb61&is=65958661&hm=cd3c2331629f464ebaf84c8738c0a0d0f17900be0be7a89d735b36ce384d9c96&=&format=webp&quality=lossless&width=936&height=936',
+        },
+    }
+}).write()
+
 const default_disable_map = [
     'ee613ee9-28b7-4beb-9666-08db13bb2244', // The Range
-    'd960549e-485c-e861-8d71-aa9d1aed12a2', // Split
+    '5914d1e0-40c4-cfdd-6b88-eba06347686c', // The Range V2
+    '690b3ed2-4dff-945b-8223-6da834e30d24', // District
+    '12452a9d-48c3-0b02-e7eb-0381c3520404', // Kasbah
+    '2c09d728-42d5-30d8-43dc-96a05cc7ee9d', // Drift
+    'de28aa9b-4cbe-1003-320e-6cb3ec309557', // Piazza
+    '1f10dab3-4294-3827-fa35-c2aa00213cf3', // Basic Training
 ]
 
 function valorant_get_map() {
     axios.get('https://valorant-api.com/v1/maps').then(function (response) {
         if(response.data.status == 200) {
-            const disable_map = db_mapveto.get('disable_map').value()
-            for (const [k, v] of Object.entries(response.data.data)) {
+
+            const sorted = response.data.data.sort((a, b) => a.displayName.localeCompare(b.displayName))
+
+            sorted.map((value) => {
                 db_mapveto.get('map').push({
-                    uuid: v.uuid,
-                    displayName: v.displayName,
-                    coordinates: v.coordinates,
-                    displayIcon: v.displayIcon,
-                    listViewIcon: v.listViewIcon,
-                    splash: v.splash,
-                    status: (default_disable_map.includes(v.uuid)) ? 'disable' : 'enable'
+                    uuid: value.uuid,
+                    displayName: value.displayName,
+                    coordinates: value.coordinates,
+                    displayIcon: value.displayIcon,
+                    listViewIcon: value.listViewIcon,
+                    splash: value.splash,
+                    status: (default_disable_map.includes(value.uuid)) ? 'disable' : 'enable'
                 }).write()
-            }
+            })
 
         }
     }).catch(function (error) {
@@ -93,7 +151,6 @@ valorant_get_map()
 function valorant_get_agent() {
     axios.get('https://valorant-api.com/v1/agents?isPlayableCharacter=true&language=th-TH').then(function (response) {
         if(response.data.status == 200) {
-            //db_agent.get('agents').assign(response.data.data).write()
             for (const [k, v] of Object.entries(response.data.data)) {
                 db_agent.get('agents').push({
                     uuid: v.uuid,
@@ -143,6 +200,8 @@ app.get('/overlay/agent', (req, res) => {
 overlay_agent.on('connection', (socket) => {
     console.log('connected')
 
+    socket.emit('team_data', db.get('overlay.team').value())
+
     overlay_agent.emit('agent_update', {
         agent: db_agent.get('agents').value()
     })
@@ -174,8 +233,33 @@ control.use((socket, next) => {
 control.on('connection', (socket) => {
     console.log('connected')
 
+    socket.emit('team_data', db_team)
     socket.emit('overlay_setting', db)
     socket.emit('map_data', db_mapveto)
+    socket.emit('agent_data', db_agent)
+
+    socket.on('team_manage', async (data) => {
+        console.log(data, uuid())
+        if(data.action == 'create') {
+            await db_team.get('teams').set(uuid(), {
+                name: data.name,
+                logo: data.logo,
+                white_logo: data.white_logo,
+            }).write()
+        } else if(data.action == 'update') {
+            await db_team.get('teams').set(data.id, {
+                name: data.name,
+                logo: data.logo,
+                white_logo: data.white_logo,
+            }).write()
+
+            overlay_agent.emit('team_data', db.get('overlay.team').value())
+        } else if(data.action == 'delete') {
+            await db_team.get('teams').unset(data.id).write()
+        }
+
+        socket.emit('team_data', db_team)
+    })
 
     socket.on('banner', (data) => {
         db.get('banner').assign({ 
@@ -226,10 +310,10 @@ control.on('connection', (socket) => {
         control.emit('map_data', db_mapveto)
     })
     
-    socket.on('mc_badge', (data) => {
-        console.log(data)
-        overlay_mc.emit('mc_badge', data)
-    })
+    // socket.on('mc_badge', (data) => {
+    //     console.log(data)
+    //     overlay_mc.emit('mc_badge', data)
+    // })
 
     socket.on('pause', (data) => {
         db.get('pause').assign({ 
@@ -293,11 +377,12 @@ control.on('connection', (socket) => {
         control.emit('map_data', db_mapveto)
         control.emit('overlay_setting', db)
         kiznick.emit('overlay_setting', db)
+        overlay_agent.emit('team_data', db.get('overlay.team').value())
     })
 
-    socket.on('credit', (data) => {
-        overlay_credit.emit('credit', {})
-    })
+    // socket.on('credit', (data) => {
+    //     overlay_credit.emit('credit', {})
+    // })
 })
 
 const kiznick = io.of('/kiznick')
