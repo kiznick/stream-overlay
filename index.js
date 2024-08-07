@@ -7,7 +7,7 @@ const port = process.env.PORT || 3000
 
 const low = require('lowdb')
 const FileSync = require('lowdb/adapters/FileSync')
- 
+
 var control_password = 'kiznick'
 var advance_control_password = '192547'
 
@@ -43,6 +43,18 @@ db.defaults({
         tournament: {
             name: null,
             type: null,
+        },
+        agent: {
+            A1: null,
+            A2: null,
+            A3: null,
+            A4: null,
+            A5: null,
+            B1: null,
+            B2: null,
+            B3: null,
+            B4: null,
+            B5: null,
         }
     },
     banner: {
@@ -124,7 +136,7 @@ const default_disable_map = [
 
 function valorant_get_map() {
     axios.get('https://valorant-api.com/v1/maps').then(function (response) {
-        if(response.data.status == 200) {
+        if (response.data.status == 200) {
 
             const sorted = response.data.data.sort((a, b) => a.displayName.localeCompare(b.displayName))
 
@@ -150,7 +162,7 @@ valorant_get_map()
 
 function valorant_get_agent() {
     axios.get('https://valorant-api.com/v1/agents?isPlayableCharacter=true&language=th-TH').then(function (response) {
-        if(response.data.status == 200) {
+        if (response.data.status == 200) {
             for (const [k, v] of Object.entries(response.data.data)) {
                 db_agent.get('agents').push({
                     uuid: v.uuid,
@@ -197,14 +209,18 @@ app.get('/overlay/agent', (req, res) => {
     res.sendFile(__dirname + '/public/overlay/agent.html')
 })
 
-overlay_agent.on('connection', (socket) => {
+overlay_agent.on('connection', async (socket) => {
     console.log('connected')
 
-    socket.emit('team_data', db.get('overlay.team').value())
+    await Promise.all([
+        socket.emit('team_data', db.get('overlay.team').value()),
 
-    overlay_agent.emit('agent_update', {
-        agent: db_agent.get('agents').value()
-    })
+        overlay_agent.emit('agent_update', {
+            agent: db_agent.get('agents').value()
+        })
+    ])
+
+    socket.emit('agent_select', db.get('overlay.agent').value())
 })
 
 const overlay_mc = io.of('/overlay/mc')
@@ -230,23 +246,24 @@ control.use((socket, next) => {
     }
 })
 
-control.on('connection', (socket) => {
+control.on('connection', async (socket) => {
     console.log('connected')
 
     socket.emit('team_data', db_team)
     socket.emit('overlay_setting', db)
     socket.emit('map_data', db_mapveto)
-    socket.emit('agent_data', db_agent)
+    await socket.emit('agent_data', db_agent)
+    await socket.emit('agent_select', db.get('overlay.agent').value())
 
     socket.on('team_manage', async (data) => {
         console.log(data, uuid())
-        if(data.action == 'create') {
+        if (data.action == 'create') {
             await db_team.get('teams').set(uuid(), {
                 name: data.name,
                 logo: data.logo,
                 white_logo: data.white_logo,
             }).write()
-        } else if(data.action == 'update') {
+        } else if (data.action == 'update') {
             await db_team.get('teams').set(data.id, {
                 name: data.name,
                 logo: data.logo,
@@ -254,15 +271,24 @@ control.on('connection', (socket) => {
             }).write()
 
             overlay_agent.emit('team_data', db.get('overlay.team').value())
-        } else if(data.action == 'delete') {
+        } else if (data.action == 'delete') {
             await db_team.get('teams').unset(data.id).write()
         }
 
         socket.emit('team_data', db_team)
     })
 
+    socket.on('agent_select', async (data) => {
+        console.log(data)
+
+        await db.get('overlay').get('agent').set(data.position, data.agent).write()
+
+        overlay_agent.emit('agent_select', db.get('overlay.agent').value())
+        socket.emit('agent_select', db.get('overlay.agent').value())
+    })
+
     socket.on('banner', (data) => {
-        db.get('banner').assign({ 
+        db.get('banner').assign({
             banner: data.banner || null,
             duration: data.duration || null,
         }).write()
@@ -271,7 +297,7 @@ control.on('connection', (socket) => {
         control.emit('overlay_setting', db)
         kiznick.emit('overlay_setting', db)
 
-        if(data.duration) {
+        if (data.duration) {
             setTimeout(() => {
                 db.get('banner').assign({
                     banner: null,
@@ -289,17 +315,17 @@ control.on('connection', (socket) => {
     })
 
     socket.on('round_win', (data) => {
-        db.assign({ 
+        db.assign({
             round: data.round
         }).write()
-        
+
         overlay_ingame.emit('round_win', data)
         control.emit('overlay_setting', db)
         kiznick.emit('overlay_setting', db)
     })
 
     socket.on('map_select', (data) => {
-        db_mapveto.get('map').find({ uuid: data.map }).assign({ 
+        db_mapveto.get('map').find({ uuid: data.map }).assign({
             status: data.status
         }).write()
 
@@ -309,14 +335,14 @@ control.on('connection', (socket) => {
         })
         control.emit('map_data', db_mapveto)
     })
-    
+
     // socket.on('mc_badge', (data) => {
     //     console.log(data)
     //     overlay_mc.emit('mc_badge', data)
     // })
 
     socket.on('pause', (data) => {
-        db.get('pause').assign({ 
+        db.get('pause').assign({
             isPaused: (data.reason == 'Unpause') ? false : true,
             reason: data.reason || null,
             team: data.team || null
@@ -330,15 +356,15 @@ control.on('connection', (socket) => {
 
         console.log(data)
 
-        if(data.field == 'name') {
+        if (data.field == 'name') {
             db.get('overlay').get('tournament').assign({ name: data.value }).write()
-        } else if(data.field == 'type') {
+        } else if (data.field == 'type') {
             db.get('overlay').get('tournament').assign({ type: data.value }).write()
-        } else if(data.field == 'event_logo') {
+        } else if (data.field == 'event_logo') {
             db.get('overlay').assign({ event_logo: data.value }).write()
-        } else if(data.field == 'display') {
+        } else if (data.field == 'display') {
 
-            if(![true, false].includes(data.value)) return
+            if (![true, false].includes(data.value)) return
 
             db.get('overlay').assign({ display: data.value }).write()
         }
@@ -349,23 +375,23 @@ control.on('connection', (socket) => {
 
     socket.on('select_team', (data) => {
         console.log(data)
-        if(!['A', 'B'].includes(data.team)) return
+        if (!['A', 'B'].includes(data.team)) return
 
         db.get('overlay').get('team').get(data.team).assign({
             ...data.data,
             score: data.score
         }).write()
 
-        db.assign({ 
+        db.assign({
             round: 0
         }).write()
 
-        let disable_map = db_mapveto.get('map').filter({'status': 'disable'}).map('uuid').value()
+        let disable_map = db_mapveto.get('map').filter({ 'status': 'disable' }).map('uuid').value()
 
-        db_mapveto.get('map').each((map) => {map.status = 'enable'}).write()
+        db_mapveto.get('map').each((map) => { map.status = 'enable' }).write()
 
         for (const uuid of disable_map) {
-            db_mapveto.get('map').find({uuid: uuid}).assign({
+            db_mapveto.get('map').find({ uuid: uuid }).assign({
                 status: 'disable'
             }).write()
         }
@@ -405,7 +431,7 @@ kiznick.on('connection', (socket) => {
     socket.emit('overlay_setting', db)
 
     socket.on('banner', (data) => {
-        db.get('banner').assign({ 
+        db.get('banner').assign({
             banner: data.banner || null,
             duration: data.duration || null,
         }).write()
@@ -414,7 +440,7 @@ kiznick.on('connection', (socket) => {
         control.emit('overlay_setting', db)
         kiznick.emit('overlay_setting', db)
 
-        if(data.duration) {
+        if (data.duration) {
             setTimeout(() => {
                 db.get('banner').assign({
                     banner: null,
@@ -432,19 +458,19 @@ kiznick.on('connection', (socket) => {
     })
 
     socket.on('reload', (data) => {
-        if(!data.target) return
+        if (!data.target) return
 
-        if(data.target == 'agent') {
+        if (data.target == 'agent') {
             overlay_agent.emit('reload')
-        } else if(data.target == 'mapveto') {
+        } else if (data.target == 'mapveto') {
             overlay_mapveto.emit('reload')
-        } else if(data.target == 'ingame') {
+        } else if (data.target == 'ingame') {
             overlay_ingame.emit('reload')
-        } else if(data.target == 'control') {
+        } else if (data.target == 'control') {
             control.emit('reload')
-        } else if(data.target == 'mc') {
+        } else if (data.target == 'mc') {
             overlay_mc.emit('reload')
-        } else if(data.target == 'all') {
+        } else if (data.target == 'all') {
             overlay_agent.emit('reload')
             overlay_mapveto.emit('reload')
             overlay_ingame.emit('reload')
@@ -454,17 +480,17 @@ kiznick.on('connection', (socket) => {
     })
 
     socket.on('set_round', (data) => {
-        if(!data.round) return
+        if (!data.round) return
 
-        db.assign({ 
+        db.assign({
             round: data.round
         }).write()
-        
+
         control.emit('overlay_setting', db)
     })
 
     socket.on('control_password', (data) => {
-        if(!data.password) return
+        if (!data.password) return
 
         control_password = data.password
     })

@@ -153,11 +153,11 @@
                     <p>Yellow Junior</p>
                 </div>
             </div>
-            <div data-agent-position="1"></div>
-            <div data-agent-position="2"></div>
-            <div data-agent-position="3"></div>
-            <div data-agent-position="4"></div>
-            <div data-agent-position="5"></div>
+            <div data-agent-position="A1"></div>
+            <div data-agent-position="A2"></div>
+            <div data-agent-position="A3"></div>
+            <div data-agent-position="A4"></div>
+            <div data-agent-position="A5"></div>
         </div>
 
         <div class="row" data-team-agent="B">
@@ -171,11 +171,11 @@
                     <p>Yellow Junior</p>
                 </div>
             </div>
-            <div data-agent-position="5"></div>
-            <div data-agent-position="4"></div>
-            <div data-agent-position="3"></div>
-            <div data-agent-position="2"></div>
-            <div data-agent-position="1"></div>
+            <div data-agent-position="B5"></div>
+            <div data-agent-position="B4"></div>
+            <div data-agent-position="B3"></div>
+            <div data-agent-position="B2"></div>
+            <div data-agent-position="B1"></div>
         </div>
     </div>
 
@@ -186,7 +186,7 @@
 
         let event_logo = default_image
 
-        let agent_data = {}
+        let agents = []
 
         $(() => {
             $('[data-image="event"]').attr('src', event_logo)
@@ -201,18 +201,34 @@
         }
 
         function agent_update(data) {
-            agent_data = data
+            agents = data.agent
 
-            random_agent = agent_data.agent
+            // random_agent = agent_data.agent
 
-            console.log(agent_data)
+            // console.log(agent_data)
 
-            for (const team of ['A', 'B']) {
-                for (let i = 1; i <= 5; i++) {
-                    let agent_key = Math.floor(Math.random() * random_agent.length)
-                    let agent = random_agent[agent_key]
-                    random_agent.splice(agent_key, 1)
-                    $(`[data-team-agent="${team}"] [data-agent-position="${i}"]`).html(`
+            // for (const team of ['A', 'B']) {
+            //     for (let i = 1; i <= 5; i++) {
+            //         let agent_key = Math.floor(Math.random() * random_agent.length)
+            //         let agent = random_agent[agent_key]
+            //         random_agent.splice(agent_key, 1)
+            //         $(`[data-team-agent="${team}"] [data-agent-position="${i}"]`).html(`
+            //             <div class="agent-border">
+            //                 <div class="agent-image" style="background-image: url('${agent.displayIcon}')"></div>
+            //             </div>
+            //             <div class="player-name">
+            //                 <p>${agent.displayName}</p>
+            //             </div>
+            //         `)
+            //     }
+            // }
+        }
+
+        function agent_select(data) {
+            for (const [position, agent_uuid] of Object.entries(data)) {
+                const agent = agents.find(agent => agent.uuid == agent_uuid)
+                if (agent) {
+                    $(`[data-agent-position="${position}"]`).html(`
                         <div class="agent-border">
                             <div class="agent-image" style="background-image: url('${agent.displayIcon}')"></div>
                         </div>

@@ -205,6 +205,8 @@
         var updateing = 0
         var overlay_setting_data = null
 
+        var agents = []
+
         const password = prompt('Please enter password.')
 
         if (!password) {
@@ -253,6 +255,8 @@
         socket.on('agent_data', async (data) => {
             console.log(data.agents)
 
+            agents = data.agents
+
             $('[data-agent-selector]').html(``)
             for (const team of ['A', 'B']) {
                 $('[data-agent-selector]').append(`<div class="col-6 row" data-agent-selector-wrapper="${team}"></div>`)
@@ -262,7 +266,7 @@
                             <div class="card">
                                 <div class="row g-0">
                                     <div class="col-md-4">
-                                        <img src="http://cdn.kiznick.in.th/logo/logo-gold-modern.png" class="map-image rounded-start" alt="...">
+                                        <img src="http://cdn.kiznick.in.th/logo/logo-gold-modern.png" class="map-image rounded-start" alt="..." data-select-agent-image="${team}${i}">
                                     </div>
                                     <div class="col-md-8">
                                         <div class="card-body">
@@ -286,6 +290,16 @@
 
                 $(`[data-select-agent]`).append(`<option value="${agent.uuid}">${agent.displayName}</option>`)
             })
+        })
+
+        socket.on('agent_select', async (data) => {
+            for (const [position, agent_uuid] of Object.entries(data)) {
+                const agent = agents.find(agent => agent.uuid == agent_uuid)
+                if (agent) {
+                    $(`[data-select-agent-image="${position}"]`).attr('src', agent.displayIcon)
+                    $(`[data-select-agent="${position}"]`).find(`option[value="${agent.uuid}"]`).attr('selected', 'selected')
+                }
+            }
         })
 
         socket.on('team_data', async (data) => {
@@ -352,6 +366,19 @@
                 updateing = 0
             }, 100)
         }
+
+        // Select Agent
+        $(document).on('change', '[data-select-agent]', function (e) {
+            const position = $(this).attr('data-select-agent')
+            const agent_uuid = $(this).val()
+
+            console.log(position, agent_uuid)
+
+            socket.emit('agent_select', {
+                position: position,
+                agent: agent_uuid
+            })
+        })
 
         // Select team
         $('[data-team-select]').on('change', function (e) {

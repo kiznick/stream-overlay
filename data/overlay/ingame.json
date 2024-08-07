@@ -43,6 +43,18 @@
     "tournament": {
       "name": "test1",
       "type": "bo3"
+    },
+    "agent": {
+      "A1": "117ed9e3-49f3-6512-3ccf-0cada7e3823b",
+      "A2": "601dbbe7-43ce-be57-2a40-4abd24953621",
+      "A3": null,
+      "A4": "22697a3d-45bf-8dd7-4fec-84a9e28c69d7",
+      "A5": null,
+      "B1": "601dbbe7-43ce-be57-2a40-4abd24953621",
+      "B2": "6f2a04ca-43e0-be17-7f36-b3908627744d",
+      "B3": "6f2a04ca-43e0-be17-7f36-b3908627744d",
+      "B4": null,
+      "B5": null
     }
   },
   "banner": {
