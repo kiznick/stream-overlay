@@ -64,64 +64,18 @@ db.defaults({
 }).write()
 
 const db_mapveto = low(new FileSync('./data/overlay/mapveto.json'))
-db_mapveto.defaults({
+db_mapveto.setState({
     map: []
 }).write()
 
 const db_agent = low(new FileSync('./data/overlay/agent.json'))
-db_agent.defaults({
+db_agent.setState({
     agents: []
 }).write()
 
 const db_team = low(new FileSync('./data/overlay/team.json'))
 db_team.defaults({
-    teams: {
-        1: {
-            name: 'DekdeeEsport',
-            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137297433473024/dekdeeesport-dde.png?ex=65a7fb60&is=65958660&hm=43ac800f7d95396975f4353d9b5494e23eb3fdb024930eec3c686a4bfb8c315e&=&format=webp&quality=lossless&width=936&height=936',
-            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137297433473024/dekdeeesport-dde.png?ex=65a7fb60&is=65958660&hm=43ac800f7d95396975f4353d9b5494e23eb3fdb024930eec3c686a4bfb8c315e&=&format=webp&quality=lossless&width=936&height=936',
-        },
-        2: {
-            name: 'YUMYUM',
-            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137298008084581/yunyun-yun.jpg?ex=65a7fb60&is=65958660&hm=c05b13afcb35b9104c0676b92c8b65ebf805254926ff715f36f1f37772b199b4&=&format=webp&width=936&height=936',
-            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137298008084581/yunyun-yun.jpg?ex=65a7fb60&is=65958660&hm=c05b13afcb35b9104c0676b92c8b65ebf805254926ff715f36f1f37772b199b4&=&format=webp&width=936&height=936',
-        },
-        3: {
-            name: 'BIG BOM',
-            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137298343641189/bigberm-big.jpeg?ex=65a7fb60&is=65958660&hm=6ad49f34fe702cacac8ef00db83ed0166fe879433e9df2b1e07b6de08946b8ca&=&format=webp&width=936&height=936',
-            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137298343641189/bigberm-big.jpeg?ex=65a7fb60&is=65958660&hm=6ad49f34fe702cacac8ef00db83ed0166fe879433e9df2b1e07b6de08946b8ca&=&format=webp&width=936&height=936',
-        },
-        4: {
-            name: 'DEN TEAM',
-            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137298687570084/den.jpeg?ex=65a7fb60&is=65958660&hm=dd9c323b997c4b3a65f10510252d62fee4db67875f68e9367548b5341063deb9&=&format=webp&width=944&height=936',
-            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137298687570084/den.jpeg?ex=65a7fb60&is=65958660&hm=dd9c323b997c4b3a65f10510252d62fee4db67875f68e9367548b5341063deb9&=&format=webp&width=944&height=936',
-        },
-        5: {
-            name: 'TTT',
-            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137299044077568/ttt.png?ex=65a7fb60&is=65958660&hm=c8bd72aa4c81015c04e2faaea26a38167c6a9d24b97bbbd10d19b49cf5ca8cd8&=&format=webp&quality=lossless&width=936&height=936',
-            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137299044077568/ttt.png?ex=65a7fb60&is=65958660&hm=c8bd72aa4c81015c04e2faaea26a38167c6a9d24b97bbbd10d19b49cf5ca8cd8&=&format=webp&quality=lossless&width=936&height=936',
-        },
-        6: {
-            name: 'play for MOM',
-            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137299425771560/playformom-pfm.png?ex=65a7fb61&is=65958661&hm=a82edbdea3c99417dbeb9f43c8f0941c8d27e3d5e7ec512cf85ec4718185ada0&=&format=webp&quality=lossless&width=936&height=936',
-            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137299425771560/playformom-pfm.png?ex=65a7fb61&is=65958661&hm=a82edbdea3c99417dbeb9f43c8f0941c8d27e3d5e7ec512cf85ec4718185ada0&=&format=webp&quality=lossless&width=936&height=936',
-        },
-        7: {
-            name: 'YingMaiDon',
-            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137299878752346/yingmaidon-ymd.png?ex=65a7fb61&is=65958661&hm=91aab44f37e3672d3788d6474f7676166e90d17251c20b848c7c9e75b34fa426&=&format=webp&quality=lossless&width=936&height=936',
-            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137299878752346/yingmaidon-ymd.png?ex=65a7fb61&is=65958661&hm=91aab44f37e3672d3788d6474f7676166e90d17251c20b848c7c9e75b34fa426&=&format=webp&quality=lossless&width=936&height=936',
-        },
-        8: {
-            name: 'ODM',
-            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137300298174525/odinmaster-odm.jpg?ex=65a7fb61&is=65958661&hm=f678e856253d678e64291f71bc1d0f3802957b62e1a770a772652664da796df8&=&format=webp&width=730&height=936',
-            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137300298174525/odinmaster-odm.jpg?ex=65a7fb61&is=65958661&hm=f678e856253d678e64291f71bc1d0f3802957b62e1a770a772652664da796df8&=&format=webp&width=730&height=936',
-        },
-        9: {
-            name: 'NOK',
-            logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137300625342624/NOK.png?ex=65a7fb61&is=65958661&hm=cd3c2331629f464ebaf84c8738c0a0d0f17900be0be7a89d735b36ce384d9c96&=&format=webp&quality=lossless&width=936&height=936',
-            white_logo: 'https://media.discordapp.net/attachments/1087337921188737086/1192137300625342624/NOK.png?ex=65a7fb61&is=65958661&hm=cd3c2331629f464ebaf84c8738c0a0d0f17900be0be7a89d735b36ce384d9c96&=&format=webp&quality=lossless&width=936&height=936',
-        },
-    }
+    teams: {}
 }).write()
 
 const default_disable_map = [
@@ -135,7 +89,8 @@ const default_disable_map = [
 	'a9009649-421f-d5d5-f80c-0cbe02c125bb', // Skirmish A
 	'a38a3f9a-4042-844c-8970-a3ac2f7ce93d', // Skirmish B
 	'a264de0f-4a04-9c78-c97a-a6b192ce6e86', // Skirmish C
-	'4490f1d6-4818-bf5f-9b3a-9c9a8dbb52ed', // Skirmish D
+	'1c7555fc-4bc6-3b98-9674-789d47ef6c50', // Skirmish D
+	'4490f1d6-4818-bf5f-9b3a-9c9a8dbb52ed', // Skirmish E
 	'd6336a5a-428f-c591-98db-c8a291159134', // Glitch
 	'dd3a1cd9-41b1-50ea-3bd6-a7bb3c5978bd', // Gauntlet
 ]
