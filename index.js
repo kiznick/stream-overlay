@@ -64,17 +64,17 @@ db.defaults({
 }).write()
 
 const db_mapveto = low(new FileSync('./data/overlay/mapveto.json'))
-db_mapveto.setState({
+db_mapveto.defaults({
     map: []
 }).write()
 
 const db_agent = low(new FileSync('./data/overlay/agent.json'))
-db_agent.setState({
+db_agent.defaults({
     agents: []
 }).write()
 
 const db_team = low(new FileSync('./data/overlay/team.json'))
-db_team.setState({
+db_team.defaults({
     teams: {
         1: {
             name: 'DekdeeEsport',
@@ -132,6 +132,12 @@ const default_disable_map = [
     '2c09d728-42d5-30d8-43dc-96a05cc7ee9d', // Drift
     'de28aa9b-4cbe-1003-320e-6cb3ec309557', // Piazza
     '1f10dab3-4294-3827-fa35-c2aa00213cf3', // Basic Training
+	'a9009649-421f-d5d5-f80c-0cbe02c125bb', // Skirmish A
+	'a38a3f9a-4042-844c-8970-a3ac2f7ce93d', // Skirmish B
+	'a264de0f-4a04-9c78-c97a-a6b192ce6e86', // Skirmish C
+	'4490f1d6-4818-bf5f-9b3a-9c9a8dbb52ed', // Skirmish D
+	'd6336a5a-428f-c591-98db-c8a291159134', // Glitch
+	'dd3a1cd9-41b1-50ea-3bd6-a7bb3c5978bd', // Gauntlet
 ]
 
 function valorant_get_map() {
